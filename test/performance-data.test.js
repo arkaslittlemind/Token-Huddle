@@ -47,6 +47,35 @@ test('report keeps independent runs, rejects incompatible metadata and records i
   assert(compareReports(report, after)[0].measurements.forcedRefresh.unavailable);
 });
 
+test('report gives the median outside private memory of the process tree per scenario', () => {
+  const run = (totalMB) => ({
+    schemaVersion: 1,
+    workload: 'small',
+    scenario: 'full',
+    duration: 65,
+    fixture: [],
+    build: 'test',
+    version: 'test',
+    commit: 'test',
+    environment: {},
+    resources: [{ processes: [] }],
+    providers: [],
+    renderer: [],
+    refreshes: [{ ms: 10, force: false }],
+    eventLoop: { maxMs: 1 },
+    external: { afterLaunchMs: 60000, totalMB, processes: [{ pid: 1, name: 'app.exe', privateMB: totalMB }] },
+  });
+  const report = buildReport([run(90), run(110), run(100), run(140), run(95)]);
+  assert.deepEqual(report.summary[0].measurements.externalPrivateTotal, {
+    unit: 'MB',
+    count: 5,
+    median: 100,
+    min: 90,
+    max: 140,
+    invalidSamples: 0,
+  });
+});
+
 test('measurement summaries preserve variability and reject missing or invalid samples', () => {
   assert.deepEqual(summarize([9, 1, 5, 3]), { count: 4, median: 4, min: 1, max: 9 });
   for (const values of [[], [NaN], [-1], [Infinity]]) assert.throws(() => summarize(values));

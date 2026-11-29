@@ -63,6 +63,11 @@ function buildReport(runs) {
       )
     );
     add(
+      'externalPrivateTotal',
+      'MB',
+      items.filter((item) => item.external).map((item) => item.external.totalMB)
+    );
+    add(
       'eventLoopMax',
       'ms',
       items.map((item) => item.eventLoop.maxMs)
