@@ -1,0 +1,2641 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T11:14:20.949Z",
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "AMD Ryzen 5 4600H with Radeon Graphics         ",
+    "logicalCpus": 12,
+    "ramMB": 16505.966592,
+    "electron": "45.3.2",
+    "node": "24.22.2",
+    "powerMode": "unknown (record externally)",
+    "scaling": [
+      1.25,
+      1
+    ]
+  },
+  "version": "0.1.4",
+  "commit": "c476fa45bbb7797d640039d5b360edf7c045ab7e",
+  "instrumented": true,
+  "fixtures": {
+    "large": [
+      {
+        "key": "claude-0",
+        "files": 100,
+        "bytes": 13879000,
+        "rows": 100000,
+        "expectedTokens": 1500000
+      },
+      {
+        "key": "opencode-0",
+        "files": 1,
+        "bytes": 26750976,
+        "rows": 200000,
+        "expectedTokens": 1500000
+      },
+      {
+        "key": "codex-0",
+        "files": 1,
+        "bytes": 183,
+        "rows": 1,
+        "expectedTokens": null
+      },
+      {
+        "key": "claude-1",
+        "files": 100,
+        "bytes": 13879000,
+        "rows": 100000,
+        "expectedTokens": 1600000
+      },
+      {
+        "key": "opencode-1",
+        "files": 1,
+        "bytes": 26750976,
+        "rows": 200000,
+        "expectedTokens": 1600000
+      },
+      {
+        "key": "codex-1",
+        "files": 1,
+        "bytes": 183,
+        "rows": 1,
+        "expectedTokens": null
+      }
+    ],
+    "small": [
+      {
+        "key": "claude-0",
+        "files": 1,
+        "bytes": 13690,
+        "rows": 100,
+        "expectedTokens": 1500
+      },
+      {
+        "key": "opencode-0",
+        "files": 1,
+        "bytes": 45056,
+        "rows": 200,
+        "expectedTokens": 1500
+      },
+      {
+        "key": "codex-0",
+        "files": 1,
+        "bytes": 183,
+        "rows": 1,
+        "expectedTokens": null
+      },
+      {
+        "key": "claude-1",
+        "files": 1,
+        "bytes": 13690,
+        "rows": 100,
+        "expectedTokens": 1600
+      },
+      {
+        "key": "opencode-1",
+        "files": 1,
+        "bytes": 45056,
+        "rows": 200,
+        "expectedTokens": 1600
+      },
+      {
+        "key": "codex-1",
+        "files": 1,
+        "bytes": 183,
+        "rows": 1,
+        "expectedTokens": null
+      }
+    ]
+  },
+  "summary": [
+    {
+      "scenario": "packaged profiling build/large/compact/65s",
+      "settingsClosed": true,
+      "runs": 5,
+      "observationMs": [
+        65704.35549999999,
+        65686.82979999999,
+        65690.4215,
+        65918.2796,
+        65658.4604
+      ],
+      "measurements": {
+        "launchToVisibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1425,
+          "min": 1340,
+          "max": 1440,
+          "invalidSamples": 0
+        },
+        "launchToDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 2008,
+          "min": 1983,
+          "max": 2034,
+          "invalidSamples": 0
+        },
+        "visibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1353.0323999999998,
+          "min": 1266.4623,
+          "max": 1371.0117,
+          "invalidSamples": 0
+        },
+        "firstDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1925.3231999999998,
+          "min": 1910.4514,
+          "max": 1964.3715,
+          "invalidSamples": 0
+        },
+        "refreshInputRoundTripMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 802.4088000000047,
+          "min": 794.1797000000079,
+          "max": 852.5169000000024,
+          "invalidSamples": 0
+        },
+        "resizeIPC": {
+          "unit": "count",
+          "count": 5,
+          "median": 8,
+          "min": 7,
+          "max": 8,
+          "invalidSamples": 0
+        },
+        "initialRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1706.0604,
+          "min": 1691.7446,
+          "max": 1735.4107,
+          "invalidSamples": 0
+        },
+        "forcedRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 878.5256999999983,
+          "min": 864.704899999997,
+          "max": 930.6570999999967,
+          "invalidSamples": 0
+        },
+        "automaticWarmRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 943.9271000000008,
+          "min": 912.4599000000017,
+          "max": 1182.523699999998,
+          "invalidSamples": 0
+        },
+        "externalPrivateTotal": {
+          "unit": "MB",
+          "count": 5,
+          "median": 156.5390625,
+          "min": 155.49609375,
+          "max": 186.07421875,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 103.265625,
+          "min": 102.63671875,
+          "max": 131.8203125,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "invalidSamples": 0
+        },
+        "eventLoopMax": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1140.850687,
+          "min": 1056.964607,
+          "max": 1157.627903,
+          "invalidSamples": 0
+        },
+        "claudeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 1453.5866999999998,
+          "min": 1107.0868999999998,
+          "max": 1727.2613999999999,
+          "invalidSamples": 0
+        },
+        "claudeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 689.518799999998,
+          "min": 467.1136000000115,
+          "max": 925.3463999999949,
+          "invalidSamples": 0
+        },
+        "opencodeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 728.3134,
+          "min": 417.1466999999999,
+          "max": 1034.9035999999999,
+          "invalidSamples": 0
+        },
+        "opencodeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 613.3202999999994,
+          "min": 393.69830000000366,
+          "max": 850.3309000000008,
+          "invalidSamples": 0
+        },
+        "codexInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 266.70450000000005,
+          "min": 49.82079999999996,
+          "max": 582.2260000000001,
+          "invalidSamples": 0
+        },
+        "codexForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 202.7054500000013,
+          "min": 4.6555999999982305,
+          "max": 440.597299999994,
+          "invalidSamples": 0
+        },
+        "claudeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.047450000002697834,
+          "min": 0.027900000000954606,
+          "max": 0.8756000000000199,
+          "invalidSamples": 0
+        },
+        "opencodeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 435.42710000000255,
+          "min": 393.19779999999446,
+          "max": 597.2553,
+          "invalidSamples": 0
+        },
+        "codexSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.11785000000236323,
+          "min": 0.07730000000447035,
+          "max": 0.5257000000000289,
+          "invalidSamples": 0
+        },
+        "BrowserCPU": {
+          "unit": "%",
+          "count": 325,
+          "median": 0.07875442488349779,
+          "min": 0.06793242872259048,
+          "max": 8.329848942262906,
+          "invalidSamples": 0
+        },
+        "BrowserWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 194.764,
+          "min": 120.6,
+          "max": 219.884,
+          "invalidSamples": 0
+        },
+        "BrowserPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 156.588,
+          "min": 81.58,
+          "max": 182.736,
+          "invalidSamples": 0
+        },
+        "TabCPU": {
+          "unit": "%",
+          "count": 325,
+          "median": 0,
+          "min": 0,
+          "max": 0.07149825719377244,
+          "invalidSamples": 0
+        },
+        "TabWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 77.896,
+          "min": 77.408,
+          "max": 79.648,
+          "invalidSamples": 0
+        },
+        "TabPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 26.296,
+          "min": 25.208,
+          "max": 28.416,
+          "invalidSamples": 0
+        },
+        "GPUCPU": {
+          "unit": "%",
+          "count": 325,
+          "median": 0.012907930262138413,
+          "min": 0.009848979022169605,
+          "max": 0.33429196774655856,
+          "invalidSamples": 0
+        },
+        "GPUWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 101.52,
+          "min": 100.076,
+          "max": 102.356,
+          "invalidSamples": 0
+        },
+        "GPUPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 96.616,
+          "min": 86.188,
+          "max": 99.228,
+          "invalidSamples": 0
+        },
+        "UtilityCPU": {
+          "unit": "%",
+          "count": 325,
+          "median": 0,
+          "min": 0,
+          "max": 0.2709327072467214,
+          "invalidSamples": 0
+        },
+        "UtilityWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 47.332,
+          "min": 47.016,
+          "max": 47.38,
+          "invalidSamples": 0
+        },
+        "UtilityPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 12.016,
+          "min": 11.768,
+          "max": 12.24,
+          "invalidSamples": 0
+        },
+        "widgetScriptDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1.5130000000000001,
+          "min": 1.185,
+          "max": 1.7570000000000001,
+          "invalidSamples": 0
+        },
+        "widgetLayoutDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1.5839999999999999,
+          "min": 1.4549999999999998,
+          "max": 1.694,
+          "invalidSamples": 0
+        },
+        "widgetTaskDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 8.713000000000001,
+          "min": 8.077,
+          "max": 10.200000000000001,
+          "invalidSamples": 0
+        }
+      }
+    },
+    {
+      "scenario": "packaged profiling build/large/full/65s",
+      "settingsClosed": true,
+      "runs": 5,
+      "observationMs": [
+        65305.93550000001,
+        65888.8982,
+        65036.243500000004,
+        65678.6855,
+        65785.7857
+      ],
+      "measurements": {
+        "launchToVisibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1336,
+          "min": 1206,
+          "max": 1423,
+          "invalidSamples": 0
+        },
+        "launchToDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1921,
+          "min": 1792,
+          "max": 2760,
+          "invalidSamples": 0
+        },
+        "visibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1259.0387,
+          "min": 1139.3398,
+          "max": 1353.2511,
+          "invalidSamples": 0
+        },
+        "firstDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1843.8685,
+          "min": 1724.6163,
+          "max": 2687.663,
+          "invalidSamples": 0
+        },
+        "refreshInputRoundTripMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 801.0677999999898,
+          "min": 794.5350999999937,
+          "max": 841.4585999999981,
+          "invalidSamples": 0
+        },
+        "resizeIPC": {
+          "unit": "count",
+          "count": 5,
+          "median": 8,
+          "min": 8,
+          "max": 9,
+          "invalidSamples": 0
+        },
+        "initialRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1626.5063,
+          "min": 1518.998,
+          "max": 2474.6706,
+          "invalidSamples": 0
+        },
+        "forcedRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 882.9076999999961,
+          "min": 866.0656000000017,
+          "max": 928.7739000000001,
+          "invalidSamples": 0
+        },
+        "automaticWarmRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 957.741700000006,
+          "min": 941.3744000000006,
+          "max": 1398.0048000000024,
+          "invalidSamples": 0
+        },
+        "externalPrivateTotal": {
+          "unit": "MB",
+          "count": 5,
+          "median": 160.15625,
+          "min": 158.2109375,
+          "max": 193.57421875,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 106.3515625,
+          "min": 102.40234375,
+          "max": 134.96875,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "invalidSamples": 0
+        },
+        "eventLoopMax": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1076.887551,
+          "min": 932.184063,
+          "max": 1303.379967,
+          "invalidSamples": 0
+        },
+        "claudeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 1518.3085999999998,
+          "min": 1072.0074,
+          "max": 2474.1309,
+          "invalidSamples": 0
+        },
+        "claudeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 694.1258000000016,
+          "min": 461.944599999988,
+          "max": 924.1695000000036,
+          "invalidSamples": 0
+        },
+        "opencodeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 649.6552999999999,
+          "min": 383.91139999999996,
+          "max": 1027.7045,
+          "invalidSamples": 0
+        },
+        "opencodeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 613.1253500000021,
+          "min": 393.89229999999225,
+          "max": 839.776199999993,
+          "invalidSamples": 0
+        },
+        "codexInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 245.98100000000005,
+          "min": 50.67020000000002,
+          "max": 526.4114999999999,
+          "invalidSamples": 0
+        },
+        "codexForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 203.3489499999996,
+          "min": 5.0099000000045635,
+          "max": 440.1107999999949,
+          "invalidSamples": 0
+        },
+        "claudeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.05169999999998254,
+          "min": 0.029399999999441206,
+          "max": 1.5223999999999762,
+          "invalidSamples": 0
+        },
+        "opencodeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 425.9730499999989,
+          "min": 382.80600000000004,
+          "max": 683.2204999999958,
+          "invalidSamples": 0
+        },
+        "codexSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.11699999999711963,
+          "min": 0.07409999999799766,
+          "max": 0.49250000000006366,
+          "invalidSamples": 0
+        },
+        "BrowserCPU": {
+          "unit": "%",
+          "count": 323,
+          "median": 0.0746843578573098,
+          "min": 0.06488227667676512,
+          "max": 8.197209469000219,
+          "invalidSamples": 0
+        },
+        "BrowserWorkingSet": {
+          "unit": "MB",
+          "count": 323,
+          "median": 194.316,
+          "min": 121.116,
+          "max": 220.26,
+          "invalidSamples": 0
+        },
+        "BrowserPrivate": {
+          "unit": "MB",
+          "count": 323,
+          "median": 155.572,
+          "min": 81.828,
+          "max": 182.112,
+          "invalidSamples": 0
+        },
+        "TabCPU": {
+          "unit": "%",
+          "count": 322,
+          "median": 0,
+          "min": 0,
+          "max": 0.2043322642307938,
+          "invalidSamples": 1
+        },
+        "TabWorkingSet": {
+          "unit": "MB",
+          "count": 323,
+          "median": 78.864,
+          "min": 77.34,
+          "max": 82.82,
+          "invalidSamples": 0
+        },
+        "TabPrivate": {
+          "unit": "MB",
+          "count": 323,
+          "median": 27.548,
+          "min": 25.328,
+          "max": 30.584,
+          "invalidSamples": 0
+        },
+        "GPUCPU": {
+          "unit": "%",
+          "count": 322,
+          "median": 0.01133106307574594,
+          "min": 0.008414414699241484,
+          "max": 0.16425916129922738,
+          "invalidSamples": 1
+        },
+        "GPUWorkingSet": {
+          "unit": "MB",
+          "count": 323,
+          "median": 102.264,
+          "min": 100.86,
+          "max": 104.54,
+          "invalidSamples": 0
+        },
+        "GPUPrivate": {
+          "unit": "MB",
+          "count": 323,
+          "median": 96.472,
+          "min": 88.708,
+          "max": 102.972,
+          "invalidSamples": 0
+        },
+        "UtilityCPU": {
+          "unit": "%",
+          "count": 322,
+          "median": 0,
+          "min": 0,
+          "max": 0.06346194558595705,
+          "invalidSamples": 1
+        },
+        "UtilityWorkingSet": {
+          "unit": "MB",
+          "count": 323,
+          "median": 47.192,
+          "min": 46.92,
+          "max": 47.612,
+          "invalidSamples": 0
+        },
+        "UtilityPrivate": {
+          "unit": "MB",
+          "count": 323,
+          "median": 11.92,
+          "min": 11.608,
+          "max": 12.352,
+          "invalidSamples": 0
+        },
+        "widgetScriptDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1.6869999999999998,
+          "min": 1.498,
+          "max": 2.1020000000000003,
+          "invalidSamples": 0
+        },
+        "widgetLayoutDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 2.355,
+          "min": 1.9689999999999999,
+          "max": 2.7369999999999997,
+          "invalidSamples": 0
+        },
+        "widgetTaskDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 10.614,
+          "min": 9.781,
+          "max": 23.226,
+          "invalidSamples": 0
+        }
+      }
+    },
+    {
+      "scenario": "packaged profiling build/large/hidden/65s",
+      "settingsClosed": true,
+      "runs": 5,
+      "observationMs": [
+        65635.748,
+        65540.7463,
+        65935.66010000001,
+        65662.7758,
+        65605.2703
+      ],
+      "measurements": {
+        "launchToVisibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1609,
+          "min": 1480,
+          "max": 1877,
+          "invalidSamples": 0
+        },
+        "launchToDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 2283,
+          "min": 2129,
+          "max": 2566,
+          "invalidSamples": 0
+        },
+        "visibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1531.4144000000001,
+          "min": 1404.23,
+          "max": 1711.9076,
+          "invalidSamples": 0
+        },
+        "firstDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 2205.7351,
+          "min": 2047.3971999999999,
+          "max": 2468.5233,
+          "invalidSamples": 0
+        },
+        "refreshInputRoundTripMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 870.4674000000086,
+          "min": 846.2219000000041,
+          "max": 1094.3689000000013,
+          "invalidSamples": 0
+        },
+        "resizeIPC": {
+          "unit": "count",
+          "count": 5,
+          "median": 8,
+          "min": 7,
+          "max": 8,
+          "invalidSamples": 0
+        },
+        "initialRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1927.5087000000003,
+          "min": 1767.2723,
+          "max": 2178.6492,
+          "invalidSamples": 0
+        },
+        "forcedRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 965.067200000005,
+          "min": 923.9038,
+          "max": 1198.7586999999912,
+          "invalidSamples": 0
+        },
+        "automaticWarmRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1197.3260999999984,
+          "min": 1073.1703000000052,
+          "max": 1378.0274000000063,
+          "invalidSamples": 0
+        },
+        "externalPrivateTotal": {
+          "unit": "MB",
+          "count": 5,
+          "median": 157.3125,
+          "min": 146.7265625,
+          "max": 176.515625,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 102.671875,
+          "min": 92.8046875,
+          "max": 120.2890625,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "invalidSamples": 0
+        },
+        "eventLoopMax": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1301.282815,
+          "min": 1186.988031,
+          "max": 1414.529023,
+          "invalidSamples": 0
+        },
+        "claudeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 1641.7395,
+          "min": 1188.9823999999999,
+          "max": 2178.1808,
+          "invalidSamples": 0
+        },
+        "claudeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 810.0504499999952,
+          "min": 490.02240000000165,
+          "max": 1198.7066999999952,
+          "invalidSamples": 0
+        },
+        "opencodeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 814.59435,
+          "min": 446.70079999999984,
+          "max": 1268.7803999999999,
+          "invalidSamples": 0
+        },
+        "opencodeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 716.7664499999955,
+          "min": 405.0671000000002,
+          "max": 1086.325199999992,
+          "invalidSamples": 0
+        },
+        "codexInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 290.12675,
+          "min": 58.87339999999995,
+          "max": 682.3859000000001,
+          "invalidSamples": 0
+        },
+        "codexForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 212.31515000000218,
+          "min": 7.11250000000291,
+          "max": 603.0359000000026,
+          "invalidSamples": 0
+        },
+        "claudeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.07499999999885176,
+          "min": 0.02809999999590218,
+          "max": 6.709799999999973,
+          "invalidSamples": 0
+        },
+        "opencodeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 527.1603,
+          "min": 404.8368000000046,
+          "max": 698.6866000000009,
+          "invalidSamples": 0
+        },
+        "codexSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.12935000000140917,
+          "min": 0.07690000000002328,
+          "max": 0.6326000000000249,
+          "invalidSamples": 0
+        },
+        "BrowserCPU": {
+          "unit": "%",
+          "count": 322,
+          "median": 0.08299252364307635,
+          "min": 0.06780350572043181,
+          "max": 9.033190461564615,
+          "invalidSamples": 0
+        },
+        "BrowserWorkingSet": {
+          "unit": "MB",
+          "count": 322,
+          "median": 193.712,
+          "min": 120.392,
+          "max": 217.8,
+          "invalidSamples": 0
+        },
+        "BrowserPrivate": {
+          "unit": "MB",
+          "count": 322,
+          "median": 156.256,
+          "min": 80.68,
+          "max": 180.692,
+          "invalidSamples": 0
+        },
+        "TabCPU": {
+          "unit": "%",
+          "count": 322,
+          "median": 0,
+          "min": 0,
+          "max": 0.14726708833292337,
+          "invalidSamples": 0
+        },
+        "TabWorkingSet": {
+          "unit": "MB",
+          "count": 322,
+          "median": 80.624,
+          "min": 77.816,
+          "max": 82.632,
+          "invalidSamples": 0
+        },
+        "TabPrivate": {
+          "unit": "MB",
+          "count": 322,
+          "median": 27.2,
+          "min": 25.24,
+          "max": 30.364,
+          "invalidSamples": 0
+        },
+        "GPUCPU": {
+          "unit": "%",
+          "count": 322,
+          "median": 0.01090181313055015,
+          "min": 0.009090548801632832,
+          "max": 0.05232585602505787,
+          "invalidSamples": 0
+        },
+        "GPUWorkingSet": {
+          "unit": "MB",
+          "count": 322,
+          "median": 101.104,
+          "min": 100.032,
+          "max": 101.708,
+          "invalidSamples": 0
+        },
+        "GPUPrivate": {
+          "unit": "MB",
+          "count": 322,
+          "median": 97.272,
+          "min": 94.304,
+          "max": 98.876,
+          "invalidSamples": 0
+        },
+        "UtilityCPU": {
+          "unit": "%",
+          "count": 322,
+          "median": 0,
+          "min": 0,
+          "max": 0.07497570591848839,
+          "invalidSamples": 0
+        },
+        "UtilityWorkingSet": {
+          "unit": "MB",
+          "count": 322,
+          "median": 47.268,
+          "min": 46.936,
+          "max": 47.516,
+          "invalidSamples": 0
+        },
+        "UtilityPrivate": {
+          "unit": "MB",
+          "count": 322,
+          "median": 12.02,
+          "min": 11.584,
+          "max": 12.228,
+          "invalidSamples": 0
+        },
+        "widgetScriptDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1.645,
+          "min": 1.547,
+          "max": 2.092,
+          "invalidSamples": 0
+        },
+        "widgetLayoutDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 2.877,
+          "min": 2.866,
+          "max": 5.348999999999999,
+          "invalidSamples": 0
+        },
+        "widgetTaskDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 17.137,
+          "min": 15.862000000000002,
+          "max": 26.729,
+          "invalidSamples": 0
+        }
+      }
+    },
+    {
+      "scenario": "packaged profiling build/large/settings/65s",
+      "settingsClosed": false,
+      "runs": 5,
+      "observationMs": [
+        65996.74600000001,
+        65053.1081,
+        65025.6431,
+        66002.11540000001,
+        65090.405600000006
+      ],
+      "measurements": {
+        "launchToVisibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1570,
+          "min": 1503,
+          "max": 1627,
+          "invalidSamples": 0
+        },
+        "launchToDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 2154,
+          "min": 2083,
+          "max": 2202,
+          "invalidSamples": 0
+        },
+        "visibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1497.5367999999999,
+          "min": 1432.3661,
+          "max": 1557.2236,
+          "invalidSamples": 0
+        },
+        "firstDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 2081.8172,
+          "min": 2010.6965,
+          "max": 2131.5463,
+          "invalidSamples": 0
+        },
+        "refreshInputRoundTripMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 824.3996999999945,
+          "min": 787.4255000000121,
+          "max": 1113.959799999997,
+          "invalidSamples": 0
+        },
+        "resizeIPC": {
+          "unit": "count",
+          "count": 5,
+          "median": 8,
+          "min": 7,
+          "max": 9,
+          "invalidSamples": 0
+        },
+        "initialRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1862.2259000000001,
+          "min": 1790.6242,
+          "max": 1877.6675,
+          "invalidSamples": 0
+        },
+        "forcedRefresh": {
+          "unit": "ms",
+          "count": 6,
+          "median": 897.8854999999967,
+          "min": 861.4431999999942,
+          "max": 1230.3540000000066,
+          "invalidSamples": 0
+        },
+        "automaticWarmRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 937.2750000000015,
+          "min": 919.4774000000034,
+          "max": 1079.9837999999945,
+          "invalidSamples": 0
+        },
+        "externalPrivateTotal": {
+          "unit": "MB",
+          "count": 5,
+          "median": 180.1171875,
+          "min": 178.14453125,
+          "max": 209.11328125,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 105.953125,
+          "min": 100.0546875,
+          "max": 135.7578125,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 5,
+          "min": 5,
+          "max": 5,
+          "invalidSamples": 0
+        },
+        "eventLoopMax": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1290.797055,
+          "min": 1232.076799,
+          "max": 1341.128703,
+          "invalidSamples": 0
+        },
+        "claudeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 1537.2387999999999,
+          "min": 1198.8533000000002,
+          "max": 1877.3383000000001,
+          "invalidSamples": 0
+        },
+        "claudeForced": {
+          "unit": "ms",
+          "count": 12,
+          "median": 782.9463499999983,
+          "min": 455.3043999999936,
+          "max": 1230.2388000000064,
+          "invalidSamples": 0
+        },
+        "opencodeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 853.69345,
+          "min": 537.1654,
+          "max": 1196.3252,
+          "invalidSamples": 0
+        },
+        "opencodeForced": {
+          "unit": "ms",
+          "count": 12,
+          "median": 691.6437500000029,
+          "min": 380.9603999999963,
+          "max": 1111.7638999999908,
+          "invalidSamples": 0
+        },
+        "codexInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 321.35455,
+          "min": 48.888099999999895,
+          "max": 637.2946999999999,
+          "invalidSamples": 0
+        },
+        "codexForced": {
+          "unit": "ms",
+          "count": 12,
+          "median": 196.7545499999942,
+          "min": 5.3237000000081025,
+          "max": 604.3368999999948,
+          "invalidSamples": 0
+        },
+        "claudeSynchronous": {
+          "unit": "ms",
+          "count": 32,
+          "median": 0.053999999999973625,
+          "min": 0.02899999999499414,
+          "max": 1.1458000000000084,
+          "invalidSamples": 0
+        },
+        "opencodeSynchronous": {
+          "unit": "ms",
+          "count": 32,
+          "median": 456.5055500000017,
+          "min": 380.77449999999953,
+          "max": 649.3913,
+          "invalidSamples": 0
+        },
+        "codexSynchronous": {
+          "unit": "ms",
+          "count": 32,
+          "median": 0.11395000000004529,
+          "min": 0.06260000000474975,
+          "max": 0.5269000000000688,
+          "invalidSamples": 0
+        },
+        "BrowserCPU": {
+          "unit": "%",
+          "count": 321,
+          "median": 0.09160589750267674,
+          "min": 0.06693470175417805,
+          "max": 6.578473988211407,
+          "invalidSamples": 0
+        },
+        "BrowserWorkingSet": {
+          "unit": "MB",
+          "count": 321,
+          "median": 197.712,
+          "min": 124.912,
+          "max": 222.28,
+          "invalidSamples": 0
+        },
+        "BrowserPrivate": {
+          "unit": "MB",
+          "count": 321,
+          "median": 159.248,
+          "min": 83.46,
+          "max": 184.088,
+          "invalidSamples": 0
+        },
+        "TabCPU": {
+          "unit": "%",
+          "count": 642,
+          "median": 0,
+          "min": 0,
+          "max": 0.541238600708648,
+          "invalidSamples": 0
+        },
+        "TabWorkingSet": {
+          "unit": "MB",
+          "count": 642,
+          "median": 88.96600000000001,
+          "min": 77.352,
+          "max": 100.124,
+          "invalidSamples": 0
+        },
+        "TabPrivate": {
+          "unit": "MB",
+          "count": 642,
+          "median": 27.296,
+          "min": 24.904,
+          "max": 29.96,
+          "invalidSamples": 0
+        },
+        "GPUCPU": {
+          "unit": "%",
+          "count": 321,
+          "median": 0.01545648932482766,
+          "min": 0.008438974019909009,
+          "max": 4.0351590961863355,
+          "invalidSamples": 0
+        },
+        "GPUWorkingSet": {
+          "unit": "MB",
+          "count": 321,
+          "median": 105.9,
+          "min": 104.408,
+          "max": 108.76,
+          "invalidSamples": 0
+        },
+        "GPUPrivate": {
+          "unit": "MB",
+          "count": 321,
+          "median": 108.976,
+          "min": 102.4,
+          "max": 116.316,
+          "invalidSamples": 0
+        },
+        "UtilityCPU": {
+          "unit": "%",
+          "count": 321,
+          "median": 0,
+          "min": 0,
+          "max": 0.05995465608686131,
+          "invalidSamples": 0
+        },
+        "UtilityWorkingSet": {
+          "unit": "MB",
+          "count": 321,
+          "median": 47.336,
+          "min": 47.04,
+          "max": 47.44,
+          "invalidSamples": 0
+        },
+        "UtilityPrivate": {
+          "unit": "MB",
+          "count": 321,
+          "median": 12,
+          "min": 11.68,
+          "max": 12.156,
+          "invalidSamples": 0
+        },
+        "widgetScriptDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1.913,
+          "min": 1.61,
+          "max": 2.3280000000000003,
+          "invalidSamples": 0
+        },
+        "widgetLayoutDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 2.096,
+          "min": 2,
+          "max": 3.0100000000000002,
+          "invalidSamples": 0
+        },
+        "widgetTaskDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 10.832999999999998,
+          "min": 10.286,
+          "max": 75.758,
+          "invalidSamples": 0
+        },
+        "settingsScriptDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "invalidSamples": 0
+        },
+        "settingsLayoutDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 0.596,
+          "min": 0.535,
+          "max": 0.674,
+          "invalidSamples": 0
+        },
+        "settingsTaskDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 4.656000000000001,
+          "min": 4.517,
+          "max": 8.074,
+          "invalidSamples": 0
+        }
+      }
+    },
+    {
+      "scenario": "packaged profiling build/small/compact/65s",
+      "settingsClosed": true,
+      "runs": 5,
+      "observationMs": [
+        65729.6908,
+        65681.4402,
+        65586.1238,
+        65613.02040000001,
+        65629.9947
+      ],
+      "measurements": {
+        "launchToVisibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 820,
+          "min": 785,
+          "max": 907,
+          "invalidSamples": 0
+        },
+        "launchToDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 856,
+          "min": 815,
+          "max": 908,
+          "invalidSamples": 0
+        },
+        "visibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 741.9285000000001,
+          "min": 710.0743,
+          "max": 824.8891,
+          "invalidSamples": 0
+        },
+        "firstDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 782.1606,
+          "min": 739.8905,
+          "max": 826.5855,
+          "invalidSamples": 0
+        },
+        "refreshInputRoundTripMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 3.7563000000081956,
+          "min": 3.5010000000038417,
+          "max": 5.895600000003469,
+          "invalidSamples": 0
+        },
+        "resizeIPC": {
+          "unit": "count",
+          "count": 5,
+          "median": 6,
+          "min": 6,
+          "max": 6,
+          "invalidSamples": 0
+        },
+        "initialRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 37.93520000000001,
+          "min": 36.816,
+          "max": 39.69319999999999,
+          "invalidSamples": 0
+        },
+        "forcedRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 4.915800000002491,
+          "min": 4.696700000000419,
+          "max": 7.409700000003795,
+          "invalidSamples": 0
+        },
+        "automaticWarmRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 6.358200000002398,
+          "min": 5.637600000001839,
+          "max": 10.063300000001618,
+          "invalidSamples": 0
+        },
+        "externalPrivateTotal": {
+          "unit": "MB",
+          "count": 5,
+          "median": 81.62109375,
+          "min": 78.9296875,
+          "max": 84.609375,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 29.79296875,
+          "min": 29.14453125,
+          "max": 29.9140625,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "invalidSamples": 0
+        },
+        "eventLoopMax": {
+          "unit": "ms",
+          "count": 5,
+          "median": 114.163711,
+          "min": 108.003327,
+          "max": 119.537663,
+          "invalidSamples": 0
+        },
+        "claudeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 35.40399999999998,
+          "min": 31.032700000000006,
+          "max": 39.36990000000003,
+          "invalidSamples": 0
+        },
+        "claudeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 4.556049999999232,
+          "min": 3.0144000000000233,
+          "max": 7.016599999988102,
+          "invalidSamples": 0
+        },
+        "opencodeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 4.322800000000001,
+          "min": 2.2815999999999974,
+          "max": 6.410599999999988,
+          "invalidSamples": 0
+        },
+        "opencodeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 2.5961499999975786,
+          "min": 1.4230999999999767,
+          "max": 4.957699999999022,
+          "invalidSamples": 0
+        },
+        "codexInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 28.385450000000006,
+          "min": 25.5068,
+          "max": 32.08260000000001,
+          "invalidSamples": 0
+        },
+        "codexForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 2.8550500000055763,
+          "min": 1.7776000000012573,
+          "max": 4.883699999991222,
+          "invalidSamples": 0
+        },
+        "claudeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.06890000000237251,
+          "min": 0.02899999999499414,
+          "max": 0.852499999999992,
+          "invalidSamples": 0
+        },
+        "opencodeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 1.6437499999992724,
+          "min": 1.2687000000005355,
+          "max": 3.863200000000006,
+          "invalidSamples": 0
+        },
+        "codexSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.10365000000001601,
+          "min": 0.05730000000039581,
+          "max": 0.580900000000014,
+          "invalidSamples": 0
+        },
+        "BrowserCPU": {
+          "unit": "%",
+          "count": 323,
+          "median": 0.08731428240619676,
+          "min": 0.06935232365318991,
+          "max": 0.5377909937400495,
+          "invalidSamples": 2
+        },
+        "BrowserWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 109.564,
+          "min": 106.116,
+          "max": 113.416,
+          "invalidSamples": 0
+        },
+        "BrowserPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 71.22,
+          "min": 66.672,
+          "max": 76.508,
+          "invalidSamples": 0
+        },
+        "TabCPU": {
+          "unit": "%",
+          "count": 323,
+          "median": 0,
+          "min": 0,
+          "max": 0.16201358141026398,
+          "invalidSamples": 2
+        },
+        "TabWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 80.476,
+          "min": 78.06,
+          "max": 82.416,
+          "invalidSamples": 0
+        },
+        "TabPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 27.996,
+          "min": 25.228,
+          "max": 30.224,
+          "invalidSamples": 0
+        },
+        "GPUCPU": {
+          "unit": "%",
+          "count": 324,
+          "median": 0.015508016971431653,
+          "min": 0.009268039991592564,
+          "max": 0.17816385033939508,
+          "invalidSamples": 1
+        },
+        "GPUWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 100.1,
+          "min": 98.772,
+          "max": 100.888,
+          "invalidSamples": 0
+        },
+        "GPUPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 85.712,
+          "min": 83.716,
+          "max": 88.372,
+          "invalidSamples": 0
+        },
+        "UtilityCPU": {
+          "unit": "%",
+          "count": 325,
+          "median": 0,
+          "min": 0,
+          "max": 0.34135750986521707,
+          "invalidSamples": 0
+        },
+        "UtilityWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 47.256,
+          "min": 47.04,
+          "max": 47.392,
+          "invalidSamples": 0
+        },
+        "UtilityPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 11.984,
+          "min": 11.724,
+          "max": 12.176,
+          "invalidSamples": 0
+        },
+        "widgetScriptDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1.4760000000000002,
+          "min": 1.055,
+          "max": 2.016,
+          "invalidSamples": 0
+        },
+        "widgetLayoutDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1.82,
+          "min": 1.366,
+          "max": 2.25,
+          "invalidSamples": 0
+        },
+        "widgetTaskDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 9.447,
+          "min": 7.538,
+          "max": 25.626,
+          "invalidSamples": 0
+        }
+      }
+    },
+    {
+      "scenario": "packaged profiling build/small/full/65s",
+      "settingsClosed": true,
+      "runs": 5,
+      "observationMs": [
+        65610.3752,
+        65629.8533,
+        65720.5114,
+        65742.48079999999,
+        65731.6235
+      ],
+      "measurements": {
+        "launchToVisibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 891,
+          "min": 811,
+          "max": 1140,
+          "invalidSamples": 0
+        },
+        "launchToDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 912,
+          "min": 842,
+          "max": 1172,
+          "invalidSamples": 0
+        },
+        "visibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 821.5835,
+          "min": 739.1811,
+          "max": 1048.3237,
+          "invalidSamples": 0
+        },
+        "firstDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 842.5391,
+          "min": 769.5958,
+          "max": 1079.7416,
+          "invalidSamples": 0
+        },
+        "refreshInputRoundTripMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 3.736700000008568,
+          "min": 3.4708000000100583,
+          "max": 4.144700000004377,
+          "invalidSamples": 0
+        },
+        "resizeIPC": {
+          "unit": "count",
+          "count": 5,
+          "median": 6,
+          "min": 6,
+          "max": 6,
+          "invalidSamples": 0
+        },
+        "initialRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 43.6893,
+          "min": 36.14589999999998,
+          "max": 53.6112,
+          "invalidSamples": 0
+        },
+        "forcedRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 5.2960000000020955,
+          "min": 4.499800000005052,
+          "max": 5.670400000002701,
+          "invalidSamples": 0
+        },
+        "automaticWarmRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 7.193499999993946,
+          "min": 5.5548000000053435,
+          "max": 8.345000000001164,
+          "invalidSamples": 0
+        },
+        "externalPrivateTotal": {
+          "unit": "MB",
+          "count": 5,
+          "median": 83.328125,
+          "min": 79.29296875,
+          "max": 83.765625,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 30.3671875,
+          "min": 29.69140625,
+          "max": 30.99609375,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "invalidSamples": 0
+        },
+        "eventLoopMax": {
+          "unit": "ms",
+          "count": 5,
+          "median": 122.486783,
+          "min": 121.241599,
+          "max": 151.781375,
+          "invalidSamples": 0
+        },
+        "claudeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 40.27985000000001,
+          "min": 30.756,
+          "max": 53.144600000000025,
+          "invalidSamples": 0
+        },
+        "claudeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 4.157500000001164,
+          "min": 2.89429999999993,
+          "max": 5.640900000013062,
+          "invalidSamples": 0
+        },
+        "opencodeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 5.357250000000022,
+          "min": 2.102299999999957,
+          "max": 12.208799999999997,
+          "invalidSamples": 0
+        },
+        "opencodeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 2.184000000001106,
+          "min": 1.338900000002468,
+          "max": 3.2445000000006985,
+          "invalidSamples": 0
+        },
+        "codexInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 30.95735000000002,
+          "min": 24.033200000000022,
+          "max": 35.23739999999998,
+          "invalidSamples": 0
+        },
+        "codexForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 2.7489999999961583,
+          "min": 1.8172000000049593,
+          "max": 4.077399999994668,
+          "invalidSamples": 0
+        },
+        "claudeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.0645500000064203,
+          "min": 0.0313999999925727,
+          "max": 1.4045999999999879,
+          "invalidSamples": 0
+        },
+        "opencodeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 1.656349999999719,
+          "min": 1.21480000000156,
+          "max": 7.250800000000027,
+          "invalidSamples": 0
+        },
+        "codexSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.10580000000092582,
+          "min": 0.05109999999694992,
+          "max": 0.6272999999999911,
+          "invalidSamples": 0
+        },
+        "BrowserCPU": {
+          "unit": "%",
+          "count": 325,
+          "median": 0.08126626275689412,
+          "min": 0.06655484592391889,
+          "max": 0.6167247758159348,
+          "invalidSamples": 0
+        },
+        "BrowserWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 109.988,
+          "min": 106.028,
+          "max": 113.532,
+          "invalidSamples": 0
+        },
+        "BrowserPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 71.42,
+          "min": 66.348,
+          "max": 75.808,
+          "invalidSamples": 0
+        },
+        "TabCPU": {
+          "unit": "%",
+          "count": 325,
+          "median": 0,
+          "min": 0,
+          "max": 0.2756845020091117,
+          "invalidSamples": 0
+        },
+        "TabWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 79.356,
+          "min": 77.22,
+          "max": 83.832,
+          "invalidSamples": 0
+        },
+        "TabPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 27.184,
+          "min": 25.824,
+          "max": 31.928,
+          "invalidSamples": 0
+        },
+        "GPUCPU": {
+          "unit": "%",
+          "count": 325,
+          "median": 0.01201366478202815,
+          "min": 0.008583759526974963,
+          "max": 0.18304052776795285,
+          "invalidSamples": 0
+        },
+        "GPUWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 100.78,
+          "min": 99.3,
+          "max": 102.052,
+          "invalidSamples": 0
+        },
+        "GPUPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 88.424,
+          "min": 85.456,
+          "max": 91.148,
+          "invalidSamples": 0
+        },
+        "UtilityCPU": {
+          "unit": "%",
+          "count": 325,
+          "median": 0,
+          "min": 0,
+          "max": 0.053669316743379415,
+          "invalidSamples": 0
+        },
+        "UtilityWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 47.336,
+          "min": 47.148,
+          "max": 47.496,
+          "invalidSamples": 0
+        },
+        "UtilityPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 12.06,
+          "min": 11.772,
+          "max": 12.272,
+          "invalidSamples": 0
+        },
+        "widgetScriptDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1.8370000000000002,
+          "min": 1.554,
+          "max": 2.2729999999999997,
+          "invalidSamples": 0
+        },
+        "widgetLayoutDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 2.2430000000000003,
+          "min": 1.966,
+          "max": 3.065,
+          "invalidSamples": 0
+        },
+        "widgetTaskDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 20.597,
+          "min": 10.966,
+          "max": 33.45,
+          "invalidSamples": 0
+        }
+      }
+    },
+    {
+      "scenario": "packaged profiling build/small/hidden/65s",
+      "settingsClosed": true,
+      "runs": 5,
+      "observationMs": [
+        65627.06980000001,
+        65753.3907,
+        65619.7964,
+        65689.08750000001,
+        65605.554
+      ],
+      "measurements": {
+        "launchToVisibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 839,
+          "min": 792,
+          "max": 1190,
+          "invalidSamples": 0
+        },
+        "launchToDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 863,
+          "min": 828,
+          "max": 1238,
+          "invalidSamples": 0
+        },
+        "visibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 771.1374999999999,
+          "min": 715.1083,
+          "max": 1095.3723,
+          "invalidSamples": 0
+        },
+        "firstDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 795.9764,
+          "min": 751.6145,
+          "max": 1143.433,
+          "invalidSamples": 0
+        },
+        "refreshInputRoundTripMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 9.482499999998254,
+          "min": 8.123699999996461,
+          "max": 27.859800000005635,
+          "invalidSamples": 0
+        },
+        "resizeIPC": {
+          "unit": "count",
+          "count": 5,
+          "median": 6,
+          "min": 6,
+          "max": 6,
+          "invalidSamples": 0
+        },
+        "initialRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 43.71100000000001,
+          "min": 39.43360000000001,
+          "max": 48.07560000000001,
+          "invalidSamples": 0
+        },
+        "forcedRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 7.454400000002352,
+          "min": 6.529999999998836,
+          "max": 14.543100000009872,
+          "invalidSamples": 0
+        },
+        "automaticWarmRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 5.897600000003877,
+          "min": 5.239299999993818,
+          "max": 7.700199999999313,
+          "invalidSamples": 0
+        },
+        "externalPrivateTotal": {
+          "unit": "MB",
+          "count": 5,
+          "median": 78.1171875,
+          "min": 77.6640625,
+          "max": 81.24609375,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 27.828125,
+          "min": 27.62109375,
+          "max": 28.6875,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "invalidSamples": 0
+        },
+        "eventLoopMax": {
+          "unit": "ms",
+          "count": 5,
+          "median": 126.156799,
+          "min": 123.273215,
+          "max": 152.305663,
+          "invalidSamples": 0
+        },
+        "claudeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 39.09379999999999,
+          "min": 34.624900000000025,
+          "max": 45.33190000000002,
+          "invalidSamples": 0
+        },
+        "claudeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 6.591899999999441,
+          "min": 4.860000000000582,
+          "max": 13.619399999995949,
+          "invalidSamples": 0
+        },
+        "opencodeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 4.357050000000001,
+          "min": 1.8135999999999797,
+          "max": 10.177500000000009,
+          "invalidSamples": 0
+        },
+        "opencodeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 2.863199999992503,
+          "min": 1.6454999999987194,
+          "max": 5.1622000000061234,
+          "invalidSamples": 0
+        },
+        "codexInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 31.8027,
+          "min": 24.443499999999972,
+          "max": 34.71279999999999,
+          "invalidSamples": 0
+        },
+        "codexForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 5.09385000000475,
+          "min": 3.44199999999546,
+          "max": 11.83520000000135,
+          "invalidSamples": 0
+        },
+        "claudeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.07414999999673455,
+          "min": 0.037599999996018596,
+          "max": 1.5038000000000125,
+          "invalidSamples": 0
+        },
+        "opencodeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 1.8816000000000628,
+          "min": 1.233699999997043,
+          "max": 5.9839000000000055,
+          "invalidSamples": 0
+        },
+        "codexSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.12250000000130967,
+          "min": 0.06690000000526197,
+          "max": 0.8562000000000012,
+          "invalidSamples": 0
+        },
+        "BrowserCPU": {
+          "unit": "%",
+          "count": 324,
+          "median": 0.07648374542176944,
+          "min": 0.06501508689833559,
+          "max": 0.7824066321662189,
+          "invalidSamples": 1
+        },
+        "BrowserWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 107.16,
+          "min": 103.972,
+          "max": 110.588,
+          "invalidSamples": 0
+        },
+        "BrowserPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 68.724,
+          "min": 66.328,
+          "max": 73.268,
+          "invalidSamples": 0
+        },
+        "TabCPU": {
+          "unit": "%",
+          "count": 323,
+          "median": 0,
+          "min": 0,
+          "max": 0.4368031583541642,
+          "invalidSamples": 2
+        },
+        "TabWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 80.544,
+          "min": 77.884,
+          "max": 84.384,
+          "invalidSamples": 0
+        },
+        "TabPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 26.932,
+          "min": 25.516,
+          "max": 30.128,
+          "invalidSamples": 0
+        },
+        "GPUCPU": {
+          "unit": "%",
+          "count": 323,
+          "median": 0.01106209214689933,
+          "min": 0.008736756609452155,
+          "max": 0.03797665183484044,
+          "invalidSamples": 2
+        },
+        "GPUWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 98.536,
+          "min": 98.072,
+          "max": 100.12,
+          "invalidSamples": 0
+        },
+        "GPUPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 83.584,
+          "min": 82.232,
+          "max": 86.46,
+          "invalidSamples": 0
+        },
+        "UtilityCPU": {
+          "unit": "%",
+          "count": 324,
+          "median": 0,
+          "min": 0,
+          "max": 0.2642087807555534,
+          "invalidSamples": 1
+        },
+        "UtilityWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 47.352,
+          "min": 47.036,
+          "max": 51,
+          "invalidSamples": 0
+        },
+        "UtilityPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 11.976,
+          "min": 11.736,
+          "max": 12.152,
+          "invalidSamples": 0
+        },
+        "widgetScriptDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 2.112,
+          "min": 1.443,
+          "max": 2.2529999999999997,
+          "invalidSamples": 0
+        },
+        "widgetLayoutDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 2.275,
+          "min": 2.214,
+          "max": 2.519,
+          "invalidSamples": 0
+        },
+        "widgetTaskDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 15.737000000000002,
+          "min": 14.27,
+          "max": 17.765,
+          "invalidSamples": 0
+        }
+      }
+    },
+    {
+      "scenario": "packaged profiling build/small/settings/65s",
+      "settingsClosed": false,
+      "runs": 5,
+      "observationMs": [
+        65710.60680000001,
+        65669.1095,
+        65666.0003,
+        65658.7694,
+        65670.9532
+      ],
+      "measurements": {
+        "launchToVisibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 814,
+          "min": 749,
+          "max": 908,
+          "invalidSamples": 0
+        },
+        "launchToDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 844,
+          "min": 777,
+          "max": 949,
+          "invalidSamples": 0
+        },
+        "visibleMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 743.1944,
+          "min": 683.8969000000001,
+          "max": 830.7888999999999,
+          "invalidSamples": 0
+        },
+        "firstDataPaintMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 773.2477,
+          "min": 711.8330000000001,
+          "max": 871.9713999999999,
+          "invalidSamples": 0
+        },
+        "refreshInputRoundTripMs": {
+          "unit": "ms",
+          "count": 5,
+          "median": 4.23760000000766,
+          "min": 3.562100000010105,
+          "max": 14.411300000007031,
+          "invalidSamples": 0
+        },
+        "resizeIPC": {
+          "unit": "count",
+          "count": 5,
+          "median": 6,
+          "min": 6,
+          "max": 6,
+          "invalidSamples": 0
+        },
+        "initialRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 39.63840000000002,
+          "min": 37.30160000000001,
+          "max": 41.35930000000002,
+          "invalidSamples": 0
+        },
+        "forcedRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 5.8937000000005355,
+          "min": 5.101399999999558,
+          "max": 16.910399999993388,
+          "invalidSamples": 0
+        },
+        "automaticWarmRefresh": {
+          "unit": "ms",
+          "count": 5,
+          "median": 7.181900000003225,
+          "min": 5.469999999993888,
+          "max": 11.846700000001874,
+          "invalidSamples": 0
+        },
+        "externalPrivateTotal": {
+          "unit": "MB",
+          "count": 5,
+          "median": 100.59375,
+          "min": 99.7421875,
+          "max": 104.21875,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 33.96484375,
+          "min": 33.43359375,
+          "max": 34.45703125,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 5,
+          "min": 5,
+          "max": 5,
+          "invalidSamples": 0
+        },
+        "eventLoopMax": {
+          "unit": "ms",
+          "count": 5,
+          "median": 117.243903,
+          "min": 113.901567,
+          "max": 118.947839,
+          "invalidSamples": 0
+        },
+        "claudeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 36.6854,
+          "min": 31.695899999999995,
+          "max": 40.91350000000003,
+          "invalidSamples": 0
+        },
+        "claudeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 4.895749999996042,
+          "min": 3.359199999991688,
+          "max": 15.946899999995367,
+          "invalidSamples": 0
+        },
+        "opencodeInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 3.5546500000000094,
+          "min": 1.985100000000017,
+          "max": 6.749200000000002,
+          "invalidSamples": 0
+        },
+        "opencodeForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 2.868399999999383,
+          "min": 1.4027999999962049,
+          "max": 13.391700000007404,
+          "invalidSamples": 0
+        },
+        "codexInitial": {
+          "unit": "ms",
+          "count": 10,
+          "median": 31.773200000000003,
+          "min": 25.34239999999997,
+          "max": 33.85160000000002,
+          "invalidSamples": 0
+        },
+        "codexForced": {
+          "unit": "ms",
+          "count": 10,
+          "median": 3.6960000000035507,
+          "min": 2.075299999996787,
+          "max": 13.626799999998184,
+          "invalidSamples": 0
+        },
+        "claudeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.06414999999728366,
+          "min": 0.036399999997229315,
+          "max": 1.1488999999999976,
+          "invalidSamples": 0
+        },
+        "opencodeSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 1.7245000000111759,
+          "min": 1.2502999999996973,
+          "max": 9.792600000000675,
+          "invalidSamples": 0
+        },
+        "codexSynchronous": {
+          "unit": "ms",
+          "count": 30,
+          "median": 0.10884999999689171,
+          "min": 0.0503000000026077,
+          "max": 0.4853999999999985,
+          "invalidSamples": 0
+        },
+        "BrowserCPU": {
+          "unit": "%",
+          "count": 325,
+          "median": 0.07799165047217961,
+          "min": 0.06529477691156939,
+          "max": 0.765510865731034,
+          "invalidSamples": 0
+        },
+        "BrowserWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 110.492,
+          "min": 108.588,
+          "max": 113.556,
+          "invalidSamples": 0
+        },
+        "BrowserPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 70.332,
+          "min": 67.612,
+          "max": 74.504,
+          "invalidSamples": 0
+        },
+        "TabCPU": {
+          "unit": "%",
+          "count": 649,
+          "median": 0,
+          "min": 0,
+          "max": 0.18653564520240518,
+          "invalidSamples": 1
+        },
+        "TabWorkingSet": {
+          "unit": "MB",
+          "count": 650,
+          "median": 85.232,
+          "min": 77.204,
+          "max": 96.548,
+          "invalidSamples": 0
+        },
+        "TabPrivate": {
+          "unit": "MB",
+          "count": 650,
+          "median": 26.024,
+          "min": 24.564,
+          "max": 29.7,
+          "invalidSamples": 0
+        },
+        "GPUCPU": {
+          "unit": "%",
+          "count": 325,
+          "median": 0.010935128989617364,
+          "min": 0.009062851618833299,
+          "max": 0.6616944401317093,
+          "invalidSamples": 0
+        },
+        "GPUWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 104.308,
+          "min": 102.86,
+          "max": 109.496,
+          "invalidSamples": 0
+        },
+        "GPUPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 103.476,
+          "min": 93.656,
+          "max": 110.004,
+          "invalidSamples": 0
+        },
+        "UtilityCPU": {
+          "unit": "%",
+          "count": 325,
+          "median": 0,
+          "min": 0,
+          "max": 0.39471302994696983,
+          "invalidSamples": 0
+        },
+        "UtilityWorkingSet": {
+          "unit": "MB",
+          "count": 325,
+          "median": 47.368,
+          "min": 47.092,
+          "max": 47.448,
+          "invalidSamples": 0
+        },
+        "UtilityPrivate": {
+          "unit": "MB",
+          "count": 325,
+          "median": 12.164,
+          "min": 11.724,
+          "max": 12.248,
+          "invalidSamples": 0
+        },
+        "widgetScriptDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 1.871,
+          "min": 1.426,
+          "max": 2.005,
+          "invalidSamples": 0
+        },
+        "widgetLayoutDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 2.6510000000000002,
+          "min": 1.991,
+          "max": 3.2729999999999997,
+          "invalidSamples": 0
+        },
+        "widgetTaskDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 20.883,
+          "min": 9.972999999999999,
+          "max": 30.410000000000004,
+          "invalidSamples": 0
+        },
+        "settingsScriptDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "invalidSamples": 0
+        },
+        "settingsLayoutDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 0.664,
+          "min": 0,
+          "max": 0.98,
+          "invalidSamples": 0
+        },
+        "settingsTaskDuration": {
+          "unit": "ms",
+          "count": 5,
+          "median": 5.823,
+          "min": 3.713,
+          "max": 6.263,
+          "invalidSamples": 0
+        }
+      }
+    }
+  ]
+}
