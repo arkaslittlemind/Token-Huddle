@@ -62,10 +62,21 @@ function buildReport(runs) {
           .map((refresh) => refresh.ms)
       )
     );
+    const external = items.filter((item) => item.external).map((item) => item.external);
     add(
       'externalPrivateTotal',
       'MB',
-      items.filter((item) => item.external).map((item) => item.external.totalMB)
+      external.map((sample) => sample.totalMB)
+    );
+    add(
+      'externalLargestProcess',
+      'MB',
+      external.map((sample) => Math.max(...sample.processes.map((process) => process.privateMB)))
+    );
+    add(
+      'externalProcesses',
+      'count',
+      external.map((sample) => sample.processes.length)
     );
     add(
       'eventLoopMax',
@@ -136,6 +147,8 @@ function buildReport(runs) {
     }
     summary.push({
       scenario,
+      // The 0.2.0 memory gate uses only scenarios with the settings window closed.
+      settingsClosed: items[0].scenario !== 'settings',
       runs: items.length,
       observationMs: items.map((item) => item.observationMs),
       measurements,

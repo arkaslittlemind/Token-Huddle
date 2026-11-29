@@ -63,9 +63,20 @@ test('report gives the median outside private memory of the process tree per sce
     renderer: [],
     refreshes: [{ ms: 10, force: false }],
     eventLoop: { maxMs: 1 },
-    external: { afterLaunchMs: 60000, totalMB, processes: [{ pid: 1, name: 'app.exe', privateMB: totalMB }] },
+    external: {
+      afterLaunchMs: 60000,
+      totalMB,
+      processes: [
+        { pid: 1, name: 'app.exe', privateMB: totalMB - 30 },
+        { pid: 2, name: 'app.exe', privateMB: 30 },
+      ],
+    },
   });
   const report = buildReport([run(90), run(110), run(100), run(140), run(95)]);
+  assert.equal(report.summary[0].settingsClosed, true);
+  assert.equal(report.summary[0].measurements.externalLargestProcess.median, 70);
+  assert.equal(report.summary[0].measurements.externalProcesses.median, 2);
+  assert.equal(buildReport([{ ...run(90), scenario: 'settings' }]).summary[0].settingsClosed, false);
   assert.deepEqual(report.summary[0].measurements.externalPrivateTotal, {
     unit: 'MB',
     count: 5,

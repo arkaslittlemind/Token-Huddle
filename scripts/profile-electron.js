@@ -65,11 +65,11 @@ const result = {
   resizeIPC: 0,
   visibility: [],
 };
-// The widget's first show, plus the hide and the tray reveal of the hidden scenario.
-let profilerVisibility = 1;
+// Show and hide events the profiler causes: the first show, and the hide and tray reveal of the hidden scenario.
+let expectedVisibilityEvents = 1;
 // A hotkey, tray menu, hide button or Win+D during a run changes what is measured.
 function rejectOutsideVisibility() {
-  const outside = result.visibility[profilerVisibility];
+  const outside = result.visibility[expectedVisibilityEvents];
   if (outside)
     throw new Error(
       `The widget had a ${outside.event} event at ${(outside.ms / 1000).toFixed(1)} s from input outside the profiler (Ctrl+Alt+H, the tray menu, the hide button or Win+D). Rerun with the desktop untouched.`
@@ -141,10 +141,9 @@ app.on('browser-window-created', (_event, win) => {
     }
   });
   const send = win.webContents.send.bind(win.webContents);
-  if (windows.length === 1)
+  if (windows.length === 1) {
     for (const event of ['show', 'hide', 'minimize'])
       win.on(event, () => result.visibility.push({ event, ms: performance.now() - started }));
-  if (windows.length === 1)
     win.webContents.once('did-finish-load', async () => {
       try {
         await win.webContents.executeJavaScript(`new Promise(resolve => {
@@ -163,6 +162,7 @@ app.on('browser-window-created', (_event, win) => {
         result.firstDataPaintError = error.message;
       }
     });
+  }
   win.webContents.send = (channel, ...args) => {
     if (channel === 'huddle:update' && args[0]?.ready && result.firstDataDispatchMs === undefined)
       result.firstDataDispatchMs = performance.now() - started;
@@ -199,7 +199,7 @@ app.whenReady().then(async () => {
       await wait(500);
     }
     if (scenario === 'hidden') {
-      profilerVisibility++;
+      expectedVisibilityEvents++;
       ipcMain.emit('huddle:hide');
     }
     await wait(500);
@@ -230,7 +230,7 @@ app.whenReady().then(async () => {
     ipcMain.emit('huddle:refresh');
     rejectOutsideVisibility();
     if (scenario === 'hidden') {
-      profilerVisibility++;
+      expectedVisibilityEvents++;
       trayClick();
     }
     await widget.webContents.executeJavaScript('document.getElementById("refresh").getBoundingClientRect().width');

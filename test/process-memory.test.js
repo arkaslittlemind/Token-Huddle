@@ -1,8 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { treeMemory, readProcesses } = require('../scripts/process-memory');
-
-const MB = 1024 * 1024;
+const { treeMemory, readProcesses, MB } = require('../scripts/process-memory');
 
 test('tree memory sums the root and every descendant, and ignores other processes', () => {
   const processes = [

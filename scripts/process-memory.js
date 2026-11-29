@@ -1,4 +1,6 @@
 // Measures a build's memory from outside, by process ID, the same way for any executable.
+const { execFile } = require('node:child_process');
+
 const MB = 1024 * 1024;
 
 function treeMemory(processes, rootPid) {
@@ -30,7 +32,6 @@ $list | Where-Object { $memory.ContainsKey([int]$_.ProcessId) -and $_.CreationDa
 
 // Reads every process with its parent, start time and "Working Set - Private" (Task Manager "Memory").
 function readProcesses() {
-  const { execFile } = require('node:child_process');
   return new Promise((resolve, reject) => {
     execFile(
       'powershell.exe',
@@ -41,4 +42,4 @@ function readProcesses() {
   });
 }
 
-module.exports = { treeMemory, readProcesses };
+module.exports = { treeMemory, readProcesses, MB };

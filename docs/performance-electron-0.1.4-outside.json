@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2026-11-29T10:50:21.284Z",
+  "recordedAt": "2026-11-29T11:14:20.949Z",
   "environment": {
     "platform": "win32",
     "release": "10.0.26300",
@@ -111,6 +111,7 @@
   "summary": [
     {
       "scenario": "packaged profiling build/large/compact/65s",
+      "settingsClosed": true,
       "runs": 5,
       "observationMs": [
         65704.35549999999,
@@ -198,6 +199,22 @@
           "median": 156.5390625,
           "min": 155.49609375,
           "max": 186.07421875,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 103.265625,
+          "min": 102.63671875,
+          "max": 131.8203125,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 4,
+          "min": 4,
+          "max": 4,
           "invalidSamples": 0
         },
         "eventLoopMax": {
@@ -404,6 +421,7 @@
     },
     {
       "scenario": "packaged profiling build/large/full/65s",
+      "settingsClosed": true,
       "runs": 5,
       "observationMs": [
         65305.93550000001,
@@ -491,6 +509,22 @@
           "median": 160.15625,
           "min": 158.2109375,
           "max": 193.57421875,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 106.3515625,
+          "min": 102.40234375,
+          "max": 134.96875,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 4,
+          "min": 4,
+          "max": 4,
           "invalidSamples": 0
         },
         "eventLoopMax": {
@@ -697,6 +731,7 @@
     },
     {
       "scenario": "packaged profiling build/large/hidden/65s",
+      "settingsClosed": true,
       "runs": 5,
       "observationMs": [
         65635.748,
@@ -784,6 +819,22 @@
           "median": 157.3125,
           "min": 146.7265625,
           "max": 176.515625,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 102.671875,
+          "min": 92.8046875,
+          "max": 120.2890625,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 4,
+          "min": 4,
+          "max": 4,
           "invalidSamples": 0
         },
         "eventLoopMax": {
@@ -990,6 +1041,7 @@
     },
     {
       "scenario": "packaged profiling build/large/settings/65s",
+      "settingsClosed": false,
       "runs": 5,
       "observationMs": [
         65996.74600000001,
@@ -1077,6 +1129,22 @@
           "median": 180.1171875,
           "min": 178.14453125,
           "max": 209.11328125,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 105.953125,
+          "min": 100.0546875,
+          "max": 135.7578125,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 5,
+          "min": 5,
+          "max": 5,
           "invalidSamples": 0
         },
         "eventLoopMax": {
@@ -1307,6 +1375,7 @@
     },
     {
       "scenario": "packaged profiling build/small/compact/65s",
+      "settingsClosed": true,
       "runs": 5,
       "observationMs": [
         65729.6908,
@@ -1394,6 +1463,22 @@
           "median": 81.62109375,
           "min": 78.9296875,
           "max": 84.609375,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 29.79296875,
+          "min": 29.14453125,
+          "max": 29.9140625,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 4,
+          "min": 4,
+          "max": 4,
           "invalidSamples": 0
         },
         "eventLoopMax": {
@@ -1600,6 +1685,7 @@
     },
     {
       "scenario": "packaged profiling build/small/full/65s",
+      "settingsClosed": true,
       "runs": 5,
       "observationMs": [
         65610.3752,
@@ -1687,6 +1773,22 @@
           "median": 83.328125,
           "min": 79.29296875,
           "max": 83.765625,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 30.3671875,
+          "min": 29.69140625,
+          "max": 30.99609375,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 4,
+          "min": 4,
+          "max": 4,
           "invalidSamples": 0
         },
         "eventLoopMax": {
@@ -1893,6 +1995,7 @@
     },
     {
       "scenario": "packaged profiling build/small/hidden/65s",
+      "settingsClosed": true,
       "runs": 5,
       "observationMs": [
         65627.06980000001,
@@ -1980,6 +2083,22 @@
           "median": 78.1171875,
           "min": 77.6640625,
           "max": 81.24609375,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 27.828125,
+          "min": 27.62109375,
+          "max": 28.6875,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 4,
+          "min": 4,
+          "max": 4,
           "invalidSamples": 0
         },
         "eventLoopMax": {
@@ -2186,6 +2305,7 @@
     },
     {
       "scenario": "packaged profiling build/small/settings/65s",
+      "settingsClosed": false,
       "runs": 5,
       "observationMs": [
         65710.60680000001,
@@ -2273,6 +2393,22 @@
           "median": 100.59375,
           "min": 99.7421875,
           "max": 104.21875,
+          "invalidSamples": 0
+        },
+        "externalLargestProcess": {
+          "unit": "MB",
+          "count": 5,
+          "median": 33.96484375,
+          "min": 33.43359375,
+          "max": 34.45703125,
+          "invalidSamples": 0
+        },
+        "externalProcesses": {
+          "unit": "count",
+          "count": 5,
+          "median": 5,
+          "min": 5,
+          "max": 5,
           "invalidSamples": 0
         },
         "eventLoopMax": {
