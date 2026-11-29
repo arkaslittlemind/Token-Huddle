@@ -63,7 +63,18 @@ const result = {
   resources: [],
   renderer: [],
   resizeIPC: 0,
+  visibility: [],
 };
+// The widget's first show, plus the hide and the tray reveal of the hidden scenario.
+let profilerVisibility = 1;
+// A hotkey, tray menu, hide button or Win+D during a run changes what is measured.
+function rejectOutsideVisibility() {
+  const outside = result.visibility[profilerVisibility];
+  if (outside)
+    throw new Error(
+      `The widget had a ${outside.event} event at ${(outside.ms / 1000).toFixed(1)} s from input outside the profiler (Ctrl+Alt+H, the tray menu, the hide button or Win+D). Rerun with the desktop untouched.`
+    );
+}
 const delay = monitorEventLoopDelay({ resolution: 10 });
 delay.enable();
 const instances = require('../src/main/instances');
@@ -131,6 +142,9 @@ app.on('browser-window-created', (_event, win) => {
   });
   const send = win.webContents.send.bind(win.webContents);
   if (windows.length === 1)
+    for (const event of ['show', 'hide', 'minimize'])
+      win.on(event, () => result.visibility.push({ event, ms: performance.now() - started }));
+  if (windows.length === 1)
     win.webContents.once('did-finish-load', async () => {
       try {
         await win.webContents.executeJavaScript(`new Promise(resolve => {
@@ -184,7 +198,10 @@ app.whenReady().then(async () => {
       ipcMain.emit('huddle:open-settings');
       await wait(500);
     }
-    if (scenario === 'hidden') ipcMain.emit('huddle:hide');
+    if (scenario === 'hidden') {
+      profilerVisibility++;
+      ipcMain.emit('huddle:hide');
+    }
     await wait(500);
     for (const win of windows) await metrics(win);
     for (const win of windows)
@@ -211,10 +228,15 @@ app.whenReady().then(async () => {
     const refreshCount = result.refreshes.length;
     const inputStart = performance.now();
     ipcMain.emit('huddle:refresh');
-    if (scenario === 'hidden') trayClick();
+    rejectOutsideVisibility();
+    if (scenario === 'hidden') {
+      profilerVisibility++;
+      trayClick();
+    }
     await widget.webContents.executeJavaScript('document.getElementById("refresh").getBoundingClientRect().width');
     result.refreshInputRoundTripMs = performance.now() - inputStart;
     while (result.refreshes.length === refreshCount) await wait(10);
+    rejectOutsideVisibility();
     assert(widget.isVisible(), 'The widget must be visible after the input/reveal probe');
     result.eventLoop = { meanMs: delay.mean / 1e6, maxMs: delay.max / 1e6, p99Ms: delay.percentile(99) / 1e6 };
     result.elapsedMs = performance.now() - started;

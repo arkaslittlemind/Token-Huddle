@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Performance profiling measures each build's memory from outside the app, as the Task Manager "Memory" total of its whole process tree 60 seconds after launch, so different builds compare the same way.
+
+### Fixed
+
+- A profiling run stops with a clear message when the widget is hidden or shown from outside the profiler (the hotkey, the tray menu, the hide button or Win+D), instead of a generic visibility failure or numbers from the wrong state.
+
 ## [0.1.4] - 2026-11-19
 
 ### Changed
