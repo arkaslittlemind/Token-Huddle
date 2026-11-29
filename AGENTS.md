@@ -139,3 +139,21 @@ Browser testing is also opt-in. Run `/tests browser` or `$tests browser` to add
 or normalize a browser harness and document its exact command as `Browser
 tests`. Check and Continuous Mode can then reuse it without installing tooling
 mid-feature.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues on `arkaslittlemind/Token-Huddle`, used
+through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default roles, each named as its label: `needs-triage`, `needs-info`,
+`ready-for-agent`, `ready-for-human`, `wontfix`. See
+`docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: a root `CONTEXT.md` and `docs/adr/`, created when first needed.
+See `docs/agents/domain.md`.
