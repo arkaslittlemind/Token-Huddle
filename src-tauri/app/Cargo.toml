@@ -26,8 +26,10 @@ tauri = { version = "2.13", features = ["tray-icon"] }
 tauri-plugin-global-shortcut = "2.4"
 tauri-plugin-single-instance = "2.5"
 
-# The same version as Tauri's, whose window handle it takes.
+# The same versions as Tauri's, whose window and webview handles they take.
 [target.'cfg(windows)'.dependencies]
+# For the screenshot mode, which only debug builds have.
+webview2-com = "0.39"
 windows = { version = "0.62", features = [
     "Win32_Foundation",
     "Win32_System_Com",
