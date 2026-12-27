@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - A first Tauri build of the widget for the move from Electron in 0.2.0 (`npm run tauri:demo`). It uses the same widget page and the same settings file in `%APPDATA%\Token Huddle`, keeps the settings it does not use yet, and only shows demo cards for now. The Electron app is unchanged.
+- The Tauri build has the tray icon, the options menu, the Ctrl+Alt+H hotkey and the single instance of the Electron app. The tray icon follows the light or dark theme of the taskbar. "Start with Windows" is turned off in this menu, and "Settings…" opens nothing, until those parts are moved too.
 
 ### Changed
 

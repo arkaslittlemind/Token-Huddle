@@ -1,6 +1,9 @@
 //! The Tauri shell: windows, commands and events around `huddle-core`. It
 //! holds almost no logic. src/main/main.js is the Electron original.
 
+mod taskbar_theme;
+pub mod tray;
+
 use std::{
     path::PathBuf,
     sync::{Mutex, MutexGuard, PoisonError},
@@ -72,6 +75,7 @@ fn snapshot_of<R: Runtime>(app: &AppHandle<R>, huddle: &Huddle) -> Snapshot {
 fn push<R: Runtime>(app: &AppHandle<R>) {
     let state = app.state::<Shared>();
     let snapshot = snapshot_of(app, &lock(&state));
+    tray::set_tooltip(app, &snapshot.providers);
     let _ = app.emit_to(WIDGET, "huddle:update", snapshot);
 }
 
@@ -133,9 +137,10 @@ fn huddle_toggle_compact<R: Runtime>(app: AppHandle<R>, state: State<'_, Shared>
     push(&app);
 }
 
-/// The options menu comes with the tray port (#19).
 #[tauri::command]
-fn huddle_menu() {}
+fn huddle_menu<R: Runtime>(app: AppHandle<R>) {
+    tray::popup_menu(&app);
+}
 
 /// The settings window comes with its own port (#23).
 #[tauri::command]
@@ -207,9 +212,18 @@ fn settings_file() -> PathBuf {
 pub fn run() {
     let args: Vec<String> = std::env::args().collect();
     let launch = Launch::from_env(&args, |name| std::env::var(name).ok());
-    builder(Builder::default(), settings_file(), launch)
+    // The single-instance plugin comes first: a second launch ends there,
+    // before it has a window or a tray icon.
+    let app = Builder::default()
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            tray::show_widget(app);
+        }))
+        .plugin(tauri_plugin_global_shortcut::Builder::new().build())
+        .on_menu_event(|app, event| tray::click(app, event.id().as_ref()));
+    builder(app, settings_file(), launch)
         .setup(|app| {
             create_widget(app.handle())?;
+            tray::setup(app.handle())?;
             refresh(app.handle());
             Ok(())
         })
