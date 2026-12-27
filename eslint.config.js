@@ -15,6 +15,8 @@ module.exports = [
       'dist/',
       'coverage/',
       'site/',
+      'src-tauri/target/',
+      'src-tauri/app/gen/',
     ],
   },
   js.configs.recommended,
