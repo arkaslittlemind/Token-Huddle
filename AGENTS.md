@@ -102,8 +102,8 @@ directly.
   next to Electron): `npm run tauri:demo` or `npm run tauri:start`. Needs
   rustup; `rust-toolchain.toml` pins the toolchain. `npm run rust:verify` runs
   the Rust format check, clippy (`-D warnings`) and `cargo test`;
-  `npm run tauri:icons` draws the git-ignored `src-tauri/app/icons/icon.ico`
-  that Cargo builds need
+  `npm run tauri:icons` draws the git-ignored `src-tauri/app/icons/` (the
+  `.ico` and the tray images) that Cargo builds need
 - Test: `npm test` (Node's built-in runner, `test/*.test.js`, no network;
   `scripts/test.js` fails the run when the pattern matches no test file. A
   file with zero tests still counts as one test in Node's report)
