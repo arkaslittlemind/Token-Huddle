@@ -1,7 +1,7 @@
 //! The options menu on Tauri's mock runtime: the native menu that opens, and
 //! what its clicks do. The tray icon itself is checked by hand.
 
-use std::{path::PathBuf, sync::mpsc};
+use std::{path::PathBuf, sync::mpsc, time::Duration};
 
 use huddle_core::snapshot::Launch;
 use serde_json::Value;
@@ -10,7 +10,10 @@ use tauri::{
     menu::{MenuItemKind, Submenu},
     test::{MockRuntime, mock_builder},
 };
-use token_huddle::tray;
+use token_huddle::{refresh::Refresher, tray};
+
+/// A refresh runs on its own thread, so its update arrives a little later.
+const WAIT: Duration = Duration::from_secs(10);
 
 struct Huddle {
     app: App<MockRuntime>,
@@ -21,13 +24,15 @@ impl Huddle {
     /// Without its widget window; `with_widget` has one, and the mock runtime calls it visible.
     fn new() -> Self {
         let dir = tempfile::tempdir().unwrap();
-        let app = token_huddle::builder(
+        let app = token_huddle::builder_with(
             mock_builder(),
             dir.path().join("settings.json"),
             Launch {
                 demo: true,
                 force_local: false,
             },
+            // No probing for tools on the developer's machine.
+            Refresher::new(Vec::new()),
         )
         .build(tauri::generate_context!())
         .unwrap();
@@ -193,7 +198,7 @@ fn local_files_only_is_saved_and_reads_the_tools_again() {
 
     assert!(huddle.is_checked("Local files only (do not ask Codex for live limits)"));
     assert_eq!(huddle.saved()["localOnly"], true);
-    let update = updates.try_recv().unwrap();
+    let update = updates.recv_timeout(WAIT).unwrap();
     assert_eq!(update["localOnly"], true);
     assert_eq!(update["ready"], true, "the first refresh has run");
 }
@@ -205,7 +210,7 @@ fn refresh_now_fills_the_cards_without_writing_settings() {
 
     huddle.click("Refresh now");
 
-    let update = updates.try_recv().unwrap();
+    let update = updates.recv_timeout(WAIT).unwrap();
     assert_eq!(update["providers"].as_array().unwrap().len(), 3);
     assert!(!huddle.settings_file().exists());
 }

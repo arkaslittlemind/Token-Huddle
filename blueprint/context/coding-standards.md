@@ -98,6 +98,9 @@ These two rules override every other convention.
   default; never hard-code a user's path
 - Take `now` and `platform` from the context so tests can control them
 - A window past its reset time reads as 0% (`rollOver`), never as the old value
+- The Tauri port has the same contract as a Rust trait. To add a provider there,
+  follow the steps at the top of `src-tauri/core/src/providers/mod.rs`: one new
+  module and one line in `PROVIDERS`
 
 ## Electron and security
 
