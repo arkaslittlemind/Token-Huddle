@@ -5,6 +5,8 @@ pub mod appearance;
 pub mod debounce;
 pub mod demo;
 pub mod desktop;
+pub mod menu;
 pub mod placement;
 pub mod settings;
 pub mod snapshot;
+pub mod tooltip;
