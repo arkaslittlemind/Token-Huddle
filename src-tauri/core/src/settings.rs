@@ -53,6 +53,18 @@ impl Default for Settings {
     }
 }
 
+impl Settings {
+    /// The saved list of cards, as it is in the file; see `instances::sanitize`.
+    pub fn instances(&self) -> Value {
+        let list = self.other.get("instances");
+        list.cloned().unwrap_or_else(|| json!([]))
+    }
+
+    pub fn set_instances(&mut self, list: Value) {
+        self.other.insert("instances".to_owned(), list);
+    }
+}
+
 /// Reads the file. Only a missing file is a first run; an unreadable one
 /// belongs to an existing user, so its welcome is not shown again.
 pub fn load(path: &Path) -> Settings {

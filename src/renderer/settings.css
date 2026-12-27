@@ -1,3 +1,9 @@
+/* Without it, WebView2 (the Tauri build) draws the page's scrollbar dark when
+   Windows is dark, also in the light theme. Electron always draws a light one. */
+:root {
+  color-scheme: light;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;

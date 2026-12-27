@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-settings-move"
+description = "Enables the settings_move command without any pre-configured scope."
+commands.allow = ["settings_move"]
+
+[[permission]]
+identifier = "deny-settings-move"
+description = "Denies the settings_move command without any pre-configured scope."
+commands.deny = ["settings_move"]

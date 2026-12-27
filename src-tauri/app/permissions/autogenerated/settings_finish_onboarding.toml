@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-settings-finish-onboarding"
+description = "Enables the settings_finish_onboarding command without any pre-configured scope."
+commands.allow = ["settings_finish_onboarding"]
+
+[[permission]]
+identifier = "deny-settings-finish-onboarding"
+description = "Denies the settings_finish_onboarding command without any pre-configured scope."
+commands.deny = ["settings_finish_onboarding"]

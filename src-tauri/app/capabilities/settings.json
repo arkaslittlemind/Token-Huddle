@@ -1,0 +1,25 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "settings",
+  "description": "The settings window: its own commands and its update event.",
+  "windows": ["settings"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-settings-get",
+    "allow-settings-finish-onboarding",
+    "allow-settings-set-enabled",
+    "allow-settings-set-alerts",
+    "allow-settings-set-thresholds",
+    "allow-settings-move",
+    "allow-settings-remove",
+    "allow-settings-add",
+    "allow-settings-pick-folder",
+    "allow-settings-connect",
+    "allow-settings-disconnect",
+    "allow-settings-link",
+    "allow-settings-set-check-updates",
+    "allow-settings-check-updates",
+    "allow-settings-update-action"
+  ]
+}

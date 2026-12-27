@@ -3461,6 +3461,7 @@ name = "token-huddle"
 version = "0.0.0"
 dependencies = [
  "huddle-core",
+ "serde",
  "serde_json",
  "tauri",
  "tauri-build",

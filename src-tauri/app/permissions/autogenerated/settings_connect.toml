@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-settings-connect"
+description = "Enables the settings_connect command without any pre-configured scope."
+commands.allow = ["settings_connect"]
+
+[[permission]]
+identifier = "deny-settings-connect"
+description = "Denies the settings_connect command without any pre-configured scope."
+commands.deny = ["settings_connect"]
