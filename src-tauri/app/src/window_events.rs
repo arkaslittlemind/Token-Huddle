@@ -14,14 +14,14 @@ mod hook {
     use huddle_core::placement::Rect;
     use tauri::{Runtime, WebviewWindow};
     use windows::Win32::{
-        Foundation::{HWND, LPARAM, LRESULT, WPARAM},
+        Foundation::{HWND, LPARAM, LRESULT, RECT, WPARAM},
         UI::{
             Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass},
             WindowsAndMessaging::{
-                GUI_INMOVESIZE, GUITHREADINFO, GetGUIThreadInfo, GetWindowThreadProcessId,
-                PostMessageW, SPI_SETWORKAREA, SWP_NOACTIVATE, SWP_NOOWNERZORDER, SWP_NOZORDER,
-                SetWindowPos, WM_APP, WM_DISPLAYCHANGE, WM_DPICHANGED, WM_EXITSIZEMOVE,
-                WM_NCDESTROY, WM_SETTINGCHANGE,
+                GUI_INMOVESIZE, GUITHREADINFO, GetGUIThreadInfo, GetWindowRect,
+                GetWindowThreadProcessId, PostMessageW, SPI_SETWORKAREA, SWP_NOACTIVATE,
+                SWP_NOOWNERZORDER, SWP_NOZORDER, SetWindowPos, WM_APP, WM_DISPLAYCHANGE,
+                WM_DPICHANGED, WM_EXITSIZEMOVE, WM_NCDESTROY, WM_SETTINGCHANGE,
             },
         },
     };
@@ -104,18 +104,29 @@ mod hook {
     /// In one call: as two, the bottom edge jumps while the widget grows upward.
     pub fn set_bounds<R: Runtime>(window: &WebviewWindow<R>, pixels: Rect) {
         let Ok(hwnd) = window.hwnd() else { return };
-        // SAFETY: a plain call on a live window.
-        let _ = unsafe {
-            SetWindowPos(
-                hwnd,
-                None,
-                pixels.x,
-                pixels.y,
-                pixels.width,
-                pixels.height,
-                SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_NOZORDER,
-            )
-        };
+        // SAFETY: plain calls on a live window.
+        unsafe {
+            let place = || {
+                SetWindowPos(
+                    hwnd,
+                    None,
+                    pixels.x,
+                    pixels.y,
+                    pixels.width,
+                    pixels.height,
+                    SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_NOZORDER,
+                )
+            };
+            // On the way to a screen with other scaling, Tauri rescales the
+            // size, which was already right for that screen; so set it again.
+            let mut now = RECT::default();
+            if place().is_ok()
+                && GetWindowRect(hwnd, &mut now).is_ok()
+                && (now.right - now.left, now.bottom - now.top) != (pixels.width, pixels.height)
+            {
+                let _ = place();
+            }
+        }
     }
 }
 

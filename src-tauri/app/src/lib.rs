@@ -197,8 +197,8 @@ fn create_widget<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
             }
         })
         .build()?;
-    placement::open(&window);
     window_events::watch(&window);
+    placement::open(&window);
     Ok(())
 }
 
