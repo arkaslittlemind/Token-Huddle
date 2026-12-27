@@ -1,0 +1,52 @@
+{
+  "x": 1580,
+  "y": 702,
+  "compact": true,
+  "localOnly": false,
+  "checkUpdates": false,
+  "theme": "system",
+  "style": "translucent",
+  "size": 115,
+  "thresholds": [
+    70,
+    90
+  ],
+  "alertsSent": {
+    "claude/five_hour": {
+      "level": 70,
+      "resetsAt": 1798007920000
+    },
+    "codex/secondary": {
+      "level": 90,
+      "resetsAt": null
+    }
+  },
+  "instances": [
+    {
+      "key": "claude",
+      "provider": "claude",
+      "label": null,
+      "enabled": true,
+      "alerts": true,
+      "options": {}
+    },
+    {
+      "key": "codex-a1b2c3",
+      "provider": "codex",
+      "label": "Work",
+      "enabled": false,
+      "alerts": false,
+      "options": {
+        "home": "D:\\work\\.codex"
+      }
+    }
+  ],
+  "onboarded": true,
+  "fieldFromANewerVersion": {
+    "kept": [
+      1,
+      "two",
+      null
+    ]
+  }
+}

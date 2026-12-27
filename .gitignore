@@ -34,3 +34,9 @@ build/icon.ico
 
 # Throwaway landing-page prototypes (stageshow), not shipped
 prototypes/landing/
+
+# Tauri build (src-tauri/): Cargo output, the icons that npm run tauri:icons
+# draws from the mark, and the schemas tauri-build generates
+src-tauri/target/
+src-tauri/app/icons/
+src-tauri/app/gen/
