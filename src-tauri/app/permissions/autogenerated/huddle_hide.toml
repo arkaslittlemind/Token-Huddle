@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-huddle-hide"
+description = "Enables the huddle_hide command without any pre-configured scope."
+commands.allow = ["huddle_hide"]
+
+[[permission]]
+identifier = "deny-huddle-hide"
+description = "Denies the huddle_hide command without any pre-configured scope."
+commands.deny = ["huddle_hide"]

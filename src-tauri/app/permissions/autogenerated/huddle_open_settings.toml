@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-huddle-open-settings"
+description = "Enables the huddle_open_settings command without any pre-configured scope."
+commands.allow = ["huddle_open_settings"]
+
+[[permission]]
+identifier = "deny-huddle-open-settings"
+description = "Denies the huddle_open_settings command without any pre-configured scope."
+commands.deny = ["huddle_open_settings"]

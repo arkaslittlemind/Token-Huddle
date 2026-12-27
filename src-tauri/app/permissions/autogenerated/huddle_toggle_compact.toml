@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-huddle-toggle-compact"
+description = "Enables the huddle_toggle_compact command without any pre-configured scope."
+commands.allow = ["huddle_toggle_compact"]
+
+[[permission]]
+identifier = "deny-huddle-toggle-compact"
+description = "Denies the huddle_toggle_compact command without any pre-configured scope."
+commands.deny = ["huddle_toggle_compact"]

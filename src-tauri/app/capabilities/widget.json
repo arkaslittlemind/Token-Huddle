@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "widget",
+  "description": "The widget window: its own commands, its update event and dragging the frameless window.",
+  "windows": ["widget"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-start-dragging",
+    "allow-huddle-get",
+    "allow-huddle-refresh",
+    "allow-huddle-resize",
+    "allow-huddle-hide",
+    "allow-huddle-toggle-compact",
+    "allow-huddle-menu",
+    "allow-huddle-open-settings"
+  ]
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-huddle-get"
+description = "Enables the huddle_get command without any pre-configured scope."
+commands.allow = ["huddle_get"]
+
+[[permission]]
+identifier = "deny-huddle-get"
+description = "Denies the huddle_get command without any pre-configured scope."
+commands.deny = ["huddle_get"]
