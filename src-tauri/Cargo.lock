@@ -3480,6 +3480,7 @@ dependencies = [
  "tauri-plugin-single-instance",
  "tauri-winrt-notification",
  "tempfile",
+ "webview2-com",
  "windows",
 ]
 

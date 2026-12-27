@@ -28,7 +28,9 @@
     "dist": "node scripts/make-icon.js && electron-builder --win --publish never",
     "site:dev": "npm --prefix site run dev",
     "site:build": "npm --prefix site run build",
-    "profile": "node scripts/profile.js"
+    "profile": "node scripts/profile.js",
+    "tauri:gate": "node scripts/profile-gate.js",
+    "tauri:screenshot": "npm run tauri:icons && node scripts/tauri-screenshot.js"
   },
   "build": {
     "appId": "com.arkaslittlemind.tokenhuddle",

@@ -125,6 +125,12 @@ directly.
   `dist/tauri/`; local only; fails when the installer is over 15 MB). CI also
   installs, updates and uninstalls it (`scripts/check-tauri-installer.ps1`,
   which refuses to run outside GitHub Actions)
+- Memory gate for 0.2.0: `npm run tauri:gate -- "--baseline-executable=<exe>"
+  --baseline-commit=<sha>` after `npm run tauri:dist`. The baseline is an
+  Electron profiling build (`node scripts/profile-package.js`). It runs both
+  packaged builds in turn, writes `report.md` and `report.json` to
+  `coverage/memory-gate/` and exits with 1 unless the gate passes. It takes over
+  an hour with the desktop untouched; close every other Tauri copy first
 - Release: push a `vX.Y.Z` tag matching `package.json` `version`, with a
   matching `CHANGELOG.md` section; `.github/workflows/release.yml` builds a
   draft GitHub Release (see README "Releasing")
@@ -132,6 +138,9 @@ directly.
   data, `--settings` to also capture the settings window, `--view=compact` for
   the compact widget; uses a separate
   profile)
+- Screenshot the Tauri widget: `npm run tauri:screenshot -- out.png`, with the
+  same flags. Only debug builds have the capture mode; `npm run tauri:dist`
+  fails if a release build contains it
 
 The Blueprint skill folders (`.agents/`, `.claude/skills/`) are not tracked in
 git. On a fresh clone, restore them with

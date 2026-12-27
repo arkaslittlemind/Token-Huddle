@@ -33,7 +33,9 @@ function summarizeSamples(values) {
   return valid.length ? { ...summarize(valid), invalidSamples: values.length - valid.length } : null;
 }
 
-function fixtures(root, workload = 'small') {
+// `now` stamps every row. A build that reads the real clock needs the current time, in whole seconds:
+// a fraction would change the file sizes in the manifest.
+function fixtures(root, workload = 'small', now = NOW) {
   if (!['small', 'large'].includes(workload)) throw new Error('Unknown workload');
   const { DatabaseSync } = require('node:sqlite');
   const count = workload === 'large' ? 100000 : 100;
@@ -61,7 +63,7 @@ function fixtures(root, workload = 'small') {
             lines.push(
               JSON.stringify({
                 type: 'assistant',
-                timestamp: new Date(NOW).toISOString(),
+                timestamp: new Date(now).toISOString(),
                 message: { id: `sample-${file}-${row}`, usage: { input_tokens: 10 + account, output_tokens: 5 } },
               })
             );
@@ -82,8 +84,8 @@ function fixtures(root, workload = 'small') {
             modelID: 'synthetic',
           });
           for (let row = 0; row < count; row++) {
-            first.run(`sample-${row}`, NOW, data);
-            second.run(`sample-${row}`, NOW, 'assistant', data);
+            first.run(`sample-${row}`, now, data);
+            second.run(`sample-${row}`, now, 'assistant', data);
           }
           db.exec('commit');
         } finally {
@@ -94,12 +96,12 @@ function fixtures(root, workload = 'small') {
         fs.writeFileSync(
           path.join(home, 'sessions', 'rollout-sample.jsonl'),
           JSON.stringify({
-            timestamp: new Date(NOW).toISOString(),
+            timestamp: new Date(now).toISOString(),
             type: 'event_msg',
             payload: {
               type: 'token_count',
               rate_limits: {
-                primary: { used_percent: 25 + account, window_minutes: 300, resets_at: NOW / 1000 + 3600 },
+                primary: { used_percent: 25 + account, window_minutes: 300, resets_at: now / 1000 + 4 * 3600 },
               },
             },
           }) + '\n'
@@ -123,7 +125,7 @@ function fixtures(root, workload = 'small') {
       });
     }
   }
-  return { instances, manifest, now: NOW, workload };
+  return { instances, manifest, now, workload };
 }
 
 module.exports = { fixtures, summarize, summarizeSamples, compare, NOW };

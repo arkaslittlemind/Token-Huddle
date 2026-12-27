@@ -8,6 +8,8 @@ pub mod consent;
 pub mod folder_picker;
 mod placement;
 pub mod refresh;
+#[cfg(all(debug_assertions, windows))]
+mod screenshot;
 pub mod settings_window;
 mod taskbar_theme;
 pub mod toasts;
@@ -244,6 +246,11 @@ fn settings_file() -> PathBuf {
 pub fn run() {
     let args: Vec<String> = std::env::args().collect();
     let launch = Launch::from_env(&args, |name| std::env::var(name).ok());
+    let context = tauri::generate_context!();
+    #[cfg(all(debug_assertions, windows))]
+    if let Some(options) = screenshot::Options::from_args(&args) {
+        return screenshot::run(options, launch, context);
+    }
     // The single-instance plugin comes first: a second launch ends there,
     // before it has a window or a tray icon.
     let app = Builder::default()
@@ -266,6 +273,6 @@ pub fn run() {
                 push(window.app_handle());
             }
         })
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("Token Huddle failed to start");
 }

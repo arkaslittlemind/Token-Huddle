@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Tauri build connects Claude Code as Electron does: it shows the full change first, keeps a backup, and adds the same status line script, so a connection made by 0.1.x stays connected. Disconnect undoes it, "Copy prefix" is for a status line of your own, and removing an account disconnects it first.
 - The Tauri build shows the threshold alerts of the Electron app as Windows notifications, once per limit until it resets, also across restarts and the move from 0.1.x. Selecting one shows the widget.
 - Windows packages for the Tauri build (`npm run tauri:dist`): a per-user installer that downloads Microsoft's WebView2 runtime only when it is missing, and a portable `.exe`. They have the names of the 0.1.x files, and the build fails when the installer is over 15 MB. Releases still ship the Electron packages.
+- Screenshots of the Tauri widget with the flags of the Electron command (`npm run tauri:screenshot`), in debug builds only.
+- A memory gate for 0.2.0 (`npm run tauri:gate`): it measures the packaged Tauri build beside the Electron 0.1.4 baseline and fails when a scenario uses more than half the memory or the installer is over 15 MB.
 
 ### Changed
 
