@@ -1,6 +1,5 @@
-//! Ported from test/claude.test.js: readings and the state of the connection.
-//! The tests for Connect, Disconnect, link and the status line script come
-//! with #24.
+//! Ported from test/claude.test.js. The text of the files that Connect and
+//! Disconnect write is compared with Electron's in connect_parity.rs.
 
 use std::{fs, path::PathBuf};
 
@@ -41,8 +40,41 @@ impl Dirs {
         dirs
     }
 
+    fn settings_file(&self) -> PathBuf {
+        self.home.path().join("settings.json")
+    }
+
     fn settings(&self, text: &str) {
-        fs::write(self.home.path().join("settings.json"), text).unwrap();
+        fs::write(self.settings_file(), text).unwrap();
+    }
+
+    fn saved_text(&self) -> String {
+        fs::read_to_string(self.settings_file()).unwrap()
+    }
+
+    fn saved(&self) -> Value {
+        serde_json::from_str(&self.saved_text()).unwrap()
+    }
+
+    fn files(&self) -> Vec<String> {
+        let entries = fs::read_dir(self.home.path()).unwrap();
+        let mut names: Vec<String> = entries
+            .map(|entry| entry.unwrap().file_name().into_string().unwrap())
+            .collect();
+        names.sort_unstable();
+        names
+    }
+
+    fn connect(&self) -> Result<(), String> {
+        self.with_account("claude", "windows", |account| {
+            connection().connect(&account)
+        })
+    }
+
+    fn disconnect(&self) -> Result<(), String> {
+        self.with_account("claude", "windows", |account| {
+            connection().disconnect(&account)
+        })
     }
 
     fn status_line(&self, command: &str) {
@@ -173,8 +205,15 @@ fn a_second_account_connects_to_its_own_output_file() {
 #[test]
 fn connecting_is_offered_on_windows_only_for_now() {
     let dirs = Dirs::with_settings(json!({}));
-    let status = dirs.with_account("claude", "macos", |account| connection().status(&account));
-    assert_eq!(status.state, "unsupported");
+    dirs.with_account("claude", "macos", |account| {
+        let status = connection().status(&account);
+        assert_eq!(status.state, "unsupported");
+        assert_eq!(connection().connect(&account), Err(status.detail));
+        let link = connection().link(&account);
+        assert!(link.unwrap_err().contains("Windows only"));
+    });
+    assert_eq!(dirs.saved_text(), "{}");
+    assert_eq!(fs::read_dir(dirs.data.path()).unwrap().count(), 0);
 }
 
 #[test]
@@ -263,6 +302,283 @@ fn a_partial_or_damaged_snapshot_is_handled() {
     assert_eq!(windows[0]["id"], "seven_day");
     assert_eq!(windows[0]["usedPercent"], 100.0);
     assert_eq!(windows[0]["resetsAt"], Value::Null);
+}
+
+// ---------------------------------------------------- Connect and Disconnect
+
+const BACKUP: &str = "settings.json.token-huddle-backup";
+
+#[test]
+fn connect_adds_the_status_line_and_disconnect_removes_only_that() {
+    let dirs = Dirs::with_settings(json!({ "model": "example" }));
+    dirs.connect().unwrap();
+    assert_eq!(dirs.status().state, "connected");
+    assert_eq!(dirs.saved()["model"], "example");
+    let line = json!({ "type": "command", "command": dirs.command("claude") });
+    assert_eq!(dirs.saved()["statusLine"], line);
+    assert_eq!(dirs.files(), ["settings.json", BACKUP]);
+
+    dirs.snapshot(&usage());
+    dirs.disconnect().unwrap();
+    assert_eq!(dirs.saved(), json!({ "model": "example" }));
+    assert!(!dirs.snapshot_file().exists());
+    assert_eq!(dirs.status().state, "disconnected");
+}
+
+#[test]
+fn a_backup_is_the_original_file_and_is_made_only_when_there_is_one() {
+    let dirs = Dirs::new();
+    dirs.connect().unwrap();
+    assert_eq!(dirs.files(), ["settings.json"]);
+
+    let dirs = Dirs::new();
+    let original = b"\xef\xbb\xbf{\r\n\t\"a\": \"not UTF-8: \xff\"\r\n}";
+    fs::write(dirs.settings_file(), original).unwrap();
+    dirs.connect().unwrap();
+    let backup = fs::read(dirs.home.path().join(BACKUP)).unwrap();
+    assert_eq!(backup, original);
+}
+
+#[test]
+fn disconnect_without_a_settings_file_creates_none() {
+    let dirs = Dirs::new();
+    dirs.snapshot(&usage());
+    dirs.disconnect().unwrap();
+    assert!(dirs.files().is_empty());
+    assert!(!dirs.snapshot_file().exists());
+}
+
+#[test]
+fn a_status_line_of_the_user_stays_as_it_is_and_only_the_snapshot_goes() {
+    let bridge = Dirs::new();
+    for command in [
+        "~/.claude/my-statusline.sh".to_owned(),
+        bridge.linked("claude"),
+        format!("{} | bash my-line.sh", bridge.command("claude")),
+    ] {
+        let text = json!({ "z": 1, "statusLine": { "command": command }, "a": 1.0 }).to_string();
+        bridge.settings(&text);
+        bridge.snapshot(&usage());
+        assert!(bridge.connect().is_err(), "{command}");
+        bridge.disconnect().unwrap();
+        assert_eq!(bridge.saved_text(), text);
+        assert_eq!(bridge.files(), ["settings.json"]);
+        assert!(!bridge.snapshot_file().exists());
+    }
+}
+
+#[test]
+fn a_settings_file_that_cannot_be_parsed_is_left_untouched() {
+    let dirs = Dirs::new();
+    // The last two are JSON to JavaScript, which would change the values.
+    for text in [
+        "{ \"model\": \"example\", // comment\n}",
+        "[]",
+        "{ \"a\": \"\\ud800\" }",
+        "{ \"a\": 1e999 }",
+    ] {
+        dirs.settings(text);
+        dirs.snapshot(&usage());
+        assert!(dirs.connect().unwrap_err().contains("could not be read"));
+        assert!(dirs.disconnect().unwrap_err().contains("could not be read"));
+        assert_eq!(dirs.saved_text(), text);
+        assert_eq!(dirs.files(), ["settings.json"]);
+        assert!(dirs.snapshot_file().exists());
+    }
+}
+
+/// JavaScript writes the first as 12345678901234567000.
+#[test]
+fn a_number_that_javascript_cannot_hold_keeps_its_value() {
+    let dirs = Dirs::new();
+    for number in [
+        "12345678901234567890",
+        "-9007199254740993",
+        "3.14159265358979323846",
+        "1e-400",
+    ] {
+        dirs.settings(&format!("{{ \"n\": {number} }}"));
+        dirs.connect().unwrap();
+        dirs.disconnect().unwrap();
+        assert_eq!(dirs.saved_text(), format!("{{\n  \"n\": {number}\n}}\n"));
+    }
+}
+
+/// JavaScript moves these keys to the front.
+#[test]
+fn keys_that_are_numbers_keep_their_place() {
+    let dirs = Dirs::new();
+    dirs.settings(r#"{ "b": 1, "10": 2, "9": 3 }"#);
+    dirs.connect().unwrap();
+    dirs.disconnect().unwrap();
+    assert_eq!(
+        dirs.saved_text(),
+        "{\n  \"b\": 1,\n  \"10\": 2,\n  \"9\": 3\n}\n"
+    );
+}
+
+/// Another program has the file open and does not let it be replaced.
+#[cfg(windows)]
+#[test]
+fn a_failed_write_leaves_the_original_and_no_temporary_file() {
+    use std::os::windows::fs::OpenOptionsExt;
+    const FILE_SHARE_READ: u32 = 1;
+
+    for connected in [false, true] {
+        let dirs = Dirs::with_settings(json!({ "model": "example" }));
+        if connected {
+            dirs.connect().unwrap();
+        }
+        dirs.snapshot(&usage());
+        let before = dirs.saved_text();
+        let open = fs::OpenOptions::new()
+            .read(true)
+            .share_mode(FILE_SHARE_READ)
+            .open(dirs.settings_file())
+            .unwrap();
+        let result = if connected {
+            dirs.disconnect()
+        } else {
+            dirs.connect()
+        };
+        assert!(result.is_err());
+        drop(open);
+        assert_eq!(dirs.saved_text(), before);
+        assert_eq!(dirs.files(), ["settings.json", BACKUP]);
+        assert!(dirs.snapshot_file().exists());
+    }
+}
+
+#[test]
+fn connect_reports_a_config_folder_that_is_not_there() {
+    let dirs = Dirs::new();
+    fs::remove_dir(dirs.home.path()).unwrap();
+    assert!(dirs.connect().is_err());
+    assert!(!dirs.home.path().exists());
+}
+
+/// Only possible by hand. The default folder belongs to another card.
+#[test]
+fn a_folder_that_is_not_a_text_never_means_the_default_folder() {
+    let data = tempfile::tempdir().unwrap();
+    for home in [json!(5), json!(true), json!(["x"])] {
+        let options = Options::from_iter([("home".to_owned(), home)]);
+        let account = Account {
+            options: &options,
+            key: "claude-abc123",
+            data_dir: data.path(),
+            platform: "windows",
+        };
+        assert!(!Claude.detect(&options));
+        assert_eq!(connection().status(&account).state, "error");
+    }
+}
+
+#[test]
+fn link_writes_the_script_into_token_huddles_data_only_and_returns_the_prefix() {
+    let dirs = Dirs::new();
+    dirs.status_line("bash ~/.claude/my-line.sh");
+    let before = dirs.saved_text();
+    let link = dirs.with_account("claude", "windows", |account| connection().link(&account));
+    let link = link.unwrap();
+    assert_eq!(
+        link.prefix,
+        format!("{} -PassThrough | ", dirs.command("claude"))
+    );
+    assert_eq!(PathBuf::from(link.file), dirs.settings_file());
+    assert_eq!(dirs.saved_text(), before);
+    assert_eq!(dirs.files(), ["settings.json"]);
+    assert!(
+        dirs.data
+            .path()
+            .join("token-huddle-statusline.ps1")
+            .exists()
+    );
+}
+
+/// The command as Claude Code runs it, with PowerShell itself.
+#[cfg(windows)]
+mod script {
+    use std::{
+        io::Write,
+        path::Path,
+        process::{Command, Output, Stdio},
+    };
+
+    use super::*;
+
+    fn run(dirs: &Dirs, output: &Path, pass_through: bool, input: &[u8]) -> Output {
+        let mut command = Command::new("powershell");
+        command
+            .args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-File"])
+            .arg(dirs.data.path().join("token-huddle-statusline.ps1"))
+            .arg(output)
+            .args(pass_through.then_some("-PassThrough"))
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped());
+        let mut child = command.spawn().unwrap();
+        child.stdin.take().unwrap().write_all(input).unwrap();
+        let output = child.wait_with_output().unwrap();
+        assert!(output.status.success());
+        output
+    }
+
+    fn recorded() -> Vec<u8> {
+        let path = "../../test/fixtures/claude-statusline-input.json";
+        fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join(path)).unwrap()
+    }
+
+    fn snapshot(dirs: &Dirs) -> Value {
+        // Windows PowerShell writes no byte order mark here.
+        serde_json::from_slice(&fs::read(dirs.snapshot_file()).unwrap()).unwrap()
+    }
+
+    #[test]
+    fn it_saves_only_the_usage_numbers() {
+        let dirs = Dirs::with_settings(json!({}));
+        dirs.connect().unwrap();
+        let line = |input: &[u8]| {
+            let output = run(&dirs, &dirs.snapshot_file(), false, input);
+            String::from_utf8(output.stdout).unwrap().trim().to_owned()
+        };
+        assert_eq!(line(&recorded()), "5h 24% | 7d 41%");
+        let saved = snapshot(&dirs);
+        let keys: Vec<&String> = saved.as_object().unwrap().keys().collect();
+        assert_eq!(keys, ["captured_at", "rate_limits"]);
+        assert_eq!(saved["rate_limits"], usage()["rate_limits"]);
+
+        // Before the first response, or garbage: the last reading stays.
+        assert_eq!(line(b"{\"session_id\":\"x\"}"), "");
+        assert_eq!(line(b"not json"), "");
+        assert_eq!(snapshot(&dirs), saved);
+
+        let reading = dirs.read();
+        assert_eq!(reading["state"], "ok");
+        assert_eq!(reading["windows"].as_array().unwrap().len(), 2);
+    }
+
+    #[test]
+    fn in_pass_through_mode_it_hands_the_input_on_byte_for_byte() {
+        let dirs = Dirs::new();
+        dirs.with_account("claude", "windows", |account| connection().link(&account))
+            .unwrap();
+        let five_hour = || snapshot(&dirs)["rate_limits"]["five_hour"]["used_percentage"].clone();
+        let unicode = "{\"cwd\":\"C:/Users/Ünïcode/项目\",\"rate_limits\":{\"five_hour\":{\"used_percentage\":5,\"resets_at\":1}}}";
+        for (input, saved) in [
+            (&recorded()[..], json!(23.5)),
+            (unicode.as_bytes(), json!(5)),
+            (b"not json", json!(5)),
+        ] {
+            let output = run(&dirs, &dirs.snapshot_file(), true, input);
+            assert_eq!(output.stdout, input);
+            assert_eq!(five_hour(), saved);
+        }
+
+        let missing = dirs.data.path().join("missing-folder/claude-claude.json");
+        let output = run(&dirs, &missing, true, &recorded());
+        assert_eq!(output.stdout, recorded(), "also when saving fails");
+        assert!(!missing.exists());
+    }
 }
 
 // ------------------------------------------------- the user's own status line
@@ -401,6 +717,7 @@ fn these_modules_never_touch_the_login_file_or_the_network() {
     for source in [
         include_str!("../src/providers/claude.rs"),
         include_str!("../src/providers/claude_sessions.rs"),
+        include_str!("../src/providers/claude_settings.rs"),
     ] {
         for word in ["credentials", "accessToken", "std::net", "http:", "https:"] {
             assert!(!source.contains(word), "{word}");

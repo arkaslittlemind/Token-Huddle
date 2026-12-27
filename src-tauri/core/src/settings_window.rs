@@ -4,7 +4,10 @@
 //! The arguments come from the page as they are, so they can have any type;
 //! a wrong one has the same effect or error as in Electron.
 
-use std::{collections::BTreeMap, path::Path};
+use std::{
+    collections::BTreeMap,
+    path::{Path, PathBuf},
+};
 
 use serde::Serialize;
 use serde_json::{Value, json};
@@ -13,7 +16,7 @@ use crate::{
     alerts,
     instances::{self, Description, Instance, Welcome},
     js,
-    providers::Provider,
+    providers::{Account, Connection, Link, Provider},
     settings::Settings,
 };
 
@@ -189,4 +192,107 @@ pub fn add(settings: &Settings, providers: Providers, account: &Value) -> Result
         providers,
     )?;
     Ok(instances::to_saved(&saved, &cards, providers))
+}
+
+// -------------------------------------------------------------- connection
+
+/// A card of a tool that the user can connect. What it does reads and writes
+/// files, so call it without a lock.
+pub struct Bridge<'a> {
+    card: Instance,
+    provider: &'a dyn Provider,
+    connection: &'a dyn Connection,
+    data_dir: PathBuf,
+}
+
+/// What the user agrees to before Connect changes another tool's settings.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Consent {
+    pub title: &'static str,
+    pub message: String,
+    pub detail: String,
+}
+
+/// The card with this key; see `bridgeContext` in main.js.
+pub fn bridge<'a>(
+    settings: &Settings,
+    providers: &[&'a dyn Provider],
+    data_dir: &Path,
+    key: &Value,
+) -> Result<Bridge<'a>, &'static str> {
+    let mut cards = instances::sanitize(&settings.instances(), providers);
+    let card = find(&mut cards, key).cloned();
+    let found = card.and_then(|card| {
+        let provider = providers
+            .iter()
+            .copied()
+            .find(|p| p.id() == card.provider)?;
+        Some(Bridge {
+            card,
+            provider,
+            connection: provider.connection()?,
+            data_dir: data_dir.into(),
+        })
+    });
+    found.ok_or("This card has nothing to connect")
+}
+
+impl Bridge<'_> {
+    fn account(&self) -> Account<'_> {
+        instances::account(&self.card, &self.data_dir)
+    }
+
+    /// For an account that the user added, not the tool's own card.
+    pub fn is_added_account(&self) -> bool {
+        self.card.key != self.card.provider
+    }
+
+    /// Whether both change the same files in the same way.
+    pub fn same_account(&self, other: &Bridge) -> bool {
+        self.card.key == other.card.key
+            && self.card.provider == other.card.provider
+            && self.card.options == other.card.options
+    }
+
+    /// The change in full, because it is made in another program's settings.
+    pub fn consent(&self) -> Consent {
+        let name = self.provider.name();
+        let plan = self.connection.plan(&self.account());
+        Consent {
+            title: "Token Huddle",
+            message: format!("Connect {name}?"),
+            detail: [
+                &format!("Token Huddle will add a status line to {name}'s own settings file:"),
+                &plan.file,
+                "",
+                &plan.adds,
+                "",
+                &format!("After each response, {name} runs that script. It saves your session and weekly usage percentages to a file for the widget. It reads nothing else and sends nothing anywhere."),
+                "",
+                "A copy of your current settings is kept at:",
+                &plan.backup,
+                "",
+                "Disconnect undoes this.",
+            ]
+            .join("\n"),
+        }
+    }
+
+    pub fn connect(&self) -> Result<(), String> {
+        self.connection.connect(&self.account())
+    }
+
+    pub fn disconnect(&self) -> Result<(), String> {
+        self.connection.disconnect(&self.account())
+    }
+
+    /// The prefix is escaped, because the user pastes it inside a JSON string.
+    pub fn link(&self) -> Result<Link, String> {
+        let link = self.connection.link(&self.account())?;
+        let quoted = Value::from(link.prefix).to_string();
+        Ok(Link {
+            prefix: quoted[1..quoted.len() - 1].into(),
+            ..link
+        })
+    }
 }

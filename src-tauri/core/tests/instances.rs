@@ -13,7 +13,7 @@ use huddle_core::{
         remove_account, sanitize, welcome,
     },
     providers::{
-        Account, Cache, Connection, ConnectionStatus, Context, Options, PROVIDERS, Provider,
+        Account, Cache, Connection, ConnectionStatus, Context, Options, PROVIDERS, Plan, Provider,
     },
 };
 use serde_json::{Value, json};
@@ -79,6 +79,15 @@ impl Provider for Fake {
 impl Connection for Fake {
     fn status(&self, account: &Account) -> ConnectionStatus {
         self.status.as_ref().unwrap()(account)
+    }
+    fn plan(&self, _account: &Account) -> Plan {
+        unimplemented!()
+    }
+    fn connect(&self, _account: &Account) -> Result<(), String> {
+        unimplemented!()
+    }
+    fn disconnect(&self, _account: &Account) -> Result<(), String> {
+        unimplemented!()
     }
 }
 

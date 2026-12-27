@@ -366,7 +366,7 @@ pub fn collect(
         .collect()
 }
 
-fn account<'a>(instance: &'a Instance, data_dir: &'a Path) -> Account<'a> {
+pub(crate) fn account<'a>(instance: &'a Instance, data_dir: &'a Path) -> Account<'a> {
     Account {
         options: &instance.options,
         key: &instance.key,

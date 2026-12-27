@@ -1,6 +1,10 @@
 //! The Tauri shell: windows, commands and events around `huddle-core`. It
 //! holds almost no logic. src/main/main.js is the Electron original.
 
+#[cfg(windows)]
+mod apartment;
+pub mod clipboard;
+pub mod consent;
 pub mod folder_picker;
 mod placement;
 pub mod refresh;
@@ -8,6 +12,7 @@ pub mod refresh;
 mod screenshot;
 pub mod settings_window;
 mod taskbar_theme;
+pub mod toasts;
 pub mod tray;
 mod window_events;
 
@@ -258,6 +263,7 @@ pub fn run() {
         .setup(|app| {
             create_widget(app.handle())?;
             tray::setup(app.handle())?;
+            toasts::setup(app.handle());
             refresh::start(app.handle(), refresh::EVERY);
             Ok(())
         })

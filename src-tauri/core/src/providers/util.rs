@@ -24,7 +24,7 @@ pub struct Window {
 }
 
 /// `Math.round`: halves go up, also below zero.
-fn round(n: f64) -> i64 {
+pub(crate) fn round(n: f64) -> i64 {
     (n + 0.5).floor() as i64
 }
 

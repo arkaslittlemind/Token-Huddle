@@ -3,14 +3,14 @@
 //! `huddle_core::settings_window`.
 
 use std::{
-    sync::{Mutex, PoisonError},
+    sync::{Mutex, MutexGuard, PoisonError},
     thread,
 };
 
 use huddle_core::{
     providers::Provider,
     settings::Settings,
-    settings_window::{self as core, Changed, State, View},
+    settings_window::{self as core, Bridge, Changed, State, View},
 };
 use serde::Serialize;
 use serde_json::Value;
@@ -21,17 +21,22 @@ use tauri::{
 
 use crate::{
     Shared,
+    clipboard::{self, Clipboard},
+    consent::{self, ConsentDialog},
     folder_picker::{self, FolderPicker},
     lock, push as push_all, refresh, system_dark,
 };
 
 const SETTINGS: &str = "settings";
 
-/// Makes the threads that open the window, and those that push to it, take turns.
+/// Makes the threads that open the window, those that push to it, and those
+/// that change another tool's settings take turns.
 #[derive(Default)]
 pub(crate) struct Turns {
     opening: Mutex<()>,
     pushing: Mutex<()>,
+    /// Taken before `Shared`, never while holding it.
+    connecting: Mutex<()>,
 }
 
 fn window<R: Runtime>(app: &AppHandle<R>) -> Option<WebviewWindow<R>> {
@@ -182,11 +187,26 @@ pub(crate) fn push<R: Runtime>(app: &AppHandle<R>) {
 
 type Arg = Option<Value>;
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Default, Serialize)]
 pub(crate) struct Outcome {
     ok: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     error: Option<String>,
+    #[serde(flatten)]
+    extra: Extra,
+}
+
+/// What a command answers besides `ok`.
+#[derive(Debug, Default, Serialize)]
+struct Extra {
+    /// Connect: the user did not agree.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    cancelled: Option<bool>,
+    /// Link: what is on the clipboard, and the file it belongs in.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    prefix: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    file: Option<String>,
 }
 
 impl<E: Into<String>> From<Result<(), E>> for Outcome {
@@ -194,6 +214,7 @@ impl<E: Into<String>> From<Result<(), E>> for Outcome {
         Self {
             ok: result.is_ok(),
             error: result.err().map(Into::into),
+            ..Self::default()
         }
     }
 }
@@ -223,6 +244,28 @@ async fn change<R: Runtime>(
         let _ = spawn_blocking(move || refresh::refresh(&app, true)).await;
     }
     result.into()
+}
+
+/// Runs a change that reads or writes files, on a thread of its own and
+/// without a lock. Then it refreshes the widget and reports the result.
+async fn work<R: Runtime>(
+    app: &AppHandle<R>,
+    change: impl FnOnce(&AppHandle<R>) -> Result<Extra, String> + Send + 'static,
+) -> Outcome {
+    let app = app.clone();
+    let done = spawn_blocking(move || {
+        let extra = change(&app)?;
+        refresh::refresh(&app, true);
+        Ok(extra)
+    });
+    match done.await.unwrap_or_else(|error| Err(error.to_string())) {
+        Ok(extra) => Outcome {
+            ok: true,
+            extra,
+            ..Outcome::default()
+        },
+        Err(error) => failed(&error),
+    }
 }
 
 #[tauri::command]
@@ -285,12 +328,23 @@ pub(crate) async fn settings_move<R: Runtime>(
     .await
 }
 
-/// Disconnecting the account first comes with #24.
 #[tauri::command]
 pub(crate) async fn settings_remove<R: Runtime>(app: AppHandle<R>, key: Arg) -> Outcome {
     let key = key.unwrap_or_default();
-    change(app, move |settings, providers| {
-        core::remove(settings, providers, &key)
+    work(&app, move |app| {
+        let _turn = connecting(app);
+        // Leave the tool's own settings clean before forgetting the account.
+        if let Ok(bridge) = bridge(app, &key)
+            && bridge.is_added_account()
+        {
+            let _ = bridge.disconnect();
+        }
+        let state = app.state::<Shared>();
+        let mut huddle = lock(&state);
+        let providers = &app.state::<refresh::Refresher>().providers;
+        core::remove(&mut huddle.settings, providers, &key)?;
+        huddle.save();
+        Ok(Extra::default())
     })
     .await
 }
@@ -298,15 +352,10 @@ pub(crate) async fn settings_remove<R: Runtime>(app: AppHandle<R>, key: Arg) -> 
 #[tauri::command]
 pub(crate) async fn settings_add<R: Runtime>(app: AppHandle<R>, account: Arg) -> Outcome {
     let account = account.unwrap_or_default();
-    let added = spawn_blocking(move || {
-        add(&app, &account)?;
-        refresh::refresh(&app, true);
-        Ok(())
-    });
-    added
-        .await
-        .unwrap_or_else(|error| Err(error.to_string()))
-        .into()
+    work(&app, move |app| {
+        add(app, &account).map(|()| Extra::default())
+    })
+    .await
 }
 
 /// Looks into the account's folder without the lock. When the list has changed
@@ -337,6 +386,87 @@ pub(crate) async fn settings_pick_folder<R: Runtime>(window: WebviewWindow<R>) -
     spawn_blocking(pick).await.ok().flatten()
 }
 
+/// The card with this key, as the settings are now.
+fn bridge<R: Runtime>(app: &AppHandle<R>, key: &Value) -> Result<Bridge<'static>, String> {
+    let (settings, data_dir) = {
+        let state = app.state::<Shared>();
+        let huddle = lock(&state);
+        (huddle.settings.clone(), huddle.data_dir())
+    };
+    let providers = &app.state::<refresh::Refresher>().providers;
+    Ok(core::bridge(&settings, providers, &data_dir, key)?)
+}
+
+/// Held for each change to another tool's settings.
+fn connecting<R: Runtime>(app: &AppHandle<R>) -> MutexGuard<'_, ()> {
+    let turns = app.state::<Turns>().inner();
+    turns
+        .connecting
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+}
+
+#[tauri::command]
+pub(crate) async fn settings_connect<R: Runtime>(window: WebviewWindow<R>, key: Arg) -> Outcome {
+    let key = key.unwrap_or_default();
+    work(&window.app_handle().clone(), move |app| {
+        let shown = bridge(app, &key)?;
+        let consent = shown.consent();
+        let agreed = match app.try_state::<ConsentDialog>() {
+            Some(dialog) => (dialog.0)(&consent),
+            None => consent::ask(&window, &consent),
+        }?;
+        if !agreed {
+            return Ok(Extra {
+                cancelled: Some(true),
+                ..Extra::default()
+            });
+        }
+        let _turn = connecting(app);
+        // The card may have changed while the dialog was open.
+        let current = bridge(app, &key)?;
+        if !current.same_account(&shown) {
+            return Err("This card has changed. Try again.".into());
+        }
+        current.connect().map(|()| Extra::default())
+    })
+    .await
+}
+
+#[tauri::command]
+pub(crate) async fn settings_disconnect<R: Runtime>(app: AppHandle<R>, key: Arg) -> Outcome {
+    let key = key.unwrap_or_default();
+    work(&app, move |app| {
+        let _turn = connecting(app);
+        bridge(app, &key)?.disconnect().map(|()| Extra::default())
+    })
+    .await
+}
+
+/// "Copy prefix", for a user with a status line of their own.
+#[tauri::command]
+pub(crate) async fn settings_link<R: Runtime>(window: WebviewWindow<R>, key: Arg) -> Outcome {
+    let Some(key @ Value::String(_)) = key else {
+        return failed("Unknown card");
+    };
+    work(&window.app_handle().clone(), move |app| {
+        let link = {
+            let _turn = connecting(app);
+            bridge(app, &key)?.link()?
+        };
+        match app.try_state::<Clipboard>() {
+            Some(clipboard) => (clipboard.0)(&link.prefix),
+            None => clipboard::write(&window, &link.prefix),
+        }?;
+        Ok(Extra {
+            prefix: Some(link.prefix),
+            file: Some(link.file),
+            ..Extra::default()
+        })
+    })
+    .await
+}
+
 /// Only the switch, which the tray menu has too. Turning checks on or off comes with #28.
 #[tauri::command]
 pub(crate) fn settings_set_check_updates<R: Runtime>(app: AppHandle<R>, on: Arg) -> Outcome {
@@ -365,22 +495,4 @@ pub(crate) fn settings_check_updates() -> Outcome {
 pub(crate) fn settings_update_action() -> Outcome {
     // #28. Electron's answer when no update was found.
     failed("There is no update to install right now.")
-}
-
-// #24
-const NO_CONNECTING: &str = "Connecting is not possible in this build yet.";
-
-#[tauri::command]
-pub(crate) fn settings_connect() -> Outcome {
-    failed(NO_CONNECTING)
-}
-
-#[tauri::command]
-pub(crate) fn settings_disconnect() -> Outcome {
-    failed(NO_CONNECTING)
-}
-
-#[tauri::command]
-pub(crate) fn settings_link() -> Outcome {
-    failed(NO_CONNECTING)
 }
