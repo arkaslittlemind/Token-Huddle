@@ -27,6 +27,13 @@ function checkInstallerSize(bytes) {
   );
 }
 
+// A text of src-tauri/app/src/screenshot.rs, which only debug builds may contain.
+const SCREENSHOT_MARK = 'so that it never uses your settings';
+
+function checkNoScreenshotMode(exe) {
+  if (exe.includes(SCREENSHOT_MARK)) throw new Error('The release build contains the debug-only screenshot mode.');
+}
+
 function tauriBuild(...args) {
   const cli = require.resolve('@tauri-apps/cli/tauri.js');
   execFileSync(process.execPath, [cli, 'build', ...args], { cwd: root, stdio: 'inherit' });
@@ -46,13 +53,16 @@ function main() {
   fs.mkdirSync(out, { recursive: true });
 
   // Both builds write the same token-huddle.exe, so each is copied before the next.
+  const exe = path.join(release, 'token-huddle.exe');
   tauriBuild('--no-bundle', '--features', 'portable');
-  collect(path.join(release, 'token-huddle.exe'), names.portable);
+  checkNoScreenshotMode(fs.readFileSync(exe));
+  collect(exe, names.portable);
   tauriBuild('--bundles', 'nsis');
+  checkNoScreenshotMode(fs.readFileSync(exe));
   const setup = path.join(release, 'bundle', 'nsis', `Token Huddle_${version}_x64-setup.exe`);
   checkInstallerSize(collect(setup, names.installer));
 }
 
 if (require.main === module) main();
 
-module.exports = { outputNames, checkInstallerSize };
+module.exports = { outputNames, checkInstallerSize, checkNoScreenshotMode, MAX_INSTALLER_BYTES, SCREENSHOT_MARK };

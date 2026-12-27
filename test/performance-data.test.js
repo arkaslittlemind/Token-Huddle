@@ -122,3 +122,16 @@ test('generated accounts have independent totals and SQLite duplicates count onc
   fs.mkdirSync(path.join(root, 'opencode-0', 'opencode.db'));
   assert.equal((await opencode.read({ options: { home: path.join(root, 'opencode-0') }, now: NOW })).state, 'error');
 });
+
+test('fixtures can be written for a given time, so a build on the real clock counts every row', async (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'huddle-fixture-test-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const now = new Date(2027, 4, 2, 10).getTime();
+  const dataset = fixtures(root, 'small', now);
+  assert.equal(dataset.now, now);
+  const later = now + 60 * 60 * 1000;
+  const claude = await readSessions({ home: path.join(root, 'claude-0'), now: later, cache: {} });
+  assert.equal(claude.stats.find((item) => item.label === '30 days').value, '1.5k');
+  const open = await opencode.read({ options: { home: path.join(root, 'opencode-0') }, now: later });
+  assert.equal(open.stats.find((item) => item.label === '30 days').value, '1.5k');
+});

@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { treeMemory, readProcesses, MB } = require('../scripts/process-memory');
+const { spawn } = require('node:child_process');
+const { treeMemory, treeMembers, readProcesses, stopTree, MB } = require('../scripts/process-memory');
 
 test('tree memory sums the root and every descendant, and ignores other processes', () => {
   const processes = [
@@ -54,3 +55,37 @@ test(
     assert(treeMemory(processes, process.ppid).processes.some((item) => item.pid === process.pid));
   }
 );
+
+test('a WebView2 process keeps its type, so the largest one can be named', () => {
+  const processes = [
+    { pid: 40, parentPid: 1, name: 'token-huddle.exe', started: 1, privateBytes: 9 * MB, type: null },
+    { pid: 41, parentPid: 40, name: 'msedgewebview2.exe', started: 2, privateBytes: 20 * MB, type: 'gpu-process' },
+  ];
+  assert.deepEqual(treeMemory(processes, 40).processes, [
+    { pid: 40, name: 'token-huddle.exe', privateMB: 9 },
+    { pid: 41, name: 'msedgewebview2.exe', privateMB: 20, type: 'gpu-process' },
+  ]);
+});
+
+test('stopping an app ends its children, and only its own', { skip: process.platform !== 'win32' }, async (t) => {
+  const idle = 'setInterval(() => {}, 1000)';
+  const other = spawn(process.execPath, ['-e', idle]);
+  t.after(() => other.kill());
+  const app = spawn(process.execPath, [
+    '-e',
+    `require('node:child_process').spawn(process.execPath, ['-e', ${JSON.stringify(idle)}, '--', '--type=gpu-process']); ${idle}`,
+  ]);
+  t.after(() => app.kill());
+  let tree = [];
+  for (let look = 0; tree.length < 2 && look < 10; look++) tree = treeMembers(await readProcesses(), app.pid);
+  assert.equal(tree.find((item) => item.pid !== app.pid && /node/i.test(item.name)).type, 'gpu-process');
+
+  await stopTree(app.pid);
+
+  const left = (await readProcesses()).map((item) => item.pid);
+  assert.deepEqual(
+    tree.filter((item) => left.includes(item.pid)),
+    []
+  );
+  assert(left.includes(other.pid));
+});

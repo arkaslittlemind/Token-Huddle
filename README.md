@@ -120,11 +120,13 @@ src/main/cleanup.js          what the uninstaller undoes (disconnect every card)
 src/renderer/                the widget and the settings window (plain HTML, CSS and JS)
 scripts/launch.js            starts Electron with a clean environment
 scripts/screenshot.js        captures the widget to a PNG
+scripts/tauri-screenshot.js  the same for the Tauri build (debug builds only)
 scripts/make-icon.js         writes build/icon.ico from the drawn mark (npm run dist)
 scripts/release-notes.js     takes a release's notes from CHANGELOG.md
 build/installer.nsh          the uninstaller's disconnect step
 src-tauri/app/windows/       the same step for the Tauri installer
 scripts/tauri-dist.js        builds the Tauri packages and checks the installer size
+scripts/profile-gate.js      measures the packaged Tauri build beside Electron for the 0.2.0 memory gate
 scripts/capture-statusline.ps1  records Claude Code's status line input to refresh a test fixture
 test/                        tests and sample vendor data
 docs/                        screenshots, brand, code signing, beta guide, launch playbook, site deployment
