@@ -15,18 +15,16 @@ use huddle_core::{
     demo,
     instances::{self, Caches, Pass},
     providers::{PROVIDERS, Provider},
-    settings::Settings,
 };
-use serde_json::{Value, json};
 use tauri::{AppHandle, Manager, Runtime};
 
-use crate::{Shared, lock, push};
+use crate::{Shared, lock, push, settings_window};
 
 pub const EVERY: Duration = Duration::from_secs(60);
 
 /// The tools to read, and what they keep between reads.
 pub struct Refresher {
-    providers: Vec<&'static dyn Provider>,
+    pub(crate) providers: Vec<&'static dyn Provider>,
     /// Locked for the whole of a refresh, so two never overlap.
     caches: Mutex<Caches>,
 }
@@ -46,18 +44,21 @@ impl Default for Refresher {
     }
 }
 
-/// Refreshes now, then once every `every`, on a thread of its own.
+/// Refreshes now, then once every `every`, on a thread of its own. On a first
+/// run, the settings window opens with the welcome once the tools are detected.
 pub fn start<R: Runtime>(app: &AppHandle<R>, every: Duration) {
     let app = app.clone();
     thread::spawn(move || {
         let mut next = Instant::now();
+        refresh(&app, false);
+        settings_window::open_on_first_run(&app);
         loop {
-            refresh(&app, false);
             // Like `setInterval`: a fixed beat. Beats missed during a refresh are dropped.
             while next <= Instant::now() {
                 next += every;
             }
             thread::sleep(next.saturating_duration_since(Instant::now()));
+            refresh(&app, false);
         }
     });
 }
@@ -83,18 +84,21 @@ pub fn refresh<R: Runtime>(app: &AppHandle<R>, force: bool) {
 
     let (launch, data_dir, saved) = {
         let huddle = lock(&state);
-        // Where Token Huddle keeps what the tools hand it.
-        let data_dir = huddle.file.with_file_name("bridge");
-        (huddle.launch, data_dir, saved_cards(&huddle.settings))
+        (
+            huddle.launch,
+            huddle.data_dir(),
+            huddle.settings.instances(),
+        )
     };
     // Probing on every pass lets a newly installed tool show up without a restart.
     let found = instances::discover(&saved, providers);
     let cards = instances::to_saved(&saved, &found.instances, providers);
     let local_only = {
         let mut huddle = lock(&state);
+        huddle.detected = found.detected;
         // A list that the user changed meanwhile wins; the next refresh looks again.
-        if cards != saved && saved_cards(&huddle.settings) == saved {
-            huddle.settings.other.insert("instances".into(), cards);
+        if cards != saved && huddle.settings.instances() == saved {
+            huddle.settings.set_instances(cards);
             huddle.save();
         }
         huddle.settings.local_only || launch.force_local
@@ -122,11 +126,6 @@ pub fn refresh<R: Runtime>(app: &AppHandle<R>, force: bool) {
     // never reaches the widget after a newer one.
     let handle = app.clone();
     let _ = app.run_on_main_thread(move || push(&handle));
-}
-
-fn saved_cards(settings: &Settings) -> Value {
-    let cards = settings.other.get("instances");
-    cards.cloned().unwrap_or_else(|| json!([]))
 }
 
 fn now_ms() -> i64 {

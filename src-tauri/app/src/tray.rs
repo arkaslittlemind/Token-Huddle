@@ -15,7 +15,7 @@ use tauri::{
 };
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
-use crate::{Shared, WIDGET, huddle_open_settings, lock, push, refresh, taskbar_theme};
+use crate::{Shared, WIDGET, lock, push, refresh, settings_window, taskbar_theme};
 
 const TRAY: &str = "tray";
 const HOTKEY: &str = "CommandOrControl+Alt+H";
@@ -152,7 +152,7 @@ pub fn click<R: Runtime>(app: &AppHandle<R>, id: &str) {
     match id {
         menu::TOGGLE_WIDGET => toggle_widget(app),
         menu::REFRESH => refresh::spawn(app, true),
-        menu::OPEN_SETTINGS => huddle_open_settings(),
+        menu::OPEN_SETTINGS => settings_window::open(app),
         menu::QUIT => app.exit(0),
         _ => change(app, id),
     }

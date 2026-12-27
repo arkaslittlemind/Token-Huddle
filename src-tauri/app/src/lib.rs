@@ -1,13 +1,16 @@
 //! The Tauri shell: windows, commands and events around `huddle-core`. It
 //! holds almost no logic. src/main/main.js is the Electron original.
 
+pub mod folder_picker;
 mod placement;
 pub mod refresh;
+pub mod settings_window;
 mod taskbar_theme;
 pub mod tray;
 mod window_events;
 
 use std::{
+    collections::BTreeMap,
     path::PathBuf,
     sync::{Mutex, MutexGuard, PoisonError},
 };
@@ -33,6 +36,8 @@ struct Huddle {
     settings: Settings,
     launch: Launch,
     providers: Vec<Value>,
+    /// Which tools the last refresh found, by provider id (for the first-run welcome).
+    detected: BTreeMap<String, bool>,
     ready: bool,
     /// The widget's height in DIPs, as the page last reported it.
     height: i32,
@@ -42,6 +47,11 @@ impl Huddle {
     fn save(&self) {
         // Settings are a convenience; never crash over them.
         let _ = settings::save(&self.file, &self.settings);
+    }
+
+    /// Where Token Huddle keeps what the tools hand it.
+    fn data_dir(&self) -> PathBuf {
+        self.file.with_file_name("bridge")
     }
 
     fn widget_width(&self) -> i32 {
@@ -55,15 +65,18 @@ fn lock(state: &Shared) -> MutexGuard<'_, Huddle> {
     state.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-/// Takes the `Shared` lock itself, and only after the window call: off the main
-/// thread `theme()` waits for the main thread, which may be waiting for the
+/// The Windows app mode, which the `system` theme follows. Off the main thread
+/// `theme()` waits for the main thread, which may be waiting for the `Shared`
 /// lock. Never hold `Shared` across a call to a window or the app.
-fn snapshot_of<R: Runtime>(app: &AppHandle<R>) -> Snapshot {
-    // The Windows app mode, which the `system` theme follows.
-    let system_dark = app
-        .get_webview_window(WIDGET)
+fn system_dark<R: Runtime>(app: &AppHandle<R>) -> bool {
+    app.get_webview_window(WIDGET)
         .and_then(|window| window.theme().ok())
-        .is_none_or(|theme| theme == Theme::Dark);
+        .is_none_or(|theme| theme == Theme::Dark)
+}
+
+/// Takes the `Shared` lock itself, and only after the window call.
+fn snapshot_of<R: Runtime>(app: &AppHandle<R>) -> Snapshot {
+    let system_dark = system_dark(app);
     let state = app.state::<Shared>();
     let huddle = lock(&state);
     snapshot::snapshot(
@@ -79,6 +92,7 @@ fn push<R: Runtime>(app: &AppHandle<R>) {
     let snapshot = snapshot_of(app);
     tray::set_tooltip(app, &snapshot.providers);
     let _ = app.emit_to(WIDGET, "huddle:update", snapshot);
+    settings_window::push(app);
 }
 
 // ---------------------------------------------------------------- commands
@@ -123,9 +137,10 @@ fn huddle_menu<R: Runtime>(app: AppHandle<R>) {
     tray::popup_menu(&app);
 }
 
-/// The settings window comes with its own port (#23).
 #[tauri::command]
-fn huddle_open_settings() {}
+fn huddle_open_settings<R: Runtime>(app: AppHandle<R>) {
+    settings_window::open(&app);
+}
 
 // --------------------------------------------------------------- lifecycle
 
@@ -150,12 +165,14 @@ pub fn builder_with<R: Runtime>(
         file: settings_file,
         launch,
         providers: Vec::new(),
+        detected: BTreeMap::new(),
         ready: false,
         height: START_HEIGHT,
     };
     builder
         .manage(Mutex::new(huddle))
         .manage(refresher)
+        .manage(settings_window::Turns::default())
         .invoke_handler(tauri::generate_handler![
             huddle_get,
             refresh::huddle_refresh,
@@ -164,6 +181,21 @@ pub fn builder_with<R: Runtime>(
             huddle_toggle_compact,
             huddle_menu,
             huddle_open_settings,
+            settings_window::settings_get,
+            settings_window::settings_finish_onboarding,
+            settings_window::settings_set_enabled,
+            settings_window::settings_set_alerts,
+            settings_window::settings_set_thresholds,
+            settings_window::settings_move,
+            settings_window::settings_remove,
+            settings_window::settings_add,
+            settings_window::settings_pick_folder,
+            settings_window::settings_connect,
+            settings_window::settings_disconnect,
+            settings_window::settings_link,
+            settings_window::settings_set_check_updates,
+            settings_window::settings_check_updates,
+            settings_window::settings_update_action,
         ])
 }
 
