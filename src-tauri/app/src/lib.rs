@@ -10,6 +10,7 @@ mod placement;
 pub mod refresh;
 pub mod settings_window;
 mod taskbar_theme;
+pub mod toasts;
 pub mod tray;
 mod window_events;
 
@@ -255,6 +256,7 @@ pub fn run() {
         .setup(|app| {
             create_widget(app.handle())?;
             tray::setup(app.handle())?;
+            toasts::setup(app.handle());
             refresh::start(app.handle(), refresh::EVERY);
             Ok(())
         })
