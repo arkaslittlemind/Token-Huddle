@@ -134,3 +134,24 @@ fn local_only_from_the_environment_shows_without_changing_the_setting() {
         true
     );
 }
+
+#[test]
+fn a_resize_without_a_known_screen_keeps_the_saved_position() {
+    // The mock runtime has no monitors, as Windows can have while the last one is off.
+    let dir = tempfile::tempdir().unwrap();
+    let file = dir.path().join("settings.json");
+    std::fs::write(&file, r#"{ "x": 40, "y": 50 }"#).unwrap();
+    let app = token_huddle::builder(mock_builder(), file.clone(), Launch::default())
+        .build(tauri::generate_context!())
+        .unwrap();
+    let window = WebviewWindowBuilder::new(&app, "widget", Default::default())
+        .build()
+        .unwrap();
+
+    invoke(&window, "huddle_resize", json!({ "height": 412.5 })).unwrap();
+    // This saves the file.
+    invoke(&window, "huddle_toggle_compact", json!({})).unwrap();
+
+    let saved: Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+    assert_eq!((&saved["x"], &saved["y"]), (&json!(40), &json!(50)));
+}
