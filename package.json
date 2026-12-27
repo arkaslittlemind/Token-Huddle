@@ -17,7 +17,7 @@
     "demo": "node scripts/launch.js . --demo",
     "tauri:start": "npm run tauri:icons && tauri dev",
     "tauri:demo": "npm run tauri:icons && tauri dev -- -- --demo",
-    "tauri:icons": "node scripts/make-icon.js src-tauri/app/icons/icon.ico",
+    "tauri:icons": "node scripts/tauri-icons.js",
     "screenshot": "node scripts/launch.js scripts/screenshot.js",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

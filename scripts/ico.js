@@ -65,4 +65,4 @@ function encodeIco(images) {
   return Buffer.concat([header, ...bodies]);
 }
 
-module.exports = { encodeIco };
+module.exports = { encodeIco, unpremultiply };
