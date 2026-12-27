@@ -16,6 +16,15 @@ function removeTemporary(directory) {
   fs.rmSync(resolved, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
 }
 
+/** After a run: a folder that is still in use must not cost its measurement. */
+function discard(directory) {
+  try {
+    removeTemporary(directory);
+  } catch (error) {
+    console.error(`Could not remove a temporary folder: ${error.message}`);
+  }
+}
+
 // Runs one build and resolves with its outside memory sample; `options.timeout` kills a hung build.
 function sampledRun(executable, args, options) {
   return new Promise((resolve, reject) => {
@@ -70,8 +79,8 @@ async function electronRun({ executable, commit, workload, scenario, duration, f
     fs.writeFileSync(output, JSON.stringify(result, null, 2) + '\n');
     return result;
   } finally {
-    removeTemporary(root);
+    discard(root);
   }
 }
 
-module.exports = { electronRun, removeTemporary, SAMPLE_AFTER_MS };
+module.exports = { electronRun, removeTemporary, discard, SAMPLE_AFTER_MS };

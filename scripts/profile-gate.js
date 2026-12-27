@@ -11,8 +11,8 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { version } = require('../package.json');
 const { fixtures } = require('./performance-data');
-const { gateReport, gateMarkdown, RUNS, WORKLOADS, SCENARIOS } = require('./performance-gate');
-const { electronRun, removeTemporary } = require('./profile-run');
+const { gateReport, gateMarkdown, withoutPaths, RUNS, WORKLOADS, SCENARIOS } = require('./performance-gate');
+const { electronRun, discard } = require('./profile-run');
 const { checkCards, tauriRun } = require('./profile-tauri');
 const { outputNames } = require('./tauri-dist');
 
@@ -58,7 +58,7 @@ async function measure(run, repeats, attempt) {
       return await attempt();
     } catch (error) {
       console.error(`${run.build} ${run.workload}/${run.scenario} run ${run.run}: ${error.message}`);
-      repeats.push({ ...run, reason: error.message });
+      repeats.push({ ...run, reason: withoutPaths(error.message) });
       if (count === TRIES) return null;
     }
   }
@@ -98,14 +98,18 @@ async function main() {
     return external;
   };
 
-  for (const workload of chosen.workloads) {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'huddle-profile-fixtures-'));
-    try {
-      const dataset = fixtures(root, workload, Math.floor(Date.now() / 1000) * 1000);
-      const fixtureFile = path.join(root, 'manifest.json');
-      fs.writeFileSync(fixtureFile, JSON.stringify(dataset));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'huddle-profile-fixtures-'));
+  try {
+    const now = Math.floor(Date.now() / 1000) * 1000;
+    const datasets = new Map(chosen.workloads.map((name) => [name, fixtures(path.join(root, name), name, now)]));
+    // First, so that a wrong fixture does not show up only after half of the runs.
+    for (const [workload, dataset] of datasets) {
       build.cards[workload] = await checkCards({ executable: chosen.executable, dataset });
       console.log(`${workload}: all cards are right after ${build.cards[workload].readyMs} ms`);
+    }
+    for (const [workload, dataset] of datasets) {
+      const fixtureFile = path.join(root, `${workload}.json`);
+      fs.writeFileSync(fixtureFile, JSON.stringify(dataset));
       for (const scenario of chosen.scenarios) {
         for (let number = 1; number <= chosen.runs; number++) {
           const builds = number % 2 ? ['electron', 'tauri'] : ['tauri', 'electron'];
@@ -120,9 +124,9 @@ async function main() {
           }
         }
       }
-    } finally {
-      removeTemporary(root);
     }
+  } finally {
+    discard(root);
   }
 
   build.finishedAt = new Date().toISOString();

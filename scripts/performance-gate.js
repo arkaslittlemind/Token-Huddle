@@ -1,4 +1,5 @@
 // The release gate of 0.2.0 (GitHub issue 15): what it needs, and the report on what was measured.
+const os = require('node:os');
 const { summarize } = require('./performance-data');
 const { MAX_INSTALLER_BYTES } = require('./tauri-dist');
 
@@ -71,6 +72,30 @@ function failure(row) {
   return `- ${name}: ${percent(row.ratio)} of the baseline. Largest process: ${describeProcess(row.largestProcess)}.`;
 }
 
+/** The report is published, so a message in it must not say whose machine this is. */
+const withoutPaths = (message) => message.replaceAll(os.tmpdir(), '<temp>').replaceAll(os.homedir(), '<home>');
+
+function measured({ startedAt, finishedAt, executable, sha256, commit, baseline, environment, cards }) {
+  if (!executable) return [];
+  const proofs = Object.entries(cards);
+  return [
+    '',
+    'Measured:',
+    '',
+    `- Tauri: ${executable}, commit ${commit}, SHA-256 ${sha256}, WebView2 ${proofs[0]?.[1].webview2}.`,
+    ...(baseline ? [`- Baseline: Electron ${baseline.version} profiling build, commit ${baseline.commit}.`] : []),
+    ...(environment
+      ? [
+          `- Machine: ${environment.cpu}, ${Math.round(environment.ramMB / 1000)} GB, Windows ${environment.release}, scaling ${environment.scaling}.`,
+        ]
+      : []),
+    `- Time: ${startedAt} to ${finishedAt}.`,
+    ...proofs.map(
+      ([workload, proof]) => `- ${workload}: all ${proof.cards} cards were right after ${proof.readyMs} ms.`
+    ),
+  ];
+}
+
 function gateMarkdown(report) {
   const { installer } = report;
   const size = Number.isFinite(installer.bytes)
@@ -99,8 +124,9 @@ function gateMarkdown(report) {
           ...report.repeats.map((r) => `- ${r.build} ${r.workload}/${r.scenario} run ${r.run}: ${r.reason}`),
         ]
       : []),
+    ...measured(report.build),
     '',
   ].join('\n');
 }
 
-module.exports = { gateReport, gateMarkdown, RUNS, WORKLOADS, SCENARIOS };
+module.exports = { gateReport, gateMarkdown, withoutPaths, RUNS, WORKLOADS, SCENARIOS };

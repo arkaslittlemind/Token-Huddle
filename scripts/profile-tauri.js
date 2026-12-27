@@ -7,7 +7,7 @@ const path = require('node:path');
 const { execFile, spawn } = require('node:child_process');
 const { compactNumber } = require('../src/main/providers/util');
 const { readProcesses, stopTree, treeMemory } = require('./process-memory');
-const { removeTemporary, SAMPLE_AFTER_MS } = require('./profile-run');
+const { discard, SAMPLE_AFTER_MS } = require('./profile-run');
 
 const TITLE = 'Token Huddle';
 // Electron's profiler hides its widget when the cards have been drawn. `checkCards` proves that this
@@ -173,17 +173,23 @@ async function withApp({ executable, dataset, scenario, browserArguments }, use)
       app.removeAllListeners('exit');
       await stopTree(app.pid);
     }
-    removeTemporary(root);
+    discard(root);
   }
 }
 
+/** Asks until there is an answer. A probe can fail while the app is still starting. */
 async function until(deadline, message, probe) {
+  let failure;
   while (Date.now() < deadline) {
-    const answer = await probe();
-    if (answer) return answer;
+    try {
+      const answer = await probe();
+      if (answer) return answer;
+    } catch (error) {
+      failure = error;
+    }
     await wait(200);
   }
-  throw new Error(message);
+  throw new Error(failure ? `${message}: ${failure.message}` : message);
 }
 
 /** One run: the outside memory sample, 60 s after launch. */

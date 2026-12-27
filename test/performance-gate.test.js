@@ -1,5 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const os = require('node:os');
+const path = require('node:path');
 const { gateReport, gateMarkdown } = require('../scripts/performance-gate');
 
 const SMALL_INSTALLER = 4_000_000;
@@ -104,4 +106,33 @@ test('repeated runs are in the report with their reason', () => {
   });
   assert.equal(report.pass, true);
   assert.match(gateMarkdown(report), /tauri small\/full run 2: The widget was hidden/);
+});
+
+test('the report says what was measured, and that the cards were right', () => {
+  const build = {
+    startedAt: '2026-12-28T01:00:00.000Z',
+    finishedAt: '2026-12-28T02:15:00.000Z',
+    executable: 'Token-Huddle-0.2.0-portable.exe',
+    sha256: 'ab12',
+    commit: 'c0ffee',
+    baseline: { version: '0.1.4', commit: 'c476fa4' },
+    environment: { cpu: 'Some CPU', ramMB: 16119, release: '10.0', scaling: [1.25] },
+    cards: {
+      small: { cards: 6, readyMs: 758, webview2: 'Edg/159.0' },
+      large: { cards: 6, readyMs: 2199, webview2: 'Edg/159.0' },
+    },
+  };
+  const text = gateMarkdown(gateReport({ runs: runs(), installerBytes: SMALL_INSTALLER, build }));
+  assert.match(text, /Token-Huddle-0\.2\.0-portable\.exe.*c0ffee.*SHA-256 ab12.*Edg\/159\.0/);
+  assert.match(text, /Electron 0\.1\.4.*c476fa4/);
+  assert.match(text, /small: all 6 cards were right after 758 ms/);
+  assert.match(text, /large: all 6 cards were right after 2199 ms/);
+  assert.match(text, /2026-12-28T01:00:00\.000Z to 2026-12-28T02:15:00\.000Z/);
+});
+
+test('a reason for a repeat holds no personal path', () => {
+  const { withoutPaths } = require('../scripts/performance-gate');
+  const folder = path.join(os.tmpdir(), 'huddle-profile-run-x', 'webview');
+  assert.equal(withoutPaths(`EBUSY: ${folder}`), `EBUSY: <temp>${path.sep}huddle-profile-run-x${path.sep}webview`);
+  assert.equal(withoutPaths(`no ${path.join(os.homedir(), 'x')}`), `no <home>${path.sep}x`);
 });
