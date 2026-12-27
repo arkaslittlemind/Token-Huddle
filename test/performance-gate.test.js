@@ -116,15 +116,16 @@ test('the report says what was measured, and that the cards were right', () => {
     sha256: 'ab12',
     commit: 'c0ffee',
     baseline: { version: '0.1.4', commit: 'c476fa4' },
-    environment: { cpu: 'Some CPU', ramMB: 16119, release: '10.0', scaling: [1.25] },
+    environment: { cpu: 'Some CPU   ', ramMB: 16119, release: '10.0', scaling: [1.25] },
     cards: {
       small: { cards: 6, readyMs: 758, webview2: 'Edg/159.0' },
       large: { cards: 6, readyMs: 2199, webview2: 'Edg/159.0' },
     },
   };
   const text = gateMarkdown(gateReport({ runs: runs(), installerBytes: SMALL_INSTALLER, build }));
-  assert.match(text, /Token-Huddle-0\.2\.0-portable\.exe.*c0ffee.*SHA-256 ab12.*Edg\/159\.0/);
+  assert.match(text, /Token-Huddle-0\.2\.0-portable\.exe.*SHA-256 ab12.*Edg\/159\.0.*c0ffee/);
   assert.match(text, /Electron 0\.1\.4.*c476fa4/);
+  assert.match(text, /Some CPU, 16\.1 GB/);
   assert.match(text, /small: all 6 cards were right after 758 ms/);
   assert.match(text, /large: all 6 cards were right after 2199 ms/);
   assert.match(text, /2026-12-28T01:00:00\.000Z to 2026-12-28T02:15:00\.000Z/);

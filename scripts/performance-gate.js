@@ -82,11 +82,11 @@ function measured({ startedAt, finishedAt, executable, sha256, commit, baseline,
     '',
     'Measured:',
     '',
-    `- Tauri: ${executable}, commit ${commit}, SHA-256 ${sha256}, WebView2 ${proofs[0]?.[1].webview2}.`,
+    `- Tauri: ${executable}, SHA-256 ${sha256}, WebView2 ${proofs[0]?.[1].webview2}. Checked out: commit ${commit}.`,
     ...(baseline ? [`- Baseline: Electron ${baseline.version} profiling build, commit ${baseline.commit}.`] : []),
     ...(environment
       ? [
-          `- Machine: ${environment.cpu}, ${Math.round(environment.ramMB / 1000)} GB, Windows ${environment.release}, scaling ${environment.scaling}.`,
+          `- Machine: ${environment.cpu.trim()}, ${(environment.ramMB / 1000).toFixed(1)} GB, Windows ${environment.release}, scaling ${environment.scaling}.`,
         ]
       : []),
     `- Time: ${startedAt} to ${finishedAt}.`,
