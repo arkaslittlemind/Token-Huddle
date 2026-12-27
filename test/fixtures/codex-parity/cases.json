@@ -1,0 +1,1036 @@
+[
+  {
+    "name": "the last snapshot of a log, past damaged and unrelated lines",
+    "files": [
+      {
+        "path": "2026/11/17/rollout-a.jsonl",
+        "age": 60,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 5,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          },
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 8.4,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          },
+          "{\"payload\":{\"rate_limits\":{\"primary\":",
+          {
+            "type": "event_msg",
+            "payload": {
+              "text": "about \"rate_limits\""
+            }
+          },
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": null
+            }
+          },
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": null,
+                "secondary": null
+              }
+            }
+          },
+          ""
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "after": 0,
+        "localOnly": true
+      }
+    ]
+  },
+  {
+    "name": "the newest file counts, whatever its name and folder",
+    "files": [
+      {
+        "path": "2026/11/16/rollout-a.jsonl",
+        "age": 30,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 11,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "2026/11/17/rollout-z.jsonl",
+        "age": 600,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 22,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "2026/11/17/other.jsonl",
+        "age": 5,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 33,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "2026/11/17/rollout-b.jsonl.bak",
+        "age": 5,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 44,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "after": 0,
+        "localOnly": true
+      }
+    ]
+  },
+  {
+    "name": "the eighth newest file is still read",
+    "files": [
+      {
+        "path": "rollout-old.jsonl",
+        "age": 500,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 8.4,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "rollout-0.jsonl",
+        "age": 10,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      },
+      {
+        "path": "rollout-1.jsonl",
+        "age": 11,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      },
+      {
+        "path": "rollout-2.jsonl",
+        "age": 12,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      },
+      {
+        "path": "rollout-3.jsonl",
+        "age": 13,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      },
+      {
+        "path": "rollout-4.jsonl",
+        "age": 14,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      },
+      {
+        "path": "rollout-5.jsonl",
+        "age": 15,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      },
+      {
+        "path": "rollout-6.jsonl",
+        "age": 16,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "after": 0,
+        "localOnly": true
+      }
+    ]
+  },
+  {
+    "name": "the ninth newest file is not",
+    "files": [
+      {
+        "path": "rollout-old.jsonl",
+        "age": 500,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 8.4,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "rollout-0.jsonl",
+        "age": 10,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      },
+      {
+        "path": "rollout-1.jsonl",
+        "age": 11,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      },
+      {
+        "path": "rollout-2.jsonl",
+        "age": 12,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      },
+      {
+        "path": "rollout-3.jsonl",
+        "age": 13,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      },
+      {
+        "path": "rollout-4.jsonl",
+        "age": 14,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      },
+      {
+        "path": "rollout-5.jsonl",
+        "age": 15,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      },
+      {
+        "path": "rollout-6.jsonl",
+        "age": 16,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      },
+      {
+        "path": "rollout-7.jsonl",
+        "age": 17,
+        "lines": [
+          {
+            "type": "session_meta"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "after": 0,
+        "localOnly": true
+      }
+    ]
+  },
+  {
+    "name": "a snapshot further back than the tail is not seen",
+    "files": [
+      {
+        "path": "2026/11/17/rollout-a.jsonl",
+        "age": 10,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 99,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          },
+          {
+            "pad": 530000
+          }
+        ]
+      },
+      {
+        "path": "2026/11/17/rollout-b.jsonl",
+        "age": 60,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 8.4,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          },
+          {
+            "pad": 520000
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "after": 0,
+        "localOnly": true
+      }
+    ]
+  },
+  {
+    "name": "a snapshot without a usable time has the time of its file",
+    "files": [
+      {
+        "path": "2026/11/17/rollout-a.jsonl",
+        "age": 90,
+        "lines": [
+          {
+            "timestamp": "soon",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 8.4,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "after": 0,
+        "localOnly": true
+      }
+    ]
+  },
+  {
+    "name": "a snapshot time in another zone",
+    "files": [
+      {
+        "path": "2026/11/17/rollout-a.jsonl",
+        "age": 90,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T17:15:00+05:30",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 8.4,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "after": 0,
+        "localOnly": true
+      }
+    ]
+  },
+  {
+    "name": "limits outside the payload",
+    "files": [
+      {
+        "path": "2026/11/17/rollout-a.jsonl",
+        "age": 60,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:00:00Z",
+            "payload": {
+              "rate_limits": null
+            },
+            "rate_limits": {
+              "primary": {
+                "used_percent": 8.4,
+                "window_minutes": 300,
+                "resets_at": 1794924000
+              },
+              "secondary": {
+                "used_percent": 42,
+                "window_minutes": 10080,
+                "resets_at": 1795089600
+              },
+              "plan_type": "self_serve_business_usage"
+            }
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "after": 0,
+        "localOnly": true
+      }
+    ]
+  },
+  {
+    "name": "windows of every length, with values out of range",
+    "files": [
+      {
+        "path": "2026/11/17/rollout-a.jsonl",
+        "age": 60,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 130,
+                  "window_minutes": 1440,
+                  "resets_at": null
+                },
+                "secondary": {
+                  "used_percent": -5,
+                  "window_minutes": 43200,
+                  "resets_at": 0
+                },
+                "plan_type": "élite"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "after": 0,
+        "localOnly": true
+      }
+    ]
+  },
+  {
+    "name": "a window without a length, and one without a number",
+    "files": [
+      {
+        "path": "2026/11/17/rollout-a.jsonl",
+        "age": 60,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 30
+                },
+                "secondary": {
+                  "used_percent": "42",
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": null
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "after": 0,
+        "localOnly": true
+      }
+    ]
+  },
+  {
+    "name": "no log and no folder",
+    "files": [],
+    "steps": [
+      {
+        "after": 0,
+        "localOnly": true
+      },
+      {
+        "after": 0,
+        "localOnly": true,
+        "home": "gone"
+      }
+    ]
+  },
+  {
+    "name": "a live answer, kept, then past the first reset",
+    "files": [
+      {
+        "path": "2026/11/17/rollout-a.jsonl",
+        "age": 60,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 8.4,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "answer": {
+      "rateLimits": {
+        "primary": {
+          "usedPercent": 21.5,
+          "windowDurationMins": 300,
+          "resetsAt": 1794917700
+        },
+        "secondary": {
+          "usedPercent": 44,
+          "windowDurationMins": 10080,
+          "resetsAt": 1795089600
+        },
+        "planType": "pro_lite"
+      }
+    },
+    "steps": [
+      {
+        "after": 0,
+        "codex": "answer"
+      },
+      {
+        "after": 299,
+        "codex": "fail"
+      },
+      {
+        "after": 1000,
+        "codex": "answer"
+      },
+      {
+        "after": 1010,
+        "codex": "fail",
+        "force": true
+      }
+    ]
+  },
+  {
+    "name": "a kept answer whose window rolls over",
+    "files": [
+      {
+        "path": "2026/11/17/rollout-a.jsonl",
+        "age": 60,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 8.4,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "answer": {
+      "rateLimits": {
+        "primary": {
+          "usedPercent": 21.5,
+          "windowDurationMins": 300,
+          "resetsAt": 1794917700
+        },
+        "secondary": {
+          "usedPercent": 44,
+          "windowDurationMins": 10080,
+          "resetsAt": 1795089600
+        },
+        "planType": "pro_lite"
+      }
+    },
+    "steps": [
+      {
+        "after": 700,
+        "codex": "answer"
+      },
+      {
+        "after": 950,
+        "codex": "fail"
+      }
+    ]
+  },
+  {
+    "name": "a failed ask, the wait, and the recovery",
+    "files": [
+      {
+        "path": "2026/11/17/rollout-a.jsonl",
+        "age": 60,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 8.4,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "answer": {
+      "rateLimits": {
+        "primary": {
+          "usedPercent": 21.5,
+          "windowDurationMins": 300,
+          "resetsAt": 1794917700
+        },
+        "secondary": {
+          "usedPercent": 44,
+          "windowDurationMins": 10080,
+          "resetsAt": 1795089600
+        },
+        "planType": "pro_lite"
+      }
+    },
+    "steps": [
+      {
+        "after": 0,
+        "codex": "answer"
+      },
+      {
+        "after": 20,
+        "codex": "fail",
+        "force": true
+      },
+      {
+        "after": 60,
+        "codex": "answer"
+      },
+      {
+        "after": 61,
+        "codex": "answer",
+        "force": true
+      },
+      {
+        "after": 70,
+        "localOnly": true
+      }
+    ]
+  },
+  {
+    "name": "Codex refuses, then local files only",
+    "files": [
+      {
+        "path": "2026/11/17/rollout-a.jsonl",
+        "age": 60,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 8.4,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "after": 0,
+        "codex": "error"
+      },
+      {
+        "after": 30,
+        "localOnly": true
+      }
+    ]
+  },
+  {
+    "name": "a turn after the live answer is the newer reading",
+    "files": [
+      {
+        "path": "2026/11/17/rollout-a.jsonl",
+        "age": -120,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T12:02:00Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 8.4,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "answer": {
+      "rateLimits": {
+        "primary": {
+          "usedPercent": 21.5,
+          "windowDurationMins": 300,
+          "resetsAt": 1794917700
+        },
+        "secondary": {
+          "usedPercent": 44,
+          "windowDurationMins": 10080,
+          "resetsAt": 1795089600
+        },
+        "planType": "pro_lite"
+      }
+    },
+    "steps": [
+      {
+        "after": 0,
+        "codex": "answer"
+      },
+      {
+        "after": 400,
+        "codex": "fail"
+      }
+    ]
+  },
+  {
+    "name": "an answer without windows counts as no answer",
+    "files": [
+      {
+        "path": "2026/11/17/rollout-a.jsonl",
+        "age": 60,
+        "lines": [
+          {
+            "timestamp": "2026-11-17T11:50:00.500Z",
+            "type": "event_msg",
+            "payload": {
+              "type": "token_count",
+              "rate_limits": {
+                "primary": {
+                  "used_percent": 8.4,
+                  "window_minutes": 300,
+                  "resets_at": 1794924000
+                },
+                "secondary": {
+                  "used_percent": 42,
+                  "window_minutes": 10080,
+                  "resets_at": 1795089600
+                },
+                "plan_type": "plus"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "answer": {
+      "rateLimits": {
+        "primary": null,
+        "planType": "plus"
+      }
+    },
+    "steps": [
+      {
+        "after": 0,
+        "codex": "answer"
+      },
+      {
+        "after": 60,
+        "codex": "answer"
+      }
+    ]
+  },
+  {
+    "name": "an answer with one window and no plan",
+    "files": [],
+    "answer": {
+      "rateLimits": {
+        "primary": {
+          "usedPercent": 44,
+          "windowDurationMins": 10080,
+          "resetsAt": 1795089600
+        },
+        "secondary": null,
+        "planType": null
+      }
+    },
+    "steps": [
+      {
+        "after": 0,
+        "codex": "answer"
+      },
+      {
+        "after": 400,
+        "codex": "fail"
+      }
+    ]
+  }
+]

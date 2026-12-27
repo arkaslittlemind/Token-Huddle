@@ -1,0 +1,1070 @@
+{
+  "the last snapshot of a log, past damaged and unrelated lines": [
+    {
+      "key": "codex-0",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "Plus",
+      "updatedAt": 1794916200500,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 8.4,
+          "resetsAt": 1794924000000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 42,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "the newest file counts, whatever its name and folder": [
+    {
+      "key": "codex-1",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "Plus",
+      "updatedAt": 1794916200500,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 11,
+          "resetsAt": 1794924000000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 42,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "the eighth newest file is still read": [
+    {
+      "key": "codex-2",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "Plus",
+      "updatedAt": 1794916200500,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 8.4,
+          "resetsAt": 1794924000000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 42,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "the ninth newest file is not": [
+    {
+      "key": "codex-3",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "missing",
+      "source": null,
+      "via": "",
+      "plan": "",
+      "updatedAt": null,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "No usage recorded yet. Run a Codex turn",
+      "windows": [],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "a snapshot further back than the tail is not seen": [
+    {
+      "key": "codex-4",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "Plus",
+      "updatedAt": 1794916200500,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 8.4,
+          "resetsAt": 1794924000000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 42,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "a snapshot without a usable time has the time of its file": [
+    {
+      "key": "codex-5",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "Plus",
+      "updatedAt": 1794916710000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 8.4,
+          "resetsAt": 1794924000000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 42,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "a snapshot time in another zone": [
+    {
+      "key": "codex-6",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "Plus",
+      "updatedAt": 1794915900000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 8.4,
+          "resetsAt": 1794924000000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 42,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "limits outside the payload": [
+    {
+      "key": "codex-7",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "Self serve business usage",
+      "updatedAt": 1794913200000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 8.4,
+          "resetsAt": 1794924000000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 42,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "windows of every length, with values out of range": [
+    {
+      "key": "codex-8",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "Élite",
+      "updatedAt": 1794916200500,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Daily",
+          "short": "24h",
+          "windowMs": 86400000,
+          "usedPercent": 100,
+          "resetsAt": null,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "30-day",
+          "short": "30d",
+          "windowMs": 2592000000,
+          "usedPercent": 0,
+          "resetsAt": null,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "a window without a length, and one without a number": [
+    {
+      "key": "codex-9",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "",
+      "updatedAt": 1794916200500,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Usage",
+          "short": "",
+          "windowMs": null,
+          "usedPercent": 30,
+          "resetsAt": null,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "no log and no folder": [
+    {
+      "key": "codex-10",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "missing",
+      "source": null,
+      "via": "",
+      "plan": "",
+      "updatedAt": null,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "No usage recorded yet. Run a Codex turn",
+      "windows": [],
+      "stats": [],
+      "spark": []
+    },
+    {
+      "key": "codex-10",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "missing",
+      "source": null,
+      "via": "",
+      "plan": "",
+      "updatedAt": null,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "This account's folder was not found. Remove this card in Settings, or add the folder again",
+      "windows": [],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "a live answer, kept, then past the first reset": [
+    {
+      "key": "codex-11",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "live",
+      "via": "Codex",
+      "plan": "Pro lite",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 21.5,
+          "resetsAt": 1794917700000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    },
+    {
+      "key": "codex-11",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "live",
+      "via": "Codex",
+      "plan": "Pro lite",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 21.5,
+          "resetsAt": 1794917700000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    },
+    {
+      "key": "codex-11",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "live",
+      "via": "Codex",
+      "plan": "Pro lite",
+      "updatedAt": 1794917800000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 21.5,
+          "resetsAt": 1794917700000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    },
+    {
+      "key": "codex-11",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "live",
+      "via": "Codex",
+      "plan": "Pro lite",
+      "updatedAt": 1794917800000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 0,
+          "resetsAt": null,
+          "rolledOver": true
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "a kept answer whose window rolls over": [
+    {
+      "key": "codex-12",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "live",
+      "via": "Codex",
+      "plan": "Pro lite",
+      "updatedAt": 1794917500000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 21.5,
+          "resetsAt": 1794917700000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    },
+    {
+      "key": "codex-12",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "live",
+      "via": "Codex",
+      "plan": "Pro lite",
+      "updatedAt": 1794917500000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 0,
+          "resetsAt": null,
+          "rolledOver": true
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "a failed ask, the wait, and the recovery": [
+    {
+      "key": "codex-13",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "live",
+      "via": "Codex",
+      "plan": "Pro lite",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 21.5,
+          "resetsAt": 1794917700000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    },
+    {
+      "key": "codex-13",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "stale",
+      "source": "live",
+      "via": "Codex",
+      "plan": "Pro lite",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "Codex did not answer just now. Showing the last live reading. Press Refresh to try again",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 21.5,
+          "resetsAt": 1794917700000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    },
+    {
+      "key": "codex-13",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "stale",
+      "source": "live",
+      "via": "Codex",
+      "plan": "Pro lite",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "Codex did not answer just now. Showing the last live reading. Press Refresh to try again",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 21.5,
+          "resetsAt": 1794917700000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    },
+    {
+      "key": "codex-13",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "live",
+      "via": "Codex",
+      "plan": "Pro lite",
+      "updatedAt": 1794916861000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 21.5,
+          "resetsAt": 1794917700000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    },
+    {
+      "key": "codex-13",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "stale",
+      "source": "live",
+      "via": "Codex",
+      "plan": "Pro lite",
+      "updatedAt": 1794916861000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "Local files only is on. Showing the last live reading. Turn it off in the options menu to ask Codex again",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 21.5,
+          "resetsAt": 1794917700000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "Codex refuses, then local files only": [
+    {
+      "key": "codex-14",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "Plus",
+      "updatedAt": 1794916200500,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 8.4,
+          "resetsAt": 1794924000000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 42,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    },
+    {
+      "key": "codex-14",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "Plus",
+      "updatedAt": 1794916200500,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 8.4,
+          "resetsAt": 1794924000000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 42,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "a turn after the live answer is the newer reading": [
+    {
+      "key": "codex-15",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "live",
+      "via": "Codex",
+      "plan": "Pro lite",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 21.5,
+          "resetsAt": 1794917700000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    },
+    {
+      "key": "codex-15",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "Plus",
+      "updatedAt": 1794916920000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 8.4,
+          "resetsAt": 1794924000000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 42,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "an answer without windows counts as no answer": [
+    {
+      "key": "codex-16",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "Plus",
+      "updatedAt": 1794916200500,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 8.4,
+          "resetsAt": 1794924000000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 42,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    },
+    {
+      "key": "codex-16",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "local",
+      "via": "Codex session logs",
+      "plan": "Plus",
+      "updatedAt": 1794916200500,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 8.4,
+          "resetsAt": 1794924000000,
+          "rolledOver": false
+        },
+        {
+          "id": "secondary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 42,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "an answer with one window and no plan": [
+    {
+      "key": "codex-17",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "ok",
+      "source": "live",
+      "via": "Codex",
+      "plan": "",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    },
+    {
+      "key": "codex-17",
+      "id": "codex",
+      "name": "Codex",
+      "accent": "#00b4d8",
+      "state": "stale",
+      "source": "live",
+      "via": "Codex",
+      "plan": "",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "Codex did not answer just now. Showing the last live reading. Press Refresh to try again",
+      "windows": [
+        {
+          "id": "primary",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 44,
+          "resetsAt": 1795089600000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ]
+}

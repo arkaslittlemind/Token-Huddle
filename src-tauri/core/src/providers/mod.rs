@@ -39,10 +39,12 @@ use serde_json::{Map, Value};
 
 pub mod claude;
 mod claude_sessions;
+pub mod codex;
 pub mod opencode;
 pub mod util;
 
-pub static PROVIDERS: &[&dyn Provider] = &[&claude::Claude, &opencode::OpenCode::LOCAL];
+pub static PROVIDERS: &[&dyn Provider] =
+    &[&claude::Claude, &codex::Codex, &opencode::OpenCode::LOCAL];
 
 /// What belongs to one account of a provider (for example `home`, a config
 /// folder that is not the default), so one provider can back several cards.
