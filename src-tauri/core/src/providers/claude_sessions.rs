@@ -12,11 +12,11 @@ use std::{
 
 use serde::de::IgnoredAny;
 use serde_json::value::RawValue;
-use time::{OffsetDateTime, UtcOffset, format_description::well_known::Rfc3339};
+use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 
 use super::{
     Stat, State,
-    util::{DAY, MAX_SAFE_INTEGER, compact_number},
+    util::{DAY, MAX_SAFE_INTEGER, compact_number, start_of_day, utc_offset},
 };
 
 pub struct Sessions {
@@ -203,27 +203,6 @@ fn ms(time: OffsetDateTime) -> i64 {
     (time.unix_timestamp_nanos() / 1_000_000) as i64
 }
 
-/// The local time zone's distance from UTC at this moment, in ms.
-fn offset_at(ms: i64) -> i64 {
-    OffsetDateTime::from_unix_timestamp(ms.div_euclid(1000))
-        .ok()
-        .and_then(|time| UtcOffset::local_offset_at(time).ok())
-        .map_or(0, |offset| i64::from(offset.whole_seconds()) * 1000)
-}
-
-/// The start of the local day that `now` is in. When the clocks change at
-/// midnight, this picks the same moment as JavaScript's `setHours(0, 0, 0, 0)`.
-fn local_midnight(now: i64) -> i64 {
-    // The day's midnight if local time were UTC.
-    let day = (now + offset_at(now)).div_euclid(DAY) * DAY;
-    let (before, after) = (offset_at(day - DAY), offset_at(day + DAY));
-    if offset_at(day - before) != before && offset_at(day - after) == after {
-        day - after
-    } else {
-        day - before
-    }
-}
-
 pub fn read_sessions(home: &Path, cache: &mut SessionCache, now: i64) -> Sessions {
     let paths = match session_files(&home.join("projects")) {
         Ok(paths) => paths,
@@ -307,7 +286,7 @@ fn total(files: &[(PathBuf, SessionFile)], found: bool, failed: bool, now: i64) 
     Sessions {
         state: if failed { State::Stale } else { State::Ok },
         stats: Some(vec![
-            stat("Today", since(local_midnight(now))),
+            stat("Today", since(start_of_day(now, utc_offset))),
             stat("7 days", since(now - 7 * DAY)),
             stat("30 days", month),
         ]),
