@@ -1,0 +1,962 @@
+{
+  "an empty database": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": null,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "No activity in the last 30 days",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "0"
+      },
+      {
+        "label": "7 days",
+        "value": "0"
+      },
+      {
+        "label": "30 days",
+        "value": "0"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "both tables, with one message in both": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "model-new · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "1.5k"
+      },
+      {
+        "label": "7 days",
+        "value": "3.5k"
+      },
+      {
+        "label": "30 days",
+        "value": "13.5k"
+      },
+      {
+        "label": "30d cost",
+        "value": "$0.75"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      2049,
+      0,
+      0,
+      1500
+    ]
+  },
+  "a long history in both tables": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "model-0 · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "1.1M"
+      },
+      {
+        "label": "7 days",
+        "value": "7.4M"
+      },
+      {
+        "label": "30 days",
+        "value": "31.6M"
+      },
+      {
+        "label": "30d cost",
+        "value": "$32.95"
+      }
+    ],
+    "spark": [
+      1017705,
+      1128904,
+      981330,
+      1112253,
+      1124559,
+      946865,
+      1102800
+    ]
+  },
+  "only the old table": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794830340000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "m · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "0"
+      },
+      {
+        "label": "7 days",
+        "value": "1.3k"
+      },
+      {
+        "label": "30 days",
+        "value": "1.3k"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1250,
+      0
+    ]
+  },
+  "only the current table": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "m · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "6"
+      },
+      {
+        "label": "7 days",
+        "value": "6"
+      },
+      {
+        "label": "30 days",
+        "value": "6"
+      },
+      {
+        "label": "30d cost",
+        "value": "$0.40"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  },
+  "neither table": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": null,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "No activity in the last 30 days",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "0"
+      },
+      {
+        "label": "7 days",
+        "value": "0"
+      },
+      {
+        "label": "30 days",
+        "value": "0"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "one row that is not JSON drops its whole table": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "kept · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "10"
+      },
+      {
+        "label": "7 days",
+        "value": "10"
+      },
+      {
+        "label": "30 days",
+        "value": "10"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10
+    ]
+  },
+  "a number that JavaScript cannot hold drops its whole table": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "No activity in the last 30 days",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "20"
+      },
+      {
+        "label": "7 days",
+        "value": "20"
+      },
+      {
+        "label": "30 days",
+        "value": "20"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20
+    ]
+  },
+  "the largest exact number": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916800000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "No activity in the last 30 days",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "9007199.3B"
+      },
+      {
+        "label": "7 days",
+        "value": "9007199.3B"
+      },
+      {
+        "label": "30 days",
+        "value": "9007199.3B"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9007199254740991
+    ]
+  },
+  "fractions, negative numbers and other types": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "No activity in the last 30 days",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "9"
+      },
+      {
+        "label": "7 days",
+        "value": "9"
+      },
+      {
+        "label": "30 days",
+        "value": "9"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8.5
+    ]
+  },
+  "token counts written as text": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "No activity in the last 30 days",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "711k"
+      },
+      {
+        "label": "7 days",
+        "value": "711k"
+      },
+      {
+        "label": "30 days",
+        "value": "711k"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "a model that is a number": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "4.5 · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "1"
+      },
+      {
+        "label": "7 days",
+        "value": "1"
+      },
+      {
+        "label": "30 days",
+        "value": "1"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "an empty model name": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "No activity in the last 30 days",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "1"
+      },
+      {
+        "label": "7 days",
+        "value": "1"
+      },
+      {
+        "label": "30 days",
+        "value": "1"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "rows without an id count once": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916800000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "No activity in the last 30 days",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "2"
+      },
+      {
+        "label": "7 days",
+        "value": "2"
+      },
+      {
+        "label": "30 days",
+        "value": "2"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ]
+  },
+  "a message from the future counts as today": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1795089600000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "m · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "5"
+      },
+      {
+        "label": "7 days",
+        "value": "5"
+      },
+      {
+        "label": "30 days",
+        "value": "5"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ]
+  },
+  "a cost of 0.004": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "m · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "6"
+      },
+      {
+        "label": "7 days",
+        "value": "6"
+      },
+      {
+        "label": "30 days",
+        "value": "6"
+      },
+      {
+        "label": "30d cost",
+        "value": "$0.00"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  },
+  "a cost of 0.005": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "m · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "6"
+      },
+      {
+        "label": "7 days",
+        "value": "6"
+      },
+      {
+        "label": "30 days",
+        "value": "6"
+      },
+      {
+        "label": "30d cost",
+        "value": "$0.01"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  },
+  "a cost of 0.125": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "m · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "6"
+      },
+      {
+        "label": "7 days",
+        "value": "6"
+      },
+      {
+        "label": "30 days",
+        "value": "6"
+      },
+      {
+        "label": "30d cost",
+        "value": "$0.13"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  },
+  "a cost of 0.375": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "m · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "6"
+      },
+      {
+        "label": "7 days",
+        "value": "6"
+      },
+      {
+        "label": "30 days",
+        "value": "6"
+      },
+      {
+        "label": "30d cost",
+        "value": "$0.38"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  },
+  "a cost of 0.625": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "m · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "6"
+      },
+      {
+        "label": "7 days",
+        "value": "6"
+      },
+      {
+        "label": "30 days",
+        "value": "6"
+      },
+      {
+        "label": "30d cost",
+        "value": "$0.63"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  },
+  "a cost of 1.005": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "m · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "6"
+      },
+      {
+        "label": "7 days",
+        "value": "6"
+      },
+      {
+        "label": "30 days",
+        "value": "6"
+      },
+      {
+        "label": "30d cost",
+        "value": "$1.00"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  },
+  "a cost of 2.675": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "m · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "6"
+      },
+      {
+        "label": "7 days",
+        "value": "6"
+      },
+      {
+        "label": "30 days",
+        "value": "6"
+      },
+      {
+        "label": "30d cost",
+        "value": "$2.67"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  },
+  "a cost of 1234.565": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "m · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "6"
+      },
+      {
+        "label": "7 days",
+        "value": "6"
+      },
+      {
+        "label": "30 days",
+        "value": "6"
+      },
+      {
+        "label": "30d cost",
+        "value": "$1234.57"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  },
+  "a cost of 8.5": {
+    "key": "opencode",
+    "id": "opencode",
+    "name": "OpenCode",
+    "accent": "#3d9bd1",
+    "state": "ok",
+    "source": "local",
+    "via": "OpenCode database",
+    "plan": "",
+    "updatedAt": 1794916740000,
+    "quotaUpdatedAt": null,
+    "quotaState": null,
+    "message": "m · tokens used, no quota to read",
+    "windows": [],
+    "stats": [
+      {
+        "label": "Today",
+        "value": "6"
+      },
+      {
+        "label": "7 days",
+        "value": "6"
+      },
+      {
+        "label": "30 days",
+        "value": "6"
+      },
+      {
+        "label": "30d cost",
+        "value": "$8.50"
+      }
+    ],
+    "spark": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  }
+}

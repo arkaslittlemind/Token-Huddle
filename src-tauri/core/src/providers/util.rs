@@ -2,6 +2,7 @@
 
 use serde::Serialize;
 use serde_json::Value;
+use time::{OffsetDateTime, UtcOffset};
 
 pub const HOUR: i64 = 60 * 60 * 1000;
 pub const DAY: i64 = 24 * HOUR;
@@ -78,11 +79,11 @@ pub fn compact_number(n: f64) -> String {
     }
 }
 
-/// `Number.toFixed` for 0 or 1 digits. It rounds an exact half up, where Rust
-/// rounds to even. Such a half is always a multiple of 1/4, and the next float
-/// above it rounds up in both.
-fn to_fixed(n: f64, digits: usize) -> String {
-    let n = if (n * 4.0).fract() == 0.0 {
+/// `Number.toFixed` for up to 2 digits. It rounds an exact half up, where Rust
+/// rounds to even. Such a half is always a multiple of 1/2, 1/4 or 1/8 (for 0,
+/// 1 or 2 digits), and the next float above it rounds up in both.
+pub fn to_fixed(n: f64, digits: usize) -> String {
+    let n = if (n * f64::from(2 << digits)).fract() == 0.0 {
         n.next_up()
     } else {
         n
@@ -96,5 +97,27 @@ pub fn number(n: f64) -> Value {
         Value::from(n as i64)
     } else {
         Value::from(n)
+    }
+}
+
+/// The local time zone's distance from UTC at this moment, both in ms.
+pub fn utc_offset(at: i64) -> i64 {
+    OffsetDateTime::from_unix_timestamp(at.div_euclid(1000))
+        .ok()
+        .and_then(|time| UtcOffset::local_offset_at(time).ok())
+        .map_or(0, |offset| i64::from(offset.whole_seconds()) * 1000)
+}
+
+/// The start of the local day that `at` is in, for a time zone given as in
+/// [`utc_offset`]. When the clocks change at midnight, this picks the same
+/// moment as JavaScript's `setHours(0, 0, 0, 0)`.
+pub fn start_of_day(at: i64, utc_offset: impl Fn(i64) -> i64) -> i64 {
+    // The day's midnight if local time were UTC.
+    let day = (at + utc_offset(at)).div_euclid(DAY) * DAY;
+    let (before, after) = (utc_offset(day - DAY), utc_offset(day + DAY));
+    if utc_offset(day - before) != before && utc_offset(day - after) == after {
+        day - after
+    } else {
+        day - before
     }
 }

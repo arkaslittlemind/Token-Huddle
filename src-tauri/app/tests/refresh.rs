@@ -15,7 +15,7 @@ use std::{
 
 use huddle_core::{
     menu,
-    providers::{Cache, Context, Options, Provider},
+    providers::{Cache, Context, Options, Provider, claude::Claude},
     snapshot::Launch,
 };
 use serde_json::{Value, json};
@@ -39,21 +39,15 @@ struct Harness {
 }
 
 impl Harness {
-    /// The app with this settings file; `None` for the real providers.
+    /// The app with this settings file; `None` for Claude Code only, so that no
+    /// test looks for the other tools on this machine or starts them.
     fn new(settings: &Value, provider: Option<&'static dyn Provider>) -> Self {
         let dir = tempfile::tempdir().unwrap();
         let file = dir.path().join("settings.json");
         fs::write(&file, settings.to_string()).unwrap();
         let launch = Launch::default();
-        let builder = match provider {
-            Some(provider) => token_huddle::builder_with(
-                mock_builder(),
-                file,
-                launch,
-                Refresher::new(vec![provider]),
-            ),
-            None => token_huddle::builder(mock_builder(), file, launch),
-        };
+        let refresher = Refresher::new(vec![provider.unwrap_or(&Claude)]);
+        let builder = token_huddle::builder_with(mock_builder(), file, launch, refresher);
         let app = builder.build(tauri::generate_context!()).unwrap();
         let window = WebviewWindowBuilder::new(&app, "widget", Default::default())
             .build()

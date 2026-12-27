@@ -1,0 +1,170 @@
+{
+  "schema": [
+    "create table message (id text primary key, session_id text, time_created integer, time_updated integer, data text)",
+    "create table session_message (id text primary key, session_id text, type text, seq integer, time_created integer, time_updated integer, data text)"
+  ],
+  "cases": [
+    {
+      "name": "an empty database",
+      "sql": []
+    },
+    {
+      "name": "both tables, with one message in both",
+      "sql": [
+        "insert into message values ('old', 's', {now} - 1728060000, {now} - 1728060000, '{\"role\":\"assistant\",\"tokens\":{\"input\":9000,\"output\":1000,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":0.5,\"modelID\":\"model-old\"}')",
+        "insert into message values ('both', 's', {now} - 259260000, {now} - 259260000, '{\"role\":\"assistant\",\"tokens\":{\"input\":100,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":9,\"modelID\":\"copy\"}')",
+        "insert into message values ('asked', 's', {now} - 172860000, {now} - 172860000, '{\"role\":\"user\",\"tokens\":{\"input\":70000,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}}}')",
+        "insert into message values ('expired', 's', {now} - 3456060000, {now} - 3456060000, '{\"role\":\"assistant\",\"tokens\":{\"input\":70000,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}}}')",
+        "insert into session_message values ('both', 's', 'assistant', 0, {now} - 259260000, {now} - 259260000, '{\"tokens\":{\"input\":1500,\"output\":500,\"reasoning\":49,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":0.25,\"model\":{\"id\":\"model-mid\"}}')",
+        "insert into session_message values ('new', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":1000,\"output\":400,\"reasoning\":100,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":0,\"model\":{\"id\":\"model-new\"}}')",
+        "insert into session_message values ('system', 's', 'user', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":50000,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}}}')"
+      ]
+    },
+    {
+      "name": "a long history in both tables",
+      "sql": [
+        "with recursive n(i) as (select 1 union all select i + 1 from n where i < 700) insert into message select 'id-' || i, 's', {now} - (i * 7 % 33) * 86400000 - (i % 10 + 1) * 60000, 0, json_object('role', 'assistant', 'modelID', 'model-' || (i % 5), 'cost', (i % 37) * 0.00125, 'tokens', json_object('input', i * 7919 % 100000, 'output', i * 31 % 4001, 'reasoning', i % 3)) from n",
+        "with recursive n(i) as (select 1 union all select i + 1 from n where i < 700) insert into session_message select 'id-' || i, 's', 'assistant', i, {now} - (i * 7 % 33) * 86400000 - (i % 10 + 1) * 60000, 0, json_object('model', json_object('id', 'model-' || (i % 7)), 'cost', (i % 41) * 0.00335, 'tokens', json_object('input', i * 6007 % 90000, 'output', i * 17 % 3001)) from n",
+        "delete from session_message where seq % 3 = 0"
+      ]
+    },
+    {
+      "name": "only the old table",
+      "sql": [
+        "drop table session_message",
+        "insert into message values ('a', 's', {now} - 86460000, {now} - 86460000, '{\"role\":\"assistant\",\"tokens\":{\"input\":1250,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}},\"modelID\":\"m\"}')"
+      ]
+    },
+    {
+      "name": "only the current table",
+      "sql": [
+        "drop table message",
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":1,\"output\":2,\"reasoning\":3,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":0.4,\"model\":{\"id\":\"m\"}}')"
+      ]
+    },
+    {
+      "name": "neither table",
+      "sql": [
+        "drop table message",
+        "drop table session_message"
+      ]
+    },
+    {
+      "name": "one row that is not JSON drops its whole table",
+      "sql": [
+        "insert into message values ('a', 's', {now} - 60000, {now} - 60000, '{\"role\":\"assistant\",\"tokens\":{\"input\":10,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}},\"modelID\":\"kept\"}')",
+        "insert into session_message values ('b', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":20,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}}}')",
+        "insert into session_message values ('bad', 's', 'assistant', 0, {now}, 0, '{bad')"
+      ]
+    },
+    {
+      "name": "a number that JavaScript cannot hold drops its whole table",
+      "sql": [
+        "insert into message values ('a', 's', {now} - 60000, {now} - 60000, '{\"role\":\"assistant\",\"tokens\":{\"input\":10,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}}}')",
+        "insert into session_message values ('b', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":20,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}}}')",
+        "insert into message values ('huge', 's', {now}, 0, '{\"role\":\"assistant\",\"tokens\":{\"input\":9007199254740992}}')"
+      ]
+    },
+    {
+      "name": "the largest exact number",
+      "sql": [
+        "insert into message values ('huge', 's', {now}, 0, '{\"role\":\"assistant\",\"tokens\":{\"input\":9007199254740991}}')"
+      ]
+    },
+    {
+      "name": "fractions, negative numbers and other types",
+      "sql": [
+        "insert into message values ('a', 's', {now} - 60000, {now} - 60000, '{\"role\":\"assistant\",\"tokens\":{\"input\":10.5,\"output\":-3,\"reasoning\":null,\"cache\":{\"read\":9999,\"write\":7}},\"modelID\":null}')",
+        "insert into message values ('b', 's', {now} - 120000, {now} - 120000, '{\"role\":\"assistant\",\"tokens\":{\"input\":true,\"output\":false,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}},\"modelID\":\"b\"}')",
+        "insert into message values ('c', 's', {now} - 180000, {now} - 180000, '{\"role\":\"assistant\"}')"
+      ]
+    },
+    {
+      "name": "token counts written as text",
+      "sql": [
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} - 180000, {now} - 180000, '{\"tokens\":{\"input\":7,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}}}')",
+        "insert into session_message values ('b', 's', 'assistant', 0, {now} - 120000, {now} - 120000, '{\"tokens\":{\"input\":\"10\",\"output\":5,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}},\"modelID\":\"text\"}')",
+        "insert into session_message values ('c', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":3,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}}}')"
+      ]
+    },
+    {
+      "name": "a model that is a number",
+      "sql": [
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":1,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}},\"modelID\":4.5}')"
+      ]
+    },
+    {
+      "name": "an empty model name",
+      "sql": [
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":1,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}},\"modelID\":\"\"}')"
+      ]
+    },
+    {
+      "name": "rows without an id count once",
+      "sql": [
+        "insert into message values (null, 's', {now}, 0, '{\"role\":\"assistant\",\"tokens\":{\"input\":1}}')",
+        "insert into message values (null, 's', {now}, 0, '{\"role\":\"assistant\",\"tokens\":{\"input\":2}}')"
+      ]
+    },
+    {
+      "name": "a message from the future counts as today",
+      "sql": [
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} + 172800000, {now} + 172800000, '{\"tokens\":{\"input\":5,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":9999,\"write\":7}},\"modelID\":\"m\"}')"
+      ]
+    },
+    {
+      "name": "a cost of 0.004",
+      "sql": [
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":1,\"output\":2,\"reasoning\":3,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":0.004,\"model\":{\"id\":\"m\"}}')"
+      ]
+    },
+    {
+      "name": "a cost of 0.005",
+      "sql": [
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":1,\"output\":2,\"reasoning\":3,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":0.005,\"model\":{\"id\":\"m\"}}')"
+      ]
+    },
+    {
+      "name": "a cost of 0.125",
+      "sql": [
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":1,\"output\":2,\"reasoning\":3,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":0.125,\"model\":{\"id\":\"m\"}}')"
+      ]
+    },
+    {
+      "name": "a cost of 0.375",
+      "sql": [
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":1,\"output\":2,\"reasoning\":3,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":0.375,\"model\":{\"id\":\"m\"}}')"
+      ]
+    },
+    {
+      "name": "a cost of 0.625",
+      "sql": [
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":1,\"output\":2,\"reasoning\":3,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":0.625,\"model\":{\"id\":\"m\"}}')"
+      ]
+    },
+    {
+      "name": "a cost of 1.005",
+      "sql": [
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":1,\"output\":2,\"reasoning\":3,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":1.005,\"model\":{\"id\":\"m\"}}')"
+      ]
+    },
+    {
+      "name": "a cost of 2.675",
+      "sql": [
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":1,\"output\":2,\"reasoning\":3,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":2.675,\"model\":{\"id\":\"m\"}}')"
+      ]
+    },
+    {
+      "name": "a cost of 1234.565",
+      "sql": [
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":1,\"output\":2,\"reasoning\":3,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":1234.565,\"model\":{\"id\":\"m\"}}')"
+      ]
+    },
+    {
+      "name": "a cost of 8.5",
+      "sql": [
+        "insert into session_message values ('a', 's', 'assistant', 0, {now} - 60000, {now} - 60000, '{\"tokens\":{\"input\":1,\"output\":2,\"reasoning\":3,\"cache\":{\"read\":9999,\"write\":7}},\"cost\":8.5,\"model\":{\"id\":\"m\"}}')"
+      ]
+    }
+  ]
+}
