@@ -14,6 +14,7 @@ use std::{
 };
 
 use huddle_core::{
+    menu,
     providers::{Cache, Context, Options, Provider},
     snapshot::Launch,
 };
@@ -24,7 +25,10 @@ use tauri::{
     test::{INVOKE_KEY, MockRuntime, get_ipc_response, mock_builder},
     webview::InvokeRequest,
 };
-use token_huddle::refresh::{self, Refresher};
+use token_huddle::{
+    refresh::{self, Refresher},
+    tray,
+};
 
 const WAIT: Duration = Duration::from_secs(10);
 
@@ -240,6 +244,34 @@ fn the_window_answers_and_a_second_refresh_is_dropped_while_one_runs() {
     go.send(()).unwrap();
     invoke(&harness.window, "huddle_refresh");
     assert!(starts.try_recv().is_ok(), "the next refresh runs again");
+}
+
+/// A menu click arrives on the main thread, which must not wait for the reads.
+#[test]
+fn a_menu_click_that_refreshes_returns_while_the_cards_are_read() {
+    let (sent, reads) = mpsc::channel();
+    let (go, gate) = mpsc::channel();
+    let gate = Mutex::new(gate);
+    let harness = Harness::new(
+        &json!({}),
+        fake(move |context| {
+            sent.send((context.force, context.local_only)).unwrap();
+            gate.lock().unwrap().recv_timeout(WAIT).unwrap();
+        }),
+    );
+    let (sent, updates) = mpsc::channel();
+    harness.window.listen("huddle:update", move |_| {
+        let _ = sent.send(());
+    });
+
+    for (item, local_only) in [(menu::REFRESH, false), ("local-only", true)] {
+        tray::click(harness.app.handle(), item);
+
+        assert_eq!(reads.recv_timeout(WAIT), Ok((true, local_only)), "{item}");
+        assert!(updates.try_recv().is_err(), "{item} is still reading");
+        go.send(()).unwrap();
+        updates.recv_timeout(WAIT).unwrap();
+    }
 }
 
 #[test]

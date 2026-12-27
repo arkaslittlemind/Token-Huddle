@@ -62,9 +62,15 @@ pub fn start<R: Runtime>(app: &AppHandle<R>, every: Duration) {
     });
 }
 
+/// [`refresh`] on a thread of its own, for callers on the main thread.
+pub fn spawn<R: Runtime>(app: &AppHandle<R>, force: bool) {
+    let app = app.clone();
+    thread::spawn(move || refresh(&app, force));
+}
+
 /// Reads every card and pushes the result. Does nothing while another refresh
 /// runs. `force`: the user asked for it. Blocks until the cards are read, so
-/// never call it on the main thread.
+/// never call it on the main thread; use [`spawn`] there.
 pub fn refresh<R: Runtime>(app: &AppHandle<R>, force: bool) {
     let refresher = app.state::<Refresher>();
     let mut caches = match refresher.caches.try_lock() {
