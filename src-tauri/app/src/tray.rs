@@ -51,11 +51,11 @@ fn is_visible<R: Runtime>(app: &AppHandle<R>) -> bool {
 
 pub(crate) fn show_widget<R: Runtime>(app: &AppHandle<R>) {
     let Some(window) = widget(app) else { return };
-    // Electron calls keepInView() here; it comes with the placement port (#18).
     let _ = window.set_always_on_top(true);
     if window.is_minimized().unwrap_or(false) {
         let _ = window.unminimize();
     }
+    crate::placement::keep_in_view(&window);
     let _ = window.show();
     let _ = window.set_focus();
 }

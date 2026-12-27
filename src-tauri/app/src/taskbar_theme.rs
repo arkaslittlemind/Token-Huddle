@@ -2,9 +2,7 @@
 //! and the size of its icons.
 //! It is separate from the app theme, and Tauri's theme event follows only that.
 
-use std::ptr;
-
-use windows_sys::{
+use windows::{
     Win32::{
         Foundation::{ERROR_SUCCESS, HWND, LPARAM, LRESULT, WPARAM},
         System::Registry::{HKEY_CURRENT_USER, RRF_RT_REG_DWORD, RegGetValueW},
@@ -32,9 +30,9 @@ pub fn is_light() -> bool {
             w!(r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"),
             w!("SystemUsesLightTheme"),
             RRF_RT_REG_DWORD,
-            ptr::null_mut(),
-            (&raw mut light).cast(),
-            &mut size,
+            None,
+            Some((&raw mut light).cast()),
+            Some(&mut size),
         )
     };
     status != ERROR_SUCCESS || light != 0
@@ -56,7 +54,8 @@ pub fn watch(hwnd: isize, on_change: impl Fn() + 'static) {
     let data: *mut OnChange = Box::into_raw(Box::new(Box::new(on_change)));
     // SAFETY: `data` stays valid until WM_NCDESTROY, where the subclass frees it.
     unsafe {
-        if SetWindowSubclass(hwnd as HWND, Some(subclass), SUBCLASS_ID, data as usize) == 0 {
+        if !SetWindowSubclass(HWND(hwnd as _), Some(subclass), SUBCLASS_ID, data as usize).as_bool()
+        {
             drop(Box::from_raw(data));
         }
     }
@@ -75,9 +74,9 @@ unsafe extern "system" fn subclass(
     // zero-terminated wide string in `lparam`.
     unsafe {
         match msg {
-            WM_SETTINGCHANGE if is_text(lparam as *const u16, "ImmersiveColorSet") => (*data)(),
+            WM_SETTINGCHANGE if is_text(lparam.0 as *const u16, "ImmersiveColorSet") => (*data)(),
             WM_NCDESTROY => {
-                RemoveWindowSubclass(hwnd, Some(subclass), SUBCLASS_ID);
+                let _ = RemoveWindowSubclass(hwnd, Some(subclass), SUBCLASS_ID);
                 drop(Box::from_raw(data));
             }
             _ => {}
