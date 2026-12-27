@@ -40,19 +40,34 @@ function provider(id, name, found, extra) {
   };
 }
 
+/** What Alpha's connection did, what the dialog showed and what was copied, during one step. */
+let calls = [];
+
+/** Alpha's own actions fail for the account in the folder `home`. */
+const act =
+  (name, answer) =>
+  async ({ options, key, dataDir }) => {
+    calls.push([name, key, options.home ?? null, path.basename(dataDir)]);
+    if (options.home?.endsWith('home')) throw new Error(`Could not ${name}`);
+    return answer;
+  };
+
 const providers = [
   provider('alpha', 'Alpha', true, {
     connection: {
       status: async ({ key }) =>
         key === 'alpha' ? { state: 'disconnected', detail: '' } : { state: 'conflict', detail: `Card ${key}` },
-      disconnect: async () => {},
+      plan: ({ options }) => ({ file: options.home ?? 'file', adds: { b: 1, a: 'é' }, backup: 'backup' }),
+      connect: act('connect'),
+      disconnect: act('disconnect'),
+      link: act('link', { prefix: 'run "C:\\é"\t| ', file: 'file' }),
     },
   }),
   provider('beta', 'Beta', false),
 ];
 const registry = { providers, get: (id) => providers.find((p) => p.id === id) };
 
-function fakeElectron(userData, picked) {
+function fakeElectron(userData, picked, agree) {
   const handlers = new Map();
   const windows = [];
   const area = { x: 0, y: 0, width: 1920, height: 1040 };
@@ -116,7 +131,12 @@ function fakeElectron(userData, picked) {
       },
       dialog: {
         showOpenDialog: async () => ({ canceled: picked === null, filePaths: picked === null ? [] : [picked] }),
+        showMessageBox: async (_window, { title, message, detail }) => {
+          calls.push(['ask', title, message, detail]);
+          return { response: agree ? 0 : 1 };
+        },
       },
+      clipboard: { writeText: (text) => calls.push(['copy', text]) },
       Notification: { isSupported: () => false },
       globalShortcut: { register: () => true },
     },
@@ -154,21 +174,21 @@ function fill(value, root, added) {
 function mask(value, root) {
   if (value === version) return '{version}';
   if (typeof value === 'string') {
-    return value.replace(root, '{root}').replace(/\b(alpha|beta)-[0-9a-f]{6}\b/g, '$1-######');
+    return value.replaceAll(root, '{root}').replace(/\b(alpha|beta)-[0-9a-f]{6}\b/g, '$1-######');
   }
   if (Array.isArray(value)) return value.map((item) => mask(item, root));
   if (!value || typeof value !== 'object') return value;
   return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, mask(item, root)]));
 }
 
-async function run({ settings, picked = null, steps }) {
+async function run({ settings, picked = null, agree = true, steps }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'huddle-parity-'));
   try {
     for (const folder of ['work', 'home', 'empty']) fs.mkdirSync(path.join(root, folder));
     for (const folder of ['work', 'home']) fs.writeFileSync(path.join(root, folder, 'data'), '');
     if (settings) fs.writeFileSync(path.join(root, 'settings.json'), JSON.stringify(fill(settings, root)));
 
-    let electron = fakeElectron(root, fill(picked, root));
+    let electron = fakeElectron(root, fill(picked, root), agree);
     await start(electron);
     const invoke = async (channel, ...args) => electron.handlers.get(channel)({}, ...args);
     await invoke('huddle:open-settings');
@@ -179,6 +199,7 @@ async function run({ settings, picked = null, steps }) {
       const window = electron.settingsWindow();
       const before = window?.sent.length;
       let result = null;
+      calls = [];
       if (channel === 'close') window.close();
       else result = (await invoke(channel, ...fill(args, root, added))) ?? null;
       // Nothing a step does waits for the disk, so its push is out after one turn of the event loop.
@@ -186,7 +207,7 @@ async function run({ settings, picked = null, steps }) {
       // The last state this step pushed to the settings window, if any.
       const update = window?.sent.slice(before).at(-1)?.[1] ?? null;
       added = update?.cards.findLast((card) => card.removable)?.key ?? added;
-      done.push([result, update]);
+      done.push(calls.length ? [result, update, calls] : [result, update]);
     }
 
     await pause();

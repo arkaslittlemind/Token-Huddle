@@ -1,0 +1,147 @@
+[
+  {
+    "name": "no settings file yet",
+    "settings": null
+  },
+  {
+    "name": "an empty object",
+    "settings": "{}"
+  },
+  {
+    "name": "white space only between the braces",
+    "settings": " {\n\n}\n"
+  },
+  {
+    "name": "keys that are not in alphabetical order, indented by four",
+    "settings": "{\n    \"model\": \"example\",\n    \"env\": {\n        \"B\": \"1\",\n        \"A\": \"2\"\n    },\n    \"permissions\": {\n        \"deny\": [],\n        \"allow\": [\n            \"Read\",\n            \"Bash(ls:*)\"\n        ]\n    },\n    \"alwaysThinkingEnabled\": true,\n    \"cleanupPeriodDays\": 30\n}"
+  },
+  {
+    "name": "indented by two, with a new line at the end",
+    "settings": "{\n  \"z\": 1,\n  \"a\": [\n    1,\n    [\n      2,\n      {\n        \"c\": null\n      }\n    ],\n    {}\n  ],\n  \"hooks\": {\n    \"Stop\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"x\"\n          }\n        ]\n      }\n    ]\n  }\n}\n"
+  },
+  {
+    "name": "indented by tabs",
+    "settings": "{\n\t\"model\": \"example\",\n\t\"permissions\": {\n\t\t\"allow\": [\n\t\t\t\"Read\"\n\t\t]\n\t}\n}\n"
+  },
+  {
+    "name": "indented by a tab and a space",
+    "settings": "{\n\t \"model\": \"example\",\n\t \"permissions\": {\n\t \t \"allow\": [\n\t \t \t \"Read\"\n\t \t ]\n\t }\n}"
+  },
+  {
+    "name": "indented by one space",
+    "settings": "{\n \"model\": \"example\",\n \"permissions\": {\n  \"allow\": [\n   \"Read\"\n  ]\n }\n}"
+  },
+  {
+    "name": "indented by twelve spaces, of which JSON.stringify keeps ten",
+    "settings": "{\n            \"model\": \"example\",\n            \"a\": [\"b\"]\n}"
+  },
+  {
+    "name": "on one line",
+    "settings": "{\"model\":\"example\",\"permissions\":{\"allow\":[\"Read\"]}}"
+  },
+  {
+    "name": "the first indented key is a deeper one",
+    "settings": "{ \"a\": {\n      \"b\": 1\n  },\n  \"c\": 2 }"
+  },
+  {
+    "name": "an indented value that is not a text comes first",
+    "settings": "{ \"a\": [\n      1,\n   \"b\"\n  ]}"
+  },
+  {
+    "name": "Windows line endings",
+    "settings": "{\r\n   \"model\": \"example\",\r\n   \"a\": {\r\n      \"b\": 1\r\n   }\r\n}\r\n"
+  },
+  {
+    "name": "a byte order mark",
+    "settings": "﻿{\n   \"model\": \"example\"\n}\n"
+  },
+  {
+    "name": "text that is not ASCII, and escapes",
+    "settings": "{\n  \"\\u00fcber\": \"\\u9879\\u76ee 项目 \\ud83d\\ude00 😀\",\n  \"é\": \"a\\/b \\\\ \\\" \\b\\f\\n\\r\\t \\u0000 \\u001F \\u007f \\u2028   <&>\"\n}"
+  },
+  {
+    "name": "numbers",
+    "settings": "{\n  \"a\": [1.0, 1.50, -0, -0.0, 0.0, 0e5, 1e3, 1E+3, 12e-1, 100, -7, 0.1, 30, 5e-324],\n  \"b\": [9007199254740991, 9007199254740992, -9007199254740992, 1e20, 123e19, 1e21, 1.5e300, 1.7976931348623157e308],\n  \"c\": [0.000001, 0.0000001, 1.25e-7, 123.456, 0.30000000000000004, 1100000000000000000000, 100000000000000000000]\n}"
+  },
+  {
+    "name": "the same key twice",
+    "settings": "{ \"a\": 1, \"b\": { \"x\": 1, \"y\": 2, \"x\": 3 }, \"a\": 2, \"status\\u004cine\": null, \"c\": 3 }"
+  },
+  {
+    "name": "an empty status line in the middle",
+    "settings": "{\n  \"model\": \"example\",\n  \"statusLine\": null,\n  \"env\": {}\n}"
+  },
+  {
+    "name": "a status line that is false",
+    "settings": "{\n  \"statusLine\": false,\n  \"env\": {}\n}"
+  },
+  {
+    "name": "a status line that is zero",
+    "settings": "{ \"statusLine\": 0.0, \"env\": {} }"
+  },
+  {
+    "name": "the status line of an older install in the middle",
+    "settings": "{\n  \"model\": \"example\",\n  \"statusLine\": {\n    \"padding\": 0,\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"C:/Old Place/Token Huddle/bridge/token-huddle-statusline.ps1\\\" \\\"C:/Old Place/Token Huddle/bridge/claude-claude.json\\\"\"\n  },\n  \"env\": {\n    \"A\": \"1\"\n  },\n  \"theme\": \"dark\"\n}"
+  },
+  {
+    "name": "already connected",
+    "settings": "{\n  \"zoom\": 1,\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  },\n  \"model\": \"example\"\n}"
+  },
+  {
+    "name": "connected to another card",
+    "settings": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude-abc123.json\\\"\"\n  },\n  \"model\": \"example\"\n}"
+  },
+  {
+    "name": "a second account",
+    "key": "claude-abc123",
+    "settings": "{\n  \"model\": \"example\"\n}\n"
+  },
+  {
+    "name": "own status line",
+    "settings": "{\"z\":1.0,\"statusLine\":{\"type\":\"command\",\"command\":\"~/.claude/my-statusline.sh\"},\"a\":2}"
+  },
+  {
+    "name": "own status line without a command",
+    "settings": "{\"statusLine\":{\"type\":\"command\"}}"
+  },
+  {
+    "name": "a status line that is a text",
+    "settings": "{\"statusLine\":\"mine\"}"
+  },
+  {
+    "name": "own status line with a command that is a list",
+    "settings": "{\"statusLine\":{\"command\":[\"x\"]}}"
+  },
+  {
+    "name": "linked to this card",
+    "settings": "{\"statusLine\":{\"type\":\"command\",\"command\":\"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\" -PassThrough | bash ~/.claude/my-line.sh\"},\"a\":1}"
+  },
+  {
+    "name": "linked to another card",
+    "settings": "{\"statusLine\":{\"type\":\"command\",\"command\":\"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude-abc123.json\\\" -PassThrough | bash my-line.sh\"}}"
+  },
+  {
+    "name": "the script without the switch in a command of the user",
+    "settings": "{\"statusLine\":{\"type\":\"command\",\"command\":\"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\" | bash my-line.sh\"}}"
+  },
+  {
+    "name": "not JSON",
+    "settings": "{ \"model\": \"example\", // comment\n}"
+  },
+  {
+    "name": "a comma at the end",
+    "settings": "{ \"model\": \"example\", }"
+  },
+  {
+    "name": "a list",
+    "settings": "[\"statusLine\"]"
+  },
+  {
+    "name": "null",
+    "settings": "null"
+  },
+  {
+    "name": "an empty file",
+    "settings": ""
+  }
+]

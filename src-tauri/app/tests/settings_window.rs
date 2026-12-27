@@ -6,7 +6,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
     sync::{
-        Mutex,
+        Arc, Mutex,
         atomic::{AtomicBool, Ordering::SeqCst},
         mpsc::{self, Receiver, Sender},
     },
@@ -17,7 +17,9 @@ use std::{
 use huddle_core::{
     menu,
     providers::{
-        Account, Cache, Connection, ConnectionStatus, Context, Options, PROVIDERS, Provider,
+        Account, Cache, Connection, ConnectionStatus, Context, Link, Options, PROVIDERS, Plan,
+        Provider,
+        claude::{self, Claude},
     },
     snapshot::Launch,
 };
@@ -29,6 +31,8 @@ use tauri::{
     webview::InvokeRequest,
 };
 use token_huddle::{
+    clipboard::Clipboard,
+    consent::ConsentDialog,
     folder_picker::FolderPicker,
     refresh::{self, Refresher},
     settings_window, tray,
@@ -40,6 +44,9 @@ const WAIT: Duration = Duration::from_secs(10);
 
 type Hook = Box<dyn Fn() + Send + Sync>;
 
+/// What Alpha's connection did, what the dialog showed and what was copied.
+type Calls = Arc<Mutex<Vec<Value>>>;
+
 /// The same tools as in scripts/settings-parity.js: an account is found by
 /// its file `data`, and only Alpha has a connection.
 struct Fake {
@@ -50,6 +57,7 @@ struct Fake {
     on_look: Hook,
     on_read: Hook,
     on_status: Hook,
+    calls: Calls,
 }
 
 fn alpha() -> Fake {
@@ -60,6 +68,7 @@ fn alpha() -> Fake {
         on_look: Box::new(|| {}),
         on_read: Box::new(|| {}),
         on_status: Box::new(|| {}),
+        calls: Calls::default(),
     }
 }
 
@@ -120,6 +129,41 @@ impl Connection for Fake {
             },
         }
     }
+    fn plan(&self, account: &Account) -> Plan {
+        let home = account.options.get("home").and_then(Value::as_str);
+        Plan {
+            file: home.unwrap_or("file").into(),
+            adds: "{\n  \"b\": 1,\n  \"a\": \"é\"\n}".into(),
+            backup: "backup".into(),
+        }
+    }
+    fn connect(&self, account: &Account) -> Result<(), String> {
+        self.act("connect", account)
+    }
+    fn disconnect(&self, account: &Account) -> Result<(), String> {
+        self.act("disconnect", account)
+    }
+    fn link(&self, account: &Account) -> Result<Link, String> {
+        self.act("link", account)?;
+        Ok(Link {
+            prefix: "run \"C:\\é\"\t| ".into(),
+            file: "file".into(),
+        })
+    }
+}
+
+impl Fake {
+    /// Fails for the account in the folder `home`.
+    fn act(&self, name: &str, account: &Account) -> Result<(), String> {
+        let home = account.options.get("home");
+        let data = account.data_dir.file_name().unwrap().to_str();
+        let call = json!([name, account.key, home, data]);
+        self.calls.lock().unwrap().push(call);
+        match home.and_then(Value::as_str) {
+            Some(home) if home.ends_with("home") => Err(format!("Could not {name}")),
+            _ => Ok(()),
+        }
+    }
 }
 
 /// A hook that reports each call, then waits for a go.
@@ -136,15 +180,30 @@ fn gate() -> (Hook, Receiver<()>, Sender<()>) {
 
 // ----------------------------------------------------------------- harness
 
+type Answer = Box<dyn FnMut() -> Result<bool, String> + Send>;
+
 struct Huddle {
     app: App<MockRuntime>,
     widget: WebviewWindow<MockRuntime>,
+    calls: Calls,
+    /// What the user does in the consent dialog: agrees, unless a test sets another.
+    answer: Arc<Mutex<Answer>>,
+    copied: Arc<Mutex<Result<(), String>>>,
 }
 
 impl Huddle {
     /// The app on this settings file, without a settings window.
     fn on(file: PathBuf, providers: [Fake; 2]) -> Self {
-        let providers = providers.map(|fake| Box::leak(Box::new(fake)) as &'static dyn Provider);
+        let calls = Calls::default();
+        let providers = providers.map(|mut fake| {
+            fake.calls = calls.clone();
+            Box::leak(Box::new(fake)) as &'static dyn Provider
+        });
+        Self::with(file, &providers, calls)
+    }
+
+    /// No test reaches the real dialog or the real clipboard.
+    fn with(file: PathBuf, providers: &[&'static dyn Provider], calls: Calls) -> Self {
         let app = token_huddle::builder_with(
             mock_builder(),
             file,
@@ -153,10 +212,40 @@ impl Huddle {
         )
         .build(tauri::generate_context!())
         .unwrap();
+        let answer: Arc<Mutex<Answer>> = Arc::new(Mutex::new(Box::new(|| Ok(true))));
+        let copied = Arc::new(Mutex::new(Ok(())));
+        let (log, answer_now) = (calls.clone(), answer.clone());
+        app.manage(ConsentDialog(Box::new(move |consent| {
+            let shown = json!(["ask", consent.title, consent.message, consent.detail]);
+            log.lock().unwrap().push(shown);
+            (answer_now.lock().unwrap())()
+        })));
+        let (log, copied_now) = (calls.clone(), copied.clone());
+        app.manage(Clipboard(Box::new(move |text| {
+            log.lock().unwrap().push(json!(["copy", text]));
+            copied_now.lock().unwrap().clone()
+        })));
         let widget = WebviewWindowBuilder::new(&app, "widget", Default::default())
             .build()
             .unwrap();
-        Self { app, widget }
+        Self {
+            app,
+            widget,
+            calls,
+            answer,
+            copied,
+        }
+    }
+
+    fn answer(&self, answer: impl FnMut() -> Result<bool, String> + Send + 'static) {
+        *self.answer.lock().unwrap() = Box::new(answer);
+    }
+
+    /// The names of the calls since the last look.
+    fn called(&self) -> Vec<String> {
+        let calls = std::mem::take(&mut *self.calls.lock().unwrap());
+        let name = |call: &Value| call[0].as_str().unwrap().to_owned();
+        calls.iter().map(name).collect()
     }
 
     fn settings_window(&self) -> WebviewWindow<MockRuntime> {
@@ -225,7 +314,9 @@ fn command(channel: &str, args: &[Value]) -> (String, Value) {
         "settings:set-alerts" => &["key", "on"],
         "settings:set-thresholds" => &["values"],
         "settings:move" => &["key", "direction"],
-        "settings:remove" => &["key"],
+        "settings:remove" | "settings:connect" | "settings:disconnect" | "settings:link" => {
+            &["key"]
+        }
         "settings:add" => &["account"],
         "settings:set-check-updates" => &["on"],
         _ => &[],
@@ -262,7 +353,7 @@ fn mask(value: &Value, root: &str, version: &str) -> Value {
         if text == version {
             return "{version}".into();
         }
-        key(&key(&text.replacen(root, "{root}", 1), "alpha"), "beta")
+        key(&key(&text.replace(root, "{root}"), "alpha"), "beta")
     })
 }
 
@@ -292,6 +383,8 @@ fn compare(case: &Value, expected: &Value) {
     huddle
         .app
         .manage(FolderPicker(Box::new(move || picked.clone())));
+    let agree = case["agree"] != false;
+    huddle.answer(move || Ok(agree));
     let version = huddle.app.package_info().version.to_string();
     invoke(&huddle.widget, "huddle_refresh", json!({})).unwrap();
     let window = huddle.open_settings();
@@ -313,6 +406,10 @@ fn compare(case: &Value, expected: &Value) {
             invoke(&window, &cmd, body).unwrap()
         };
         assert_eq!(mask(&result, root, &version), expected[0], "{name}");
+        let calls = json!(std::mem::take(&mut *huddle.calls.lock().unwrap()));
+        let none = json!([]);
+        let expected_calls = expected.get(2).unwrap_or(&none);
+        assert_eq!(&mask(&calls, root, &version), expected_calls, "{name}");
         if channel == "close" {
             // The mock window is still there, so it gets an update that Electron cannot send.
             updates.recv_timeout(WAIT).unwrap();
@@ -427,26 +524,107 @@ fn each_window_can_call_only_its_own_commands() {
     }
 }
 
-/// Connect, Disconnect and Copy prefix come with #24.
+// -------------------------------------------------------------- connection
+
+fn work_account() -> Value {
+    json!([
+        { "key": "alpha", "provider": "alpha" },
+        { "key": "alpha-0a0a0a", "provider": "alpha", "label": "Work", "options": { "home": "work" } },
+    ])
+}
+
+/// The dialog can stay open for long, so the app works on meanwhile.
 #[test]
-fn the_connection_commands_answer_that_they_are_not_there_yet() {
-    let (huddle, dir) = huddle(
-        json!([{ "key": "alpha", "provider": "alpha" }]),
-        [alpha(), beta()],
+fn a_card_that_is_removed_while_the_dialog_is_open_is_not_connected() {
+    let (huddle, dir) = huddle(work_account(), [alpha(), beta()]);
+    let window = huddle.settings_window();
+    let page = window.clone();
+    huddle.answer(move || {
+        let key = json!({ "key": "alpha-0a0a0a" });
+        assert_eq!(
+            invoke(&page, "settings_remove", key),
+            Ok(json!({ "ok": true }))
+        );
+        Ok(true)
+    });
+
+    let result = invoke(
+        &window,
+        "settings_connect",
+        json!({ "key": "alpha-0a0a0a" }),
     );
-    let before = saved(&dir);
-    for command in ["settings_connect", "settings_disconnect", "settings_link"] {
-        for body in [json!({ "key": "alpha" }), json!({ "key": 5 }), json!({})] {
-            assert_eq!(
-                invoke(&huddle.settings_window(), command, body),
-                Ok(json!({
-                    "ok": false,
-                    "error": "Connecting is not possible in this build yet.",
-                }))
-            );
-        }
+    let error = "This card has nothing to connect";
+    assert_eq!(result, Ok(json!({ "ok": false, "error": error })));
+    assert_eq!(huddle.called(), ["ask", "disconnect"]);
+    assert_eq!(saved(&dir)["instances"].as_array().unwrap().len(), 1);
+}
+
+#[test]
+fn nothing_changes_when_the_dialog_or_the_clipboard_fails() {
+    let (huddle, _dir) = huddle(work_account(), [alpha(), beta()]);
+    let window = huddle.settings_window();
+    let updates = updates(&window);
+    let failed = Ok(json!({ "ok": false, "error": "Not now" }));
+
+    huddle.answer(|| Err("Not now".into()));
+    let connect = invoke(&window, "settings_connect", json!({ "key": "alpha" }));
+    assert_eq!(connect, failed);
+    assert_eq!(huddle.called(), ["ask"]);
+
+    *huddle.copied.lock().unwrap() = Err("Not now".into());
+    let link = invoke(&window, "settings_link", json!({ "key": "alpha" }));
+    assert_eq!(link, failed);
+    assert_eq!(huddle.called(), ["link", "copy"]);
+    assert!(updates.recv_timeout(Duration::from_millis(30)).is_err());
+}
+
+/// The real provider, on temporary folders only: both cards have a folder of
+/// their own, so nothing looks for Claude Code on this machine.
+#[cfg(windows)]
+#[test]
+fn claude_code_is_connected_only_after_the_user_agrees_and_disconnected_with_its_card() {
+    let dir = tempfile::tempdir().unwrap();
+    let homes = ["one", "two"].map(|name| dir.path().join(name));
+    let original = "{\n\t\"b\": 1,\n\t\"a\": 2\n}\n";
+    for home in &homes {
+        fs::create_dir(home).unwrap();
+        fs::write(home.join("settings.json"), original).unwrap();
     }
-    assert_eq!(saved(&dir), before);
+    let app_dir = dir.path().join("Token Huddle");
+    fs::create_dir(&app_dir).unwrap();
+    let cards = json!({ "instances": [
+        { "key": "claude", "provider": "claude", "options": { "home": homes[0] } },
+        { "key": "claude-0a0a0a", "provider": "claude", "label": "Two", "options": { "home": homes[1] } },
+    ] });
+    fs::write(app_dir.join("settings.json"), cards.to_string()).unwrap();
+    let huddle = Huddle::with(app_dir.join("settings.json"), &[&Claude], Calls::default());
+    let window = huddle.open_settings();
+    let key = json!({ "key": "claude-0a0a0a" });
+    let file = homes[1].join("settings.json");
+    let read = || fs::read_to_string(&file).unwrap();
+
+    huddle.answer(|| Ok(false));
+    let cancelled = invoke(&window, "settings_connect", key.clone());
+    assert_eq!(cancelled, Ok(json!({ "ok": true, "cancelled": true })));
+    assert_eq!(read(), original);
+    assert_eq!(fs::read_dir(&homes[1]).unwrap().count(), 1);
+    assert!(!app_dir.join("bridge").exists());
+    let shown = huddle.calls.lock().unwrap()[0].clone();
+    let shown = shown[3].as_str().unwrap();
+    assert!(shown.contains(file.to_str().unwrap()), "{shown}");
+
+    huddle.answer(|| Ok(true));
+    let connected = invoke(&window, "settings_connect", key.clone());
+    assert_eq!(connected, Ok(json!({ "ok": true })));
+    let settings: Value = serde_json::from_str(&read()).unwrap();
+    let command = claude::bridge_command(&app_dir.join("bridge"), "claude-0a0a0a");
+    assert_eq!(settings["statusLine"]["command"], command);
+
+    let removed = invoke(&window, "settings_remove", key);
+    assert_eq!(removed, Ok(json!({ "ok": true })));
+    assert_eq!(read(), original);
+    let other = fs::read_to_string(homes[0].join("settings.json")).unwrap();
+    assert_eq!(other, original);
 }
 
 // ----------------------------------------------------------------- updates

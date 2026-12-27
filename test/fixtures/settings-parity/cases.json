@@ -212,5 +212,68 @@
       ["settings:check-updates"],
       ["settings:update-action"]
     ]
+  },
+  {
+    "name": "connect and disconnect",
+    "settings": { "instances": [{ "key": "alpha", "provider": "alpha" }, { "key": "alpha-0a0a0a", "provider": "alpha", "label": "Work", "options": { "home": "{root}/work" } }] },
+    "steps": [
+      ["settings:connect", "alpha"],
+      ["settings:connect", "alpha-0a0a0a"],
+      ["settings:disconnect", "alpha"],
+      ["settings:disconnect", "alpha-0a0a0a"]
+    ]
+  },
+  {
+    "name": "cancel the change that connect shows",
+    "settings": { "instances": [{ "key": "alpha-0a0a0a", "provider": "alpha", "label": "Work", "options": { "home": "{root}/work" } }] },
+    "agree": false,
+    "steps": [["settings:connect", "alpha-0a0a0a"]]
+  },
+  {
+    "name": "copy the prefix",
+    "settings": { "instances": [{ "key": "alpha", "provider": "alpha" }, { "key": "alpha-0a0a0a", "provider": "alpha", "label": "Work", "options": { "home": "{root}/work" } }] },
+    "steps": [["settings:link", "alpha"], ["settings:link", "alpha-0a0a0a"]]
+  },
+  {
+    "name": "a connection that fails",
+    "settings": { "instances": [{ "key": "alpha-0b0b0b", "provider": "alpha", "label": "Home", "options": { "home": "{root}/home" } }] },
+    "steps": [["settings:connect", "alpha-0b0b0b"], ["settings:disconnect", "alpha-0b0b0b"], ["settings:link", "alpha-0b0b0b"]]
+  },
+  {
+    "name": "cards that cannot be connected",
+    "settings": { "instances": [{ "key": "alpha", "provider": "alpha" }, { "key": "beta", "provider": "beta" }] },
+    "steps": [
+      ["settings:connect"],
+      ["settings:connect", "nope"],
+      ["settings:connect", "beta"],
+      ["settings:connect", null],
+      ["settings:connect", 5],
+      ["settings:connect", ["alpha"]],
+      ["settings:connect", {}],
+      ["settings:disconnect"],
+      ["settings:disconnect", "nope"],
+      ["settings:disconnect", "beta"],
+      ["settings:disconnect", null],
+      ["settings:disconnect", 5],
+      ["settings:disconnect", ["alpha"]],
+      ["settings:disconnect", {}],
+      ["settings:link"],
+      ["settings:link", "nope"],
+      ["settings:link", "beta"],
+      ["settings:link", null],
+      ["settings:link", 5],
+      ["settings:link", ["alpha"]],
+      ["settings:link", {}]
+    ]
+  },
+  {
+    "name": "a removed account is disconnected first, also when that fails",
+    "settings": { "instances": [{ "key": "alpha", "provider": "alpha" }, { "key": "alpha-0a0a0a", "provider": "alpha", "label": "Work", "options": { "home": "{root}/work" } }, { "key": "alpha-0b0b0b", "provider": "alpha", "label": "Home", "options": { "home": "{root}/home" } }] },
+    "steps": [
+      ["settings:remove", "alpha-0a0a0a"],
+      ["settings:remove", "alpha-0b0b0b"],
+      ["settings:remove", "alpha"],
+      ["settings:remove", "alpha-0a0a0a"]
+    ]
   }
 ]
