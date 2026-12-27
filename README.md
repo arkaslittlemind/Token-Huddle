@@ -12,6 +12,8 @@ Compact view:
 
 Token Huddle does not read, store or use any tool's login token, and it makes no network calls of its own, except checking this project's GitHub Releases for a newer version, which **Automatically check for updates** turns off. That check sends no personal data. Otherwise it only reads what each tool hands over or writes to disk. That keeps it inside the vendors' terms, which reserve subscription logins for their own apps.
 
+The installer is separate from the app: from 0.2.0 on, it downloads Microsoft's WebView2 runtime from Microsoft, only when Windows does not have it yet.
+
 | Agent | What you see | Where it comes from |
 | --- | --- | --- |
 | Claude Code | Recorded tokens today, over 7 days and over 30 days; optional 5-hour and weekly limits | Local session files supply token totals automatically. Optionally enable subscription limits in Settings; Claude Code's status line then hands quota readings to a small local script. |
@@ -56,7 +58,7 @@ npm start
 
 `npm run demo` starts it with sample data.
 
-Version 0.2.0 moves the app from Electron to [Tauri](https://tauri.app) ([plan](https://github.com/arkaslittlemind/Token-Huddle/issues/15)). Until then both builds live side by side. The Tauri build also needs the Rust toolchain from [rustup](https://rustup.rs); `rust-toolchain.toml` pins the version. `npm run tauri:demo` opens its widget with sample data. It is not complete yet: it only shows demo cards.
+Version 0.2.0 moves the app from Electron to [Tauri](https://tauri.app) ([plan](https://github.com/arkaslittlemind/Token-Huddle/issues/15)). Until then both builds live side by side. The Tauri build also needs the Rust toolchain from [rustup](https://rustup.rs); `rust-toolchain.toml` pins the version. `npm run tauri:demo` opens its widget with sample data. It is not complete yet: of your real cards, it only shows Claude Code. `npm run tauri:dist` builds its installer and portable `.exe` in `dist/tauri/`; releases still ship the Electron build.
 
 Drag the widget by its title bar; it remembers where you put it, and snaps to a screen edge when you let go close to one. Clicking the tray icon brings it forward on the first click and keeps it open. It stays above other apps when focus changes. Use the close button, **Hide widget** menu action, or **Ctrl+Alt+H** to hide it; the shortcut also reopens it. If a monitor goes away or the display scaling changes, the widget moves back into view on its own. A right-click on the tray icon (or the `···` button) opens the options: settings, compact view, theme (system, light or dark), style (solid or translucent), size (100, 115 or 130%), local files only, start with Windows.
 
@@ -121,6 +123,8 @@ scripts/screenshot.js        captures the widget to a PNG
 scripts/make-icon.js         writes build/icon.ico from the drawn mark (npm run dist)
 scripts/release-notes.js     takes a release's notes from CHANGELOG.md
 build/installer.nsh          the uninstaller's disconnect step
+src-tauri/app/windows/       the same step for the Tauri installer
+scripts/tauri-dist.js        builds the Tauri packages and checks the installer size
 scripts/capture-statusline.ps1  records Claude Code's status line input to refresh a test fixture
 test/                        tests and sample vendor data
 docs/                        screenshots, brand, code signing, beta guide, launch playbook, site deployment

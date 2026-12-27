@@ -121,6 +121,10 @@ directly.
   `npm run format`, `npm run verify` (check, format check, tests, build)
 - Build the Windows packages: `npm run dist` (installer and portable `.exe` in
   `dist/`; local only, never publishes)
+- Build the Tauri packages: `npm run tauri:dist` (the same two names in
+  `dist/tauri/`; local only; fails when the installer is over 15 MB). CI also
+  installs, updates and uninstalls it (`scripts/check-tauri-installer.ps1`,
+  which refuses to run outside GitHub Actions)
 - Release: push a `vX.Y.Z` tag matching `package.json` `version`, with a
   matching `CHANGELOG.md` section; `.github/workflows/release.yml` builds a
   draft GitHub Release (see README "Releasing")

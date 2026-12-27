@@ -13,6 +13,11 @@ name = "token_huddle"
 name = "token-huddle"
 path = "src/main.rs"
 
+[features]
+# The portable .exe (scripts/tauri-dist.js). The updater (#28) reads it: that
+# build offers "Download" and never installs.
+portable = []
+
 [dependencies]
 huddle-core = { path = "../core" }
 serde_json.workspace = true

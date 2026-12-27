@@ -1,14 +1,22 @@
-// Guards for values that the app, package.json and the NSIS script must share.
+// Guards for values that the app, package.json and the NSIS scripts must share,
+// for both builds: Electron (0.1.x) and Tauri (0.2.0, src-tauri/).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+
+const { outputNames, checkInstallerSize } = require('../scripts/tauri-dist');
 
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const main = read('src/main/main.js');
 const pkg = JSON.parse(read('package.json'));
 const nsh = read('build/installer.nsh');
+const tauri = JSON.parse(read('src-tauri/app/tauri.conf.json'));
+const { bundle } = tauri;
+const { nsis } = bundle.windows;
+// Without comments, so a word in one cannot satisfy or break a check.
+const hooks = read(path.join('src-tauri/app', nsis.installerHooks)).replace(/^\s*;.*$/gm, '');
 
 test('main.js uses the same app id as electron-builder', () => {
   const appId = main.match(/^const APP_ID = '([^']+)';$/m)?.[1];
@@ -28,4 +36,54 @@ test('the uninstaller passes the flag main.js listens for, and never during an u
 test('Token Huddle keeps its data folder on uninstall', () => {
   // A linked user's own status line calls the script in that folder.
   assert.notEqual(pkg.build.nsis.deleteAppDataOnUninstall, true);
+  assert.doesNotMatch(hooks, /\b(Delete|RMDir)\b/i);
+});
+
+test('the Tauri build keeps the 0.1.x app id, name and version source', () => {
+  // The Start menu shortcut carries the identifier, which Windows toasts need.
+  assert.equal(tauri.identifier, pkg.build.appId);
+  assert.equal(tauri.productName, pkg.productName);
+  assert.equal(path.resolve(root, 'src-tauri/app', tauri.version), path.join(root, 'package.json'));
+  assert.equal(bundle.publisher, pkg.author);
+  assert.equal(bundle.copyright, pkg.build.copyright);
+});
+
+test('the Tauri installer is per user and carries the WebView2 bootstrapper', () => {
+  assert.equal(bundle.active, true);
+  assert.deepEqual(bundle.targets, ['nsis']);
+  assert.equal(nsis.installMode, 'currentUser');
+  assert.equal(bundle.windows.webviewInstallMode.type, 'embedBootstrapper');
+});
+
+test('the Tauri packages have the names of the 0.1.x release files', () => {
+  const names = outputNames('0.2.0');
+  assert.deepEqual(names, {
+    installer: 'Token-Huddle-Setup-0.2.0.exe',
+    portable: 'Token-Huddle-0.2.0-portable.exe',
+  });
+  const electronName = (pattern) => pattern.replace('${version}', '0.2.0').replace('${ext}', 'exe');
+  assert.equal(names.installer, electronName(pkg.build.nsis.artifactName));
+  assert.equal(names.portable, electronName(pkg.build.portable.artifactName));
+});
+
+test('an installer over 15 MB fails the build', () => {
+  assert.doesNotThrow(() => checkInstallerSize(15_000_000));
+  assert.throws(() => checkInstallerSize(15_000_001), /15\.0 MB.*limit/s);
+});
+
+test('the Tauri uninstaller runs the cleanup after the app is closed, and never during an upgrade', () => {
+  assert.match(
+    hooks,
+    new RegExp(
+      [
+        String.raw`!macro NSIS_HOOK_PREUNINSTALL`,
+        String.raw`\$\{If\} \$UpdateMode <> 1`,
+        // The setup's own "uninstall before installing" page runs the old uninstaller in place, without /UPDATE.
+        String.raw`\$\{AndIf\} \$EXEDIR != \$INSTDIR`,
+        String.raw`!insertmacro CheckIfAppIsRunning "\$INSTDIR\\\$\{MAINBINARYNAME\}\.exe" "\$\{PRODUCTNAME\}"`,
+        String.raw`ExecWait '"\$INSTDIR\\\$\{MAINBINARYNAME\}\.exe" --uninstall-cleanup'`,
+      ].join(String.raw`\s+`)
+    )
+  );
+  assert.ok(read('src-tauri/app/src/main.rs').includes('"--uninstall-cleanup"'), 'main.rs has no cleanup flag');
 });
