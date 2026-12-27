@@ -126,6 +126,14 @@ struct Snapshot {
     windows: Vec<Window>,
 }
 
+impl Snapshot {
+    /// As it reads at this later time.
+    fn at(mut self, now: i64) -> Self {
+        self.windows = roll_over(self.windows, now);
+        self
+    }
+}
+
 // --------------------------------------------------------- live, via codex
 
 /// The command runs through a shell: on Windows an npm install of Codex is a
@@ -379,7 +387,8 @@ fn live(context: &Context, asked: &mut Asked) -> Option<Snapshot> {
     // A failed ask is not retried until the cache time has passed either.
     if asked.last_ask_at.is_some_and(|at| context.now - at < keep) {
         let answered = !asked.last_ask_failed;
-        return asked.last_live.clone().filter(|_| answered);
+        let kept = asked.last_live.clone().filter(|_| answered);
+        return kept.map(|live| live.at(context.now));
     }
     asked.last_ask_at = Some(context.now);
     asked.last_ask_failed = true;
@@ -389,20 +398,20 @@ fn live(context: &Context, asked: &mut Asked) -> Option<Snapshot> {
     Some(live)
 }
 
-fn reading(snapshot: Snapshot, source: &str, via: &str, now: i64) -> Value {
+fn reading(snapshot: Snapshot, source: &str, via: &str) -> Value {
     json!({
         "plan": snapshot.plan,
         "state": State::Ok,
         "source": source,
         "via": via,
         "updatedAt": snapshot.updated_at,
-        "windows": roll_over(snapshot.windows, now),
+        "windows": snapshot.windows,
     })
 }
 
 fn read(context: &Context, asked: &mut Asked) -> Value {
     let options = context.account.options;
-    let from_codex = |snapshot| reading(snapshot, "live", "Codex", context.now);
+    let from_codex = |snapshot| reading(snapshot, "live", "Codex");
 
     if !context.local_only
         && let Some(live) = live(context, asked)
@@ -418,7 +427,7 @@ fn read(context: &Context, asked: &mut Asked) -> Value {
         local.is_none_or(|local| live.updated_at > local.updated_at)
     };
     if let Some(live) = asked.last_live.as_ref().filter(newer) {
-        let mut stale = from_codex(live.clone());
+        let mut stale = from_codex(live.clone().at(context.now));
         stale["state"] = json!(State::Stale);
         stale["message"] = json!(if context.local_only {
             "Local files only is on. Showing the last live reading. Turn it off in the options menu to ask Codex again"
@@ -428,7 +437,7 @@ fn read(context: &Context, asked: &mut Asked) -> Value {
         return stale;
     }
     if let Some(local) = local {
-        return reading(local, "local", "Codex session logs", context.now);
+        return reading(local.at(context.now), "local", "Codex session logs");
     }
 
     let message = if home.exists() {
