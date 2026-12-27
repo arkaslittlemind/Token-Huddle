@@ -4,13 +4,13 @@
 use std::{collections::BTreeMap, path::Path};
 
 use huddle_core::{
-    providers::{Cache, Context, Options, Provider},
+    providers::{Account, Cache, Connection, ConnectionStatus, Context, Options, Plan, Provider},
     settings::Settings,
     settings_window::{self as window, View},
 };
 use serde_json::{Value, json};
 
-/// Found, also in the folder `/work`.
+/// Found, also in the folder `/work`. Only `a` can be connected.
 struct Fake(&'static str);
 
 impl Provider for Fake {
@@ -31,6 +31,31 @@ impl Provider for Fake {
     }
     fn read(&self, _context: &Context, _cache: &mut Cache) -> Result<Value, String> {
         Ok(Value::Null)
+    }
+    fn connection(&self) -> Option<&dyn Connection> {
+        (self.0 == "a").then_some(self)
+    }
+}
+
+impl Connection for Fake {
+    fn status(&self, _account: &Account) -> ConnectionStatus {
+        ConnectionStatus {
+            state: "disconnected",
+            detail: String::new(),
+        }
+    }
+    fn plan(&self, account: &Account) -> Plan {
+        Plan {
+            file: format!("{}/{}", account.data_dir.display(), account.key),
+            adds: "{}".into(),
+            backup: "backup".into(),
+        }
+    }
+    fn connect(&self, _account: &Account) -> Result<(), String> {
+        Ok(())
+    }
+    fn disconnect(&self, _account: &Account) -> Result<(), String> {
+        Ok(())
     }
 }
 
@@ -117,4 +142,58 @@ fn the_state_has_a_welcome_only_until_the_onboarding_is_finished() {
     assert_eq!(later["thresholds"], json!([80, 95]));
     assert_eq!(later["updates"]["version"], "1.2.3");
     assert_eq!(later["updates"]["enabled"], false);
+}
+
+#[test]
+fn only_a_card_on_the_list_whose_tool_has_a_connection_can_be_connected() {
+    let settings = settings(json!([card("a", "a"), card("b", "b"), card("new", "new")]));
+    let bridge = |key: Value| window::bridge(&settings, &PROVIDERS, Path::new("/data"), &key);
+
+    let consent = bridge(json!("a")).ok().unwrap().consent();
+    assert_eq!(consent.message, "Connect a?");
+    assert!(consent.detail.contains("\n/data/a\n"));
+    for key in [
+        json!("b"),
+        json!("new"),
+        json!("nope"),
+        json!(["a"]),
+        json!(5),
+        Value::Null,
+    ] {
+        let error = bridge(key.clone()).err();
+        assert_eq!(error, Some("This card has nothing to connect"), "{key}");
+    }
+}
+
+#[test]
+fn a_tool_without_a_link_says_so() {
+    let settings = settings(json!([card("a", "a")]));
+    let bridge = window::bridge(&settings, &PROVIDERS, Path::new("/data"), &json!("a"));
+    assert_eq!(
+        bridge.ok().unwrap().link(),
+        Err("This card has nothing to link".into())
+    );
+}
+
+/// The user agrees to one change; another folder is another change.
+#[test]
+fn a_card_with_another_folder_is_not_the_same_account() {
+    let bridge = |card: Value| {
+        let settings = settings(json!([card]));
+        window::bridge(&settings, &PROVIDERS, Path::new("/data"), &json!("a-1"))
+            .ok()
+            .unwrap()
+    };
+    let mut work = card("a-1", "a");
+    work["options"] = json!({ "home": "/work" });
+    let mut renamed = work.clone();
+    renamed["label"] = json!("Office");
+    renamed["enabled"] = json!(false);
+    let mut moved = work.clone();
+    moved["options"] = json!({ "home": "/other" });
+
+    let before = bridge(work);
+    assert!(before.is_added_account());
+    assert!(before.same_account(&bridge(renamed)));
+    assert!(!before.same_account(&bridge(moved)));
 }

@@ -1,0 +1,828 @@
+{
+  "script": "param([string]$Out, [switch]$PassThrough)\n$ErrorActionPreference = 'Stop'\n$bytes = [byte[]]@()\ntry {\n  $buffer = New-Object IO.MemoryStream\n  [Console]::OpenStandardInput().CopyTo($buffer)\n  $bytes = $buffer.ToArray()\n} catch {}\n$summary = ''\ntry {\n  $data = [Text.Encoding]::UTF8.GetString($bytes).TrimStart([char]0xFEFF) | ConvertFrom-Json\n  $limits = $data.rate_limits\n  if ($limits) {\n    $payload = @{ captured_at = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds(); rate_limits = $limits }\n    $tmp = \"$Out.$PID.tmp\"\n    [IO.File]::WriteAllText($tmp, ($payload | ConvertTo-Json -Depth 6 -Compress))\n    Move-Item -Force $tmp $Out\n    $parts = @()\n    if ($limits.five_hour) { $parts += \"5h $([math]::Round($limits.five_hour.used_percentage))%\" }\n    if ($limits.seven_day) { $parts += \"7d $([math]::Round($limits.seven_day.used_percentage))%\" }\n    $summary = $parts -join ' | '\n  }\n} catch {}\nif ($PassThrough) {\n  try {\n    $stdout = [Console]::OpenStandardOutput()\n    $stdout.Write($bytes, 0, $bytes.Length)\n    $stdout.Flush()\n  } catch {}\n} elseif ($summary) {\n  Write-Output $summary\n}\nexit 0\n",
+  "results": {
+    "no settings file yet": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  }\n}\n",
+        null
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "an empty object": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  }\n}\n",
+        "{}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "white space only between the braces": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  }\n}\n",
+        " {\n\n}\n"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "keys that are not in alphabetical order, indented by four": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n    \"model\": \"example\",\n    \"env\": {\n        \"B\": \"1\",\n        \"A\": \"2\"\n    },\n    \"permissions\": {\n        \"deny\": [],\n        \"allow\": [\n            \"Read\",\n            \"Bash(ls:*)\"\n        ]\n    },\n    \"alwaysThinkingEnabled\": true,\n    \"cleanupPeriodDays\": 30,\n    \"statusLine\": {\n        \"type\": \"command\",\n        \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n    }\n}\n",
+        "{\n    \"model\": \"example\",\n    \"env\": {\n        \"B\": \"1\",\n        \"A\": \"2\"\n    },\n    \"permissions\": {\n        \"deny\": [],\n        \"allow\": [\n            \"Read\",\n            \"Bash(ls:*)\"\n        ]\n    },\n    \"alwaysThinkingEnabled\": true,\n    \"cleanupPeriodDays\": 30\n}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n    \"model\": \"example\",\n    \"env\": {\n        \"B\": \"1\",\n        \"A\": \"2\"\n    },\n    \"permissions\": {\n        \"deny\": [],\n        \"allow\": [\n            \"Read\",\n            \"Bash(ls:*)\"\n        ]\n    },\n    \"alwaysThinkingEnabled\": true,\n    \"cleanupPeriodDays\": 30\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "indented by two, with a new line at the end": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"z\": 1,\n  \"a\": [\n    1,\n    [\n      2,\n      {\n        \"c\": null\n      }\n    ],\n    {}\n  ],\n  \"hooks\": {\n    \"Stop\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"x\"\n          }\n        ]\n      }\n    ]\n  },\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  }\n}\n",
+        "{\n  \"z\": 1,\n  \"a\": [\n    1,\n    [\n      2,\n      {\n        \"c\": null\n      }\n    ],\n    {}\n  ],\n  \"hooks\": {\n    \"Stop\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"x\"\n          }\n        ]\n      }\n    ]\n  }\n}\n"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n  \"z\": 1,\n  \"a\": [\n    1,\n    [\n      2,\n      {\n        \"c\": null\n      }\n    ],\n    {}\n  ],\n  \"hooks\": {\n    \"Stop\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"x\"\n          }\n        ]\n      }\n    ]\n  }\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "indented by tabs": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n\t\"model\": \"example\",\n\t\"permissions\": {\n\t\t\"allow\": [\n\t\t\t\"Read\"\n\t\t]\n\t},\n\t\"statusLine\": {\n\t\t\"type\": \"command\",\n\t\t\"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n\t}\n}\n",
+        "{\n\t\"model\": \"example\",\n\t\"permissions\": {\n\t\t\"allow\": [\n\t\t\t\"Read\"\n\t\t]\n\t}\n}\n"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n\t\"model\": \"example\",\n\t\"permissions\": {\n\t\t\"allow\": [\n\t\t\t\"Read\"\n\t\t]\n\t}\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "indented by a tab and a space": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n\t \"model\": \"example\",\n\t \"permissions\": {\n\t \t \"allow\": [\n\t \t \t \"Read\"\n\t \t ]\n\t },\n\t \"statusLine\": {\n\t \t \"type\": \"command\",\n\t \t \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n\t }\n}\n",
+        "{\n\t \"model\": \"example\",\n\t \"permissions\": {\n\t \t \"allow\": [\n\t \t \t \"Read\"\n\t \t ]\n\t }\n}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n\t \"model\": \"example\",\n\t \"permissions\": {\n\t \t \"allow\": [\n\t \t \t \"Read\"\n\t \t ]\n\t }\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "indented by one space": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n \"model\": \"example\",\n \"permissions\": {\n  \"allow\": [\n   \"Read\"\n  ]\n },\n \"statusLine\": {\n  \"type\": \"command\",\n  \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n }\n}\n",
+        "{\n \"model\": \"example\",\n \"permissions\": {\n  \"allow\": [\n   \"Read\"\n  ]\n }\n}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n \"model\": \"example\",\n \"permissions\": {\n  \"allow\": [\n   \"Read\"\n  ]\n }\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "indented by twelve spaces, of which JSON.stringify keeps ten": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n          \"model\": \"example\",\n          \"a\": [\n                    \"b\"\n          ],\n          \"statusLine\": {\n                    \"type\": \"command\",\n                    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n          }\n}\n",
+        "{\n            \"model\": \"example\",\n            \"a\": [\"b\"]\n}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n          \"model\": \"example\",\n          \"a\": [\n                    \"b\"\n          ]\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "on one line": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"model\": \"example\",\n  \"permissions\": {\n    \"allow\": [\n      \"Read\"\n    ]\n  },\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  }\n}\n",
+        "{\"model\":\"example\",\"permissions\":{\"allow\":[\"Read\"]}}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n  \"model\": \"example\",\n  \"permissions\": {\n    \"allow\": [\n      \"Read\"\n    ]\n  }\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "the first indented key is a deeper one": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n      \"a\": {\n            \"b\": 1\n      },\n      \"c\": 2,\n      \"statusLine\": {\n            \"type\": \"command\",\n            \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n      }\n}\n",
+        "{ \"a\": {\n      \"b\": 1\n  },\n  \"c\": 2 }"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n      \"a\": {\n            \"b\": 1\n      },\n      \"c\": 2\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "an indented value that is not a text comes first": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n   \"a\": [\n      1,\n      \"b\"\n   ],\n   \"statusLine\": {\n      \"type\": \"command\",\n      \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n   }\n}\n",
+        "{ \"a\": [\n      1,\n   \"b\"\n  ]}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n   \"a\": [\n      1,\n      \"b\"\n   ]\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "Windows line endings": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n   \"model\": \"example\",\n   \"a\": {\n      \"b\": 1\n   },\n   \"statusLine\": {\n      \"type\": \"command\",\n      \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n   }\n}\n",
+        "{\r\n   \"model\": \"example\",\r\n   \"a\": {\r\n      \"b\": 1\r\n   }\r\n}\r\n"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n   \"model\": \"example\",\n   \"a\": {\n      \"b\": 1\n   }\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "a byte order mark": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n   \"model\": \"example\",\n   \"statusLine\": {\n      \"type\": \"command\",\n      \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n   }\n}\n",
+        "﻿{\n   \"model\": \"example\"\n}\n"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n   \"model\": \"example\"\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "text that is not ASCII, and escapes": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"über\": \"项目 项目 😀 😀\",\n  \"é\": \"a/b \\\\ \\\" \\b\\f\\n\\r\\t \\u0000 \\u001f      <&>\",\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  }\n}\n",
+        "{\n  \"\\u00fcber\": \"\\u9879\\u76ee 项目 \\ud83d\\ude00 😀\",\n  \"é\": \"a\\/b \\\\ \\\" \\b\\f\\n\\r\\t \\u0000 \\u001F \\u007f \\u2028   <&>\"\n}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n  \"über\": \"项目 项目 😀 😀\",\n  \"é\": \"a/b \\\\ \\\" \\b\\f\\n\\r\\t \\u0000 \\u001f      <&>\"\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "numbers": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"a\": [\n    1,\n    1.5,\n    0,\n    0,\n    0,\n    0,\n    1000,\n    1000,\n    1.2,\n    100,\n    -7,\n    0.1,\n    30,\n    5e-324\n  ],\n  \"b\": [\n    9007199254740991,\n    9007199254740992,\n    -9007199254740992,\n    100000000000000000000,\n    1.23e+21,\n    1e+21,\n    1.5e+300,\n    1.7976931348623157e+308\n  ],\n  \"c\": [\n    0.000001,\n    1e-7,\n    1.25e-7,\n    123.456,\n    0.30000000000000004,\n    1.1e+21,\n    100000000000000000000\n  ],\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  }\n}\n",
+        "{\n  \"a\": [1.0, 1.50, -0, -0.0, 0.0, 0e5, 1e3, 1E+3, 12e-1, 100, -7, 0.1, 30, 5e-324],\n  \"b\": [9007199254740991, 9007199254740992, -9007199254740992, 1e20, 123e19, 1e21, 1.5e300, 1.7976931348623157e308],\n  \"c\": [0.000001, 0.0000001, 1.25e-7, 123.456, 0.30000000000000004, 1100000000000000000000, 100000000000000000000]\n}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n  \"a\": [\n    1,\n    1.5,\n    0,\n    0,\n    0,\n    0,\n    1000,\n    1000,\n    1.2,\n    100,\n    -7,\n    0.1,\n    30,\n    5e-324\n  ],\n  \"b\": [\n    9007199254740991,\n    9007199254740992,\n    -9007199254740992,\n    100000000000000000000,\n    1.23e+21,\n    1e+21,\n    1.5e+300,\n    1.7976931348623157e+308\n  ],\n  \"c\": [\n    0.000001,\n    1e-7,\n    1.25e-7,\n    123.456,\n    0.30000000000000004,\n    1.1e+21,\n    100000000000000000000\n  ]\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "the same key twice": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"a\": 2,\n  \"b\": {\n    \"x\": 3,\n    \"y\": 2\n  },\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  },\n  \"c\": 3\n}\n",
+        "{ \"a\": 1, \"b\": { \"x\": 1, \"y\": 2, \"x\": 3 }, \"a\": 2, \"status\\u004cine\": null, \"c\": 3 }"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n  \"a\": 2,\n  \"b\": {\n    \"x\": 3,\n    \"y\": 2\n  },\n  \"c\": 3\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "an empty status line in the middle": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"model\": \"example\",\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  },\n  \"env\": {}\n}\n",
+        "{\n  \"model\": \"example\",\n  \"statusLine\": null,\n  \"env\": {}\n}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n  \"model\": \"example\",\n  \"env\": {}\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "a status line that is false": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  },\n  \"env\": {}\n}\n",
+        "{\n  \"statusLine\": false,\n  \"env\": {}\n}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n  \"env\": {}\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "a status line that is zero": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  },\n  \"env\": {}\n}\n",
+        "{ \"statusLine\": 0.0, \"env\": {} }"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n  \"env\": {}\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "the status line of an older install in the middle": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"model\": \"example\",\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  },\n  \"env\": {\n    \"A\": \"1\"\n  },\n  \"theme\": \"dark\"\n}\n",
+        "{\n  \"model\": \"example\",\n  \"statusLine\": {\n    \"padding\": 0,\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"C:/Old Place/Token Huddle/bridge/token-huddle-statusline.ps1\\\" \\\"C:/Old Place/Token Huddle/bridge/claude-claude.json\\\"\"\n  },\n  \"env\": {\n    \"A\": \"1\"\n  },\n  \"theme\": \"dark\"\n}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n  \"model\": \"example\",\n  \"env\": {\n    \"A\": \"1\"\n  },\n  \"theme\": \"dark\"\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "already connected": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "connected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"zoom\": 1,\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  },\n  \"model\": \"example\"\n}\n",
+        "{\n  \"zoom\": 1,\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  },\n  \"model\": \"example\"\n}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n  \"zoom\": 1,\n  \"model\": \"example\"\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "connected to another card": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\"\"\n  },\n  \"model\": \"example\"\n}\n",
+        "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude-abc123.json\\\"\"\n  },\n  \"model\": \"example\"\n}"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n  \"model\": \"example\"\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "a second account": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude-abc123.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "disconnected",
+      "connect": null,
+      "connected": [
+        "connected",
+        "{\n  \"model\": \"example\",\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude-abc123.json\\\"\"\n  }\n}\n",
+        "{\n  \"model\": \"example\"\n}\n"
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "disconnected",
+        "{\n  \"model\": \"example\"\n}\n"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude-abc123.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "own status line": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "conflict",
+      "connect": "You already have your own status line. Token Huddle will not replace it: put Token Huddle's prefix in front of its command, and both will run.",
+      "connected": [
+        "conflict",
+        "{\"z\":1.0,\"statusLine\":{\"type\":\"command\",\"command\":\"~/.claude/my-statusline.sh\"},\"a\":2}",
+        null
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "conflict",
+        "{\"z\":1.0,\"statusLine\":{\"type\":\"command\",\"command\":\"~/.claude/my-statusline.sh\"},\"a\":2}"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "own status line without a command": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "conflict",
+      "connect": "You already have your own status line. Token Huddle will not replace it: put Token Huddle's prefix in front of its command, and both will run.",
+      "connected": [
+        "conflict",
+        "{\"statusLine\":{\"type\":\"command\"}}",
+        null
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "conflict",
+        "{\"statusLine\":{\"type\":\"command\"}}"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "a status line that is a text": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "conflict",
+      "connect": "You already have your own status line. Token Huddle will not replace it: put Token Huddle's prefix in front of its command, and both will run.",
+      "connected": [
+        "conflict",
+        "{\"statusLine\":\"mine\"}",
+        null
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "conflict",
+        "{\"statusLine\":\"mine\"}"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "own status line with a command that is a list": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "conflict",
+      "connect": "You already have your own status line. Token Huddle will not replace it: put Token Huddle's prefix in front of its command, and both will run.",
+      "connected": [
+        "conflict",
+        "{\"statusLine\":{\"command\":[\"x\"]}}",
+        null
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "conflict",
+        "{\"statusLine\":{\"command\":[\"x\"]}}"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "linked to this card": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "linked",
+      "connect": "Claude Code already reaches this card through your own status line.",
+      "connected": [
+        "linked",
+        "{\"statusLine\":{\"type\":\"command\",\"command\":\"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\" -PassThrough | bash ~/.claude/my-line.sh\"},\"a\":1}",
+        null
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "linked",
+        "{\"statusLine\":{\"type\":\"command\",\"command\":\"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\" -PassThrough | bash ~/.claude/my-line.sh\"},\"a\":1}"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "linked to another card": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "conflict",
+      "connect": "Your status line is linked to a different Token Huddle card. Copy this card's prefix to link this one instead.",
+      "connected": [
+        "conflict",
+        "{\"statusLine\":{\"type\":\"command\",\"command\":\"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude-abc123.json\\\" -PassThrough | bash my-line.sh\"}}",
+        null
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "conflict",
+        "{\"statusLine\":{\"type\":\"command\",\"command\":\"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude-abc123.json\\\" -PassThrough | bash my-line.sh\"}}"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "the script without the switch in a command of the user": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "conflict",
+      "connect": "You already have your own status line. Token Huddle will not replace it: put Token Huddle's prefix in front of its command, and both will run.",
+      "connected": [
+        "conflict",
+        "{\"statusLine\":{\"type\":\"command\",\"command\":\"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\" | bash my-line.sh\"}}",
+        null
+      ],
+      "disconnect": null,
+      "disconnected": [
+        "conflict",
+        "{\"statusLine\":{\"type\":\"command\",\"command\":\"powershell -NoProfile -ExecutionPolicy Bypass -File \\\"{data}/token-huddle-statusline.ps1\\\" \\\"{data}/claude-claude.json\\\" | bash my-line.sh\"}}"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "not JSON": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "error",
+      "connect": "Claude Code settings.json could not be read. Check it is valid JSON, then try again.",
+      "connected": [
+        "error",
+        "{ \"model\": \"example\", // comment\n}",
+        null
+      ],
+      "disconnected": [
+        "error",
+        "{ \"model\": \"example\", // comment\n}"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "a comma at the end": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "error",
+      "connect": "Claude Code settings.json could not be read. Check it is valid JSON, then try again.",
+      "connected": [
+        "error",
+        "{ \"model\": \"example\", }",
+        null
+      ],
+      "disconnected": [
+        "error",
+        "{ \"model\": \"example\", }"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "a list": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "error",
+      "connect": "Claude Code settings.json could not be read. Check it is valid JSON, then try again.",
+      "connected": [
+        "error",
+        "[\"statusLine\"]",
+        null
+      ],
+      "disconnected": [
+        "error",
+        "[\"statusLine\"]"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "null": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "error",
+      "connect": "Claude Code settings.json could not be read. Check it is valid JSON, then try again.",
+      "connected": [
+        "error",
+        "null",
+        null
+      ],
+      "disconnected": [
+        "error",
+        "null"
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    },
+    "an empty file": {
+      "plan": {
+        "file": "{root}/home/settings.json",
+        "adds": "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -ExecutionPolicy Bypass -File /\"{data}/token-huddle-statusline.ps1/\" /\"{data}/claude-claude.json/\"\"\n  }\n}",
+        "backup": "{root}/home/settings.json.token-huddle-backup"
+      },
+      "before": "error",
+      "connect": "Claude Code settings.json could not be read. Check it is valid JSON, then try again.",
+      "connected": [
+        "error",
+        "",
+        null
+      ],
+      "disconnected": [
+        "error",
+        ""
+      ],
+      "link": {
+        "prefix": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\" -PassThrough | ",
+        "file": "{root}/home/settings.json"
+      }
+    }
+  }
+}

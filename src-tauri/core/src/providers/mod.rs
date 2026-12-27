@@ -39,6 +39,7 @@ use serde_json::{Map, Value};
 
 pub mod claude;
 mod claude_sessions;
+mod claude_settings;
 pub mod codex;
 pub mod opencode;
 pub mod util;
@@ -74,9 +75,37 @@ pub trait Provider: Send + Sync {
     }
 }
 
-/// The link to a tool's own settings. Connect, Disconnect and link come with #24.
+/// The link to a tool's own settings. An error is the text to show to the user.
 pub trait Connection {
     fn status(&self, account: &Account) -> ConnectionStatus;
+    /// What `connect` will do, to show to the user before they agree.
+    fn plan(&self, account: &Account) -> Plan;
+    fn connect(&self, account: &Account) -> Result<(), String>;
+    /// Removes only what `connect` added, and what the tool has handed over.
+    fn disconnect(&self, account: &Account) -> Result<(), String>;
+    /// For a user whose own settings are in the way: changes nothing of the
+    /// tool's, and returns what the user can add to them.
+    fn link(&self, _account: &Account) -> Result<Link, String> {
+        Err("This card has nothing to link".into())
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Plan {
+    /// The settings file of the tool.
+    pub file: String,
+    /// The settings that are added to it, as JSON with an indent of 2.
+    pub adds: String,
+    /// Where a copy of the current file is kept.
+    pub backup: String,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Link {
+    /// Goes in front of the user's own command.
+    pub prefix: String,
+    /// The settings file with that command.
+    pub file: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
