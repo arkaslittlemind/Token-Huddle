@@ -1,0 +1,601 @@
+{
+  "two accounts, one connected and one linked": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "ok",
+      "source": "local",
+      "via": "Claude Code session files",
+      "plan": "",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": 1794916740000,
+      "quotaState": "ok",
+      "message": "Recorded tokens, including cache reads and writes",
+      "windows": [
+        {
+          "id": "five_hour",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 23.5,
+          "resetsAt": 1794924000000,
+          "rolledOver": false
+        },
+        {
+          "id": "seven_day",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 41.2,
+          "resetsAt": 1795176800000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [
+        {
+          "label": "Today",
+          "value": "2.3k"
+        },
+        {
+          "label": "7 days",
+          "value": "101k"
+        },
+        {
+          "label": "30 days",
+          "value": "2.3M"
+        }
+      ],
+      "spark": []
+    },
+    {
+      "key": "claude-abc123",
+      "id": "claude",
+      "name": "Claude Code · Work",
+      "accent": "#caf0f8",
+      "state": "ok",
+      "source": "local",
+      "via": "Claude Code session files",
+      "plan": "",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": 1794913200000,
+      "quotaState": "ok",
+      "message": "Recorded tokens, including cache reads and writes",
+      "windows": [
+        {
+          "id": "five_hour",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 0,
+          "resetsAt": null,
+          "rolledOver": true
+        },
+        {
+          "id": "seven_day",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 100,
+          "resetsAt": null,
+          "rolledOver": false
+        }
+      ],
+      "stats": [
+        {
+          "label": "Today",
+          "value": "7"
+        },
+        {
+          "label": "7 days",
+          "value": "7"
+        },
+        {
+          "label": "30 days",
+          "value": "7"
+        }
+      ],
+      "spark": []
+    }
+  ],
+  "nothing recorded and not connected": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "missing",
+      "source": null,
+      "via": "Claude Code status line",
+      "plan": "",
+      "updatedAt": null,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "Not connected yet. Open Settings to connect. No local token records yet. Run a Claude Code turn",
+      "windows": [],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "connected, no reading yet": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "missing",
+      "source": null,
+      "via": "Claude Code status line",
+      "plan": "",
+      "updatedAt": null,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "Connected. Send a message in Claude Code to get the first reading. No local token records yet. Run a Claude Code turn",
+      "windows": [],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "own status line, no reading": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "missing",
+      "source": null,
+      "via": "Claude Code status line",
+      "plan": "",
+      "updatedAt": null,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "You have your own status line. Open Settings to add Token Huddle to it. No local token records yet. Run a Claude Code turn",
+      "windows": [],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "settings that cannot be read": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "stale",
+      "source": "local",
+      "via": "Claude Code status line",
+      "plan": "",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "No longer connected. Reconnect in Settings. No local token records yet. Run a Claude Code turn",
+      "windows": [
+        {
+          "id": "five_hour",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 10,
+          "resetsAt": 1794916860000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "settings that cannot be read and no reading": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "missing",
+      "source": null,
+      "via": "Claude Code status line",
+      "plan": "",
+      "updatedAt": null,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "Claude Code settings.json could not be read. Check it is valid JSON, then try again.. No local token records yet. Run a Claude Code turn",
+      "windows": [],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "disconnected by hand, totals and old limits": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "ok",
+      "source": "local",
+      "via": "Claude Code session files",
+      "plan": "",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": 1794907800000,
+      "quotaState": "stale",
+      "message": "Recorded tokens, including cache reads and writes. No longer connected. Reconnect in Settings",
+      "windows": [
+        {
+          "id": "five_hour",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 64.25,
+          "resetsAt": 1794917400000,
+          "rolledOver": false
+        },
+        {
+          "id": "seven_day",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 12,
+          "resetsAt": 1795006800000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [
+        {
+          "label": "Today",
+          "value": "2.3k"
+        },
+        {
+          "label": "7 days",
+          "value": "2.3k"
+        },
+        {
+          "label": "30 days",
+          "value": "2.3k"
+        }
+      ],
+      "spark": []
+    }
+  ],
+  "limits without totals, broken records": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "ok",
+      "source": "local",
+      "via": "Claude Code status line",
+      "plan": "",
+      "updatedAt": 1794916795000,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "Could not read Claude usage records. Press Refresh",
+      "windows": [
+        {
+          "id": "five_hour",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 5,
+          "resetsAt": 1794917400000,
+          "rolledOver": false
+        }
+      ],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "broken records and nothing else": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "error",
+      "source": null,
+      "via": "Claude Code status line",
+      "plan": "",
+      "updatedAt": null,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "Not connected yet. Open Settings to connect. Could not read Claude usage records. Press Refresh",
+      "windows": [],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "some broken records": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "stale",
+      "source": "local",
+      "via": "Claude Code session files",
+      "plan": "",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": "missing",
+      "message": "Some local records could not be read. Press Refresh. Subscription limits are optional in Settings",
+      "windows": [],
+      "stats": [
+        {
+          "label": "Today",
+          "value": "101k"
+        },
+        {
+          "label": "7 days",
+          "value": "101k"
+        },
+        {
+          "label": "30 days",
+          "value": "101k"
+        }
+      ],
+      "spark": []
+    }
+  ],
+  "projects is not a folder": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "error",
+      "source": null,
+      "via": "Claude Code status line",
+      "plan": "",
+      "updatedAt": null,
+      "quotaUpdatedAt": null,
+      "quotaState": null,
+      "message": "Not connected yet. Open Settings to connect. Could not read Claude session files. Press Refresh",
+      "windows": [],
+      "stats": [],
+      "spark": []
+    }
+  ],
+  "only old activity": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "ok",
+      "source": "local",
+      "via": "Claude Code session files",
+      "plan": "",
+      "updatedAt": 1790856000000,
+      "quotaUpdatedAt": null,
+      "quotaState": "missing",
+      "message": "No activity in the last 30 days. Subscription limits are optional in Settings",
+      "windows": [],
+      "stats": [
+        {
+          "label": "Today",
+          "value": "0"
+        },
+        {
+          "label": "7 days",
+          "value": "0"
+        },
+        {
+          "label": "30 days",
+          "value": "0"
+        }
+      ],
+      "spark": []
+    }
+  ],
+  "only future activity": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "ok",
+      "source": "local",
+      "via": "Claude Code session files",
+      "plan": "",
+      "updatedAt": null,
+      "quotaUpdatedAt": null,
+      "quotaState": "missing",
+      "message": "No activity in the last 30 days. Subscription limits are optional in Settings",
+      "windows": [],
+      "stats": [
+        {
+          "label": "Today",
+          "value": "0"
+        },
+        {
+          "label": "7 days",
+          "value": "0"
+        },
+        {
+          "label": "30 days",
+          "value": "0"
+        }
+      ],
+      "spark": []
+    }
+  ],
+  "the copy in the last file counts when times are equal": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "ok",
+      "source": "local",
+      "via": "Claude Code session files",
+      "plan": "",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": "missing",
+      "message": "Recorded tokens, including cache reads and writes. Subscription limits are optional in Settings",
+      "windows": [],
+      "stats": [
+        {
+          "label": "Today",
+          "value": "1"
+        },
+        {
+          "label": "7 days",
+          "value": "1"
+        },
+        {
+          "label": "30 days",
+          "value": "1"
+        }
+      ],
+      "spark": []
+    }
+  ],
+  "unusual but valid lines": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "ok",
+      "source": "local",
+      "via": "Claude Code session files",
+      "plan": "",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": "missing",
+      "message": "Recorded tokens, including cache reads and writes. Subscription limits are optional in Settings",
+      "windows": [],
+      "stats": [
+        {
+          "label": "Today",
+          "value": "65.4M"
+        },
+        {
+          "label": "7 days",
+          "value": "65.4M"
+        },
+        {
+          "label": "30 days",
+          "value": "65.4M"
+        }
+      ],
+      "spark": []
+    }
+  ],
+  "a byte order mark in the records": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "stale",
+      "source": "local",
+      "via": "Claude Code session files",
+      "plan": "",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": "missing",
+      "message": "Some local records could not be read. Press Refresh. Subscription limits are optional in Settings",
+      "windows": [],
+      "stats": [
+        {
+          "label": "Today",
+          "value": "6"
+        },
+        {
+          "label": "7 days",
+          "value": "6"
+        },
+        {
+          "label": "30 days",
+          "value": "6"
+        }
+      ],
+      "spark": []
+    }
+  ],
+  "counts that are not whole numbers": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "stale",
+      "source": "local",
+      "via": "Claude Code session files",
+      "plan": "",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": "missing",
+      "message": "Some local records could not be read. Press Refresh. Subscription limits are optional in Settings",
+      "windows": [],
+      "stats": [
+        {
+          "label": "Today",
+          "value": "5"
+        },
+        {
+          "label": "7 days",
+          "value": "5"
+        },
+        {
+          "label": "30 days",
+          "value": "5"
+        }
+      ],
+      "spark": []
+    }
+  ],
+  "a snapshot with odd values": [
+    {
+      "key": "claude",
+      "id": "claude",
+      "name": "Claude Code",
+      "accent": "#caf0f8",
+      "state": "ok",
+      "source": "local",
+      "via": "Claude Code session files",
+      "plan": "",
+      "updatedAt": 1794916800000,
+      "quotaUpdatedAt": null,
+      "quotaState": "ok",
+      "message": "Recorded tokens, including cache reads and writes",
+      "windows": [
+        {
+          "id": "five_hour",
+          "label": "Session",
+          "short": "5h",
+          "windowMs": 18000000,
+          "usedPercent": 0,
+          "resetsAt": 0,
+          "rolledOver": false
+        },
+        {
+          "id": "seven_day",
+          "label": "Weekly",
+          "short": "7d",
+          "windowMs": 604800000,
+          "usedPercent": 50,
+          "resetsAt": null,
+          "rolledOver": false
+        }
+      ],
+      "stats": [
+        {
+          "label": "Today",
+          "value": "1"
+        },
+        {
+          "label": "7 days",
+          "value": "1"
+        },
+        {
+          "label": "30 days",
+          "value": "1"
+        }
+      ],
+      "spark": []
+    }
+  ],
+  "a hidden card and an unknown tool": []
+}

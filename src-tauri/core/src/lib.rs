@@ -3,6 +3,7 @@
 
 pub mod appearance;
 pub mod demo;
+pub mod instances;
 pub mod providers;
 pub mod settings;
 pub mod snapshot;

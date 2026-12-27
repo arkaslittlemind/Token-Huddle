@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- A first Tauri build of the widget for the move from Electron in 0.2.0 (`npm run tauri:demo`). It uses the same widget page and the same settings file in `%APPDATA%\Token Huddle`, keeps the settings it does not use yet, and only shows demo cards for now. The Electron app is unchanged.
+- A first Tauri build of the widget for the move from Electron in 0.2.0 (`npm run tauri:demo`). It uses the same widget page and the same settings file in `%APPDATA%\Token Huddle`, and keeps the settings it does not use yet. The Electron app is unchanged.
+- The Tauri build shows your Claude Code card: token totals from the local session records, subscription limits when the status line is connected, and one card per account, read every 60 seconds and on refresh. Codex and OpenCode cards stay in the settings file but are not shown yet.
 
 ### Changed
 
