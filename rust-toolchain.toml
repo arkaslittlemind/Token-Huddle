@@ -1,0 +1,5 @@
+# Pins the Rust toolchain for the Tauri build (src-tauri/), locally and in CI.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

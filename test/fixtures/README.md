@@ -7,6 +7,8 @@ Sample vendor data the provider tests run against. When a vendor changes a forma
 | `codex-rollout.jsonl` | Lines from a Codex session log, including the `rate_limits` snapshot | **Recorded.** Structure copied from a real Codex log (November 2026); ids and token counts replaced. |
 | `codex-app-server.json` | Answer of `codex app-server` to `account/rateLimits/read` | **Recorded** from Codex 0.169.0 (November 2026, Plus plan); account id redacted, reset-credit details removed. |
 | `fake-codex.js` | A stand-in for `codex app-server` that replays the file above | Written for the tests. |
+| `demo-reading.json` | What `src/main/providers/demo.js` returns, for the Rust demo port (`src-tauri/core/tests/demo.rs`) | **Generated** with `Date.now` fixed at `1798000000000`: `node -e "Date.now=()=>1798000000000;console.log(JSON.stringify(require('./src/main/providers/demo').read(),null,2))"`. Regenerate when the demo data changes. |
+| `settings-0.1.4.json` | A settings file as 0.1.4 writes it, plus one field it does not know, for the Rust settings round trip (`src-tauri/core/tests/settings.rs`) | **Written for the tests** in the shape `src/main/main.js` saves; card keys, folders and times invented. |
 | `claude-statusline-input.json` | The JSON Claude Code passes to a status line command | **Recorded** from Claude Code 2.1.325 in a terminal (November 2026). Keys, nesting and value types are real; ids, paths, repository, model, cost, token and usage numbers replaced. |
 
 Never commit real tokens, emails or account ids in a fixture.

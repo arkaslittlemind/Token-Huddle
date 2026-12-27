@@ -17,7 +17,8 @@ jobs:
   verify:
     # Windows, so the PowerShell status line tests run instead of being skipped.
     runs-on: windows-latest
-    timeout-minutes: 15
+    # A cold Tauri compile takes several minutes on its own.
+    timeout-minutes: 30
     env:
       # The tests never start Electron; skip its large binary download.
       ELECTRON_SKIP_BINARY_DOWNLOAD: 1
@@ -32,6 +33,17 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             site/package-lock.json
+      # The Tauri build: the toolchain pinned in rust-toolchain.toml, with rustfmt and clippy.
+      - run: rustup toolchain install
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            src-tauri/target/
+          key: cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'src-tauri/Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-
       - run: npm ci
       # The landing page is its own npm project; Verify builds and tests it too.
       - run: npm ci --prefix site

@@ -32,6 +32,8 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             site/package-lock.json
+      # Verify also checks the Tauri build: the toolchain pinned in rust-toolchain.toml.
+      - run: rustup toolchain install
       - run: npm ci
       # The landing page is its own npm project; Verify builds and tests it too.
       - run: npm ci --prefix site

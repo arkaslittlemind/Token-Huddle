@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-huddle-refresh"
+description = "Enables the huddle_refresh command without any pre-configured scope."
+commands.allow = ["huddle_refresh"]
+
+[[permission]]
+identifier = "deny-huddle-refresh"
+description = "Denies the huddle_refresh command without any pre-configured scope."
+commands.deny = ["huddle_refresh"]
