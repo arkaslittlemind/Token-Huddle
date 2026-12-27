@@ -18,18 +18,28 @@ pub(crate) fn ask<R: Runtime>(
     window: &WebviewWindow<R>,
     consent: &Consent,
 ) -> Result<bool, String> {
+    let owner = window.hwnd().map_err(|error| error.to_string())?.0 as isize;
+    let consent = consent.clone();
+    crate::apartment::run(move || show(owner, &consent)).map_err(|error| error.message())
+}
+
+#[cfg(windows)]
+fn show(owner: isize, consent: &Consent) -> windows::core::Result<bool> {
     use windows::{
-        Win32::UI::Controls::{
-            TASKDIALOG_BUTTON, TASKDIALOGCONFIG, TASKDIALOGCONFIG_0, TD_INFORMATION_ICON,
-            TDCBF_CANCEL_BUTTON, TDF_ALLOW_DIALOG_CANCELLATION, TDF_POSITION_RELATIVE_TO_WINDOW,
-            TDF_SIZE_TO_CONTENT, TDF_USE_COMMAND_LINKS, TaskDialogIndirect,
+        Win32::{
+            Foundation::HWND,
+            UI::Controls::{
+                TASKDIALOG_BUTTON, TASKDIALOGCONFIG, TASKDIALOGCONFIG_0, TD_INFORMATION_ICON,
+                TDCBF_CANCEL_BUTTON, TDF_ALLOW_DIALOG_CANCELLATION,
+                TDF_POSITION_RELATIVE_TO_WINDOW, TDF_SIZE_TO_CONTENT, TDF_USE_COMMAND_LINKS,
+                TaskDialogIndirect,
+            },
         },
         core::{HSTRING, PCWSTR},
     };
 
     const CONNECT: i32 = 100;
 
-    let owner = window.hwnd().map_err(|error| error.to_string())?;
     let connect = HSTRING::from("Connect");
     let buttons = [TASKDIALOG_BUTTON {
         nButtonID: CONNECT,
@@ -40,7 +50,7 @@ pub(crate) fn ask<R: Runtime>(
     let detail = HSTRING::from(&consent.detail);
     let config = TASKDIALOGCONFIG {
         cbSize: size_of::<TASKDIALOGCONFIG>() as u32,
-        hwndParent: owner,
+        hwndParent: HWND(owner as *mut _),
         dwFlags: TDF_SIZE_TO_CONTENT
             | TDF_ALLOW_DIALOG_CANCELLATION
             | TDF_POSITION_RELATIVE_TO_WINDOW
@@ -60,14 +70,7 @@ pub(crate) fn ask<R: Runtime>(
     let mut clicked = 0;
     // SAFETY: the texts and the buttons outlive the call, which returns once
     // the dialog is closed.
-    unsafe { TaskDialogIndirect(&config, Some(&mut clicked), None, None) }
-        .map_err(|error| error.message())?;
+    unsafe { TaskDialogIndirect(&config, Some(&mut clicked), None, None) }?;
     // Esc and the close button count as Cancel.
     Ok(clicked == CONNECT)
-}
-
-/// Only Windows ships.
-#[cfg(not(windows))]
-pub(crate) fn ask<R: Runtime>(_: &WebviewWindow<R>, _: &Consent) -> Result<bool, String> {
-    Err("Connecting works on Windows only for now.".into())
 }

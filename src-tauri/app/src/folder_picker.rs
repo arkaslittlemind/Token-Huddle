@@ -16,11 +16,7 @@ const TITLE: &str = "Choose the folder this account keeps its data in";
 #[cfg(windows)]
 pub(crate) fn pick<R: Runtime>(window: &WebviewWindow<R>) -> Option<String> {
     let owner = window.hwnd().ok()?.0 as isize;
-    // A new thread, because the dialog needs one that is a single-threaded apartment.
-    std::thread::spawn(move || show(owner).ok())
-        .join()
-        .ok()
-        .flatten()
+    crate::apartment::run(move || show(owner)).ok()
 }
 
 #[cfg(windows)]
@@ -28,10 +24,7 @@ fn show(owner: isize) -> windows::core::Result<String> {
     use windows::{
         Win32::{
             Foundation::HWND,
-            System::Com::{
-                CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, COINIT_DISABLE_OLE1DDE,
-                CoCreateInstance, CoInitializeEx, CoTaskMemFree, CoUninitialize,
-            },
+            System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance, CoTaskMemFree},
             UI::Shell::{
                 FOS_FORCEFILESYSTEM, FOS_FORCESHOWHIDDEN, FOS_PICKFOLDERS, FileOpenDialog,
                 IFileOpenDialog, SIGDN_FILESYSPATH,
@@ -40,20 +33,9 @@ fn show(owner: isize) -> windows::core::Result<String> {
         core::HSTRING,
     };
 
-    struct Apartment;
-    impl Drop for Apartment {
-        fn drop(&mut self) {
-            // SAFETY: made only after CoInitializeEx succeeded on this thread.
-            unsafe { CoUninitialize() }
-        }
-    }
-
-    // SAFETY: plain COM calls on this thread's own objects, which are released
-    // before the apartment (declared first, so dropped last). The path is
-    // copied before its memory is freed.
+    // SAFETY: plain COM calls on this thread's own objects, in the apartment
+    // that `pick` made. The path is copied before its memory is freed.
     unsafe {
-        CoInitializeEx(None, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE).ok()?;
-        let _apartment = Apartment;
         let dialog: IFileOpenDialog =
             CoCreateInstance(&FileOpenDialog, None, CLSCTX_INPROC_SERVER)?;
         dialog.SetTitle(&HSTRING::from(TITLE))?;
