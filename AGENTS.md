@@ -98,13 +98,19 @@ directly.
 
 - Run the app: `npm start`
 - Run with sample data: `npm run demo`
+- Tauri build (the 0.2.0 port, spec in GitHub issue 15; lives in `src-tauri/`
+  next to Electron): `npm run tauri:demo` or `npm run tauri:start`. Needs
+  rustup; `rust-toolchain.toml` pins the toolchain. `npm run rust:verify` runs
+  the Rust format check, clippy (`-D warnings`) and `cargo test`;
+  `npm run tauri:icons` draws the git-ignored `src-tauri/app/icons/icon.ico`
+  that Cargo builds need
 - Test: `npm test` (Node's built-in runner, `test/*.test.js`, no network;
   `scripts/test.js` fails the run when the pattern matches no test file. A
   file with zero tests still counts as one test in Node's report)
 - Lint: `npm run lint` (ESLint, `eslint.config.js`)
 - Format: `npm run format` to rewrite, `npm run format:check` to check
   (Prettier, `.prettierrc.json`)
-- Verify: `npm run verify` (lint, format check, tests, then the landing page's
+- Verify: `npm run verify` (lint, format check, tests, `rust:verify`, then the landing page's
   own verify; the one automated gate, also run by `.github/workflows/verify.yml`
   on Windows for pull requests and pushes to `main`)
 - Landing page (`site/`, Astro 7 + TypeScript, its own npm project; needs

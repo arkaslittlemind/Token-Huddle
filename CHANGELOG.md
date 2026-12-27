@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A first Tauri build of the widget for the move from Electron in 0.2.0 (`npm run tauri:demo`). It uses the same widget page and the same settings file in `%APPDATA%\Token Huddle`, keeps the settings it does not use yet, and only shows demo cards for now. The Electron app is unchanged.
+
 ### Changed
 
 - Performance profiling measures each build's memory from outside the app, as the Task Manager "Memory" total of its whole process tree 60 seconds after launch, so different builds compare the same way.
