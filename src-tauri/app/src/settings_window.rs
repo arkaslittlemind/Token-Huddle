@@ -202,10 +202,9 @@ fn failed(error: &str) -> Outcome {
     Err(error).into()
 }
 
-/// Makes a change, saves it, refreshes the widget and reports the result. The
-/// change comes first, before anything is waited for, so quick clicks stay in
-/// order. During another refresh the change is still saved, and that refresh
-/// shows it to this window when it ends.
+/// Makes a change, saves it, refreshes the widget and reports the result.
+/// During another refresh the change is still saved, and that refresh shows it
+/// to this window when it ends.
 async fn change<R: Runtime>(
     app: AppHandle<R>,
     change: impl FnOnce(&mut Settings, &[&dyn Provider]) -> Changed,
