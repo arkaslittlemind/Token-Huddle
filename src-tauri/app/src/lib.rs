@@ -2,6 +2,7 @@
 //! holds almost no logic. src/main/main.js is the Electron original.
 
 mod placement;
+pub mod refresh;
 mod taskbar_theme;
 pub mod tray;
 mod window_events;
@@ -9,11 +10,9 @@ mod window_events;
 use std::{
     path::PathBuf,
     sync::{Mutex, MutexGuard, PoisonError},
-    time::{SystemTime, UNIX_EPOCH},
 };
 
 use huddle_core::{
-    demo,
     desktop::widget_width,
     settings::{self, Settings},
     snapshot::{self, Launch, Snapshot},
@@ -23,6 +22,8 @@ use tauri::{
     AppHandle, Builder, Emitter, Manager, Runtime, State, Theme, WebviewUrl, WebviewWindow,
     WebviewWindowBuilder, WindowEvent, webview::PageLoadEvent,
 };
+
+use refresh::Refresher;
 
 const WIDGET: &str = "widget";
 const START_HEIGHT: i32 = 320;
@@ -54,18 +55,17 @@ fn lock(state: &Shared) -> MutexGuard<'_, Huddle> {
     state.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-fn now_ms() -> i64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_or(0, |d| d.as_millis() as i64)
-}
-
-fn snapshot_of<R: Runtime>(app: &AppHandle<R>, huddle: &Huddle) -> Snapshot {
+/// Takes the `Shared` lock itself, and only after the window call: off the main
+/// thread `theme()` waits for the main thread, which may be waiting for the
+/// lock. Never hold `Shared` across a call to a window or the app.
+fn snapshot_of<R: Runtime>(app: &AppHandle<R>) -> Snapshot {
     // The Windows app mode, which the `system` theme follows.
     let system_dark = app
         .get_webview_window(WIDGET)
         .and_then(|window| window.theme().ok())
         .is_none_or(|theme| theme == Theme::Dark);
+    let state = app.state::<Shared>();
+    let huddle = lock(&state);
     snapshot::snapshot(
         &huddle.settings,
         &huddle.providers,
@@ -76,38 +76,17 @@ fn snapshot_of<R: Runtime>(app: &AppHandle<R>, huddle: &Huddle) -> Snapshot {
 }
 
 fn push<R: Runtime>(app: &AppHandle<R>) {
-    let state = app.state::<Shared>();
-    let snapshot = snapshot_of(app, &lock(&state));
+    let snapshot = snapshot_of(app);
     tray::set_tooltip(app, &snapshot.providers);
     let _ = app.emit_to(WIDGET, "huddle:update", snapshot);
-}
-
-fn refresh<R: Runtime>(app: &AppHandle<R>) {
-    {
-        let state = app.state::<Shared>();
-        let mut huddle = lock(&state);
-        // Until the providers are ported (#20 to #22), only demo mode has cards.
-        huddle.providers = if huddle.launch.demo {
-            demo::read(now_ms())
-        } else {
-            Vec::new()
-        };
-        huddle.ready = true;
-    }
-    push(app);
 }
 
 // ---------------------------------------------------------------- commands
 // Each is an Electron IPC channel with `:` and `-` as `_`; see src/renderer/bridge.js.
 
 #[tauri::command]
-fn huddle_get<R: Runtime>(app: AppHandle<R>, state: State<'_, Shared>) -> Snapshot {
-    snapshot_of(&app, &lock(&state))
-}
-
-#[tauri::command]
-fn huddle_refresh<R: Runtime>(app: AppHandle<R>) {
-    refresh(&app);
+fn huddle_get<R: Runtime>(app: AppHandle<R>) -> Snapshot {
+    snapshot_of(&app)
 }
 
 /// The window is sized to the card; the renderer reports its height.
@@ -156,6 +135,16 @@ pub fn builder<R: Runtime>(
     settings_file: PathBuf,
     launch: Launch,
 ) -> Builder<R> {
+    builder_with(builder, settings_file, launch, Refresher::default())
+}
+
+/// The same with other providers than the real ones, for the tests.
+pub fn builder_with<R: Runtime>(
+    builder: Builder<R>,
+    settings_file: PathBuf,
+    launch: Launch,
+    refresher: Refresher,
+) -> Builder<R> {
     let huddle = Huddle {
         settings: settings::load(&settings_file),
         file: settings_file,
@@ -166,9 +155,10 @@ pub fn builder<R: Runtime>(
     };
     builder
         .manage(Mutex::new(huddle))
+        .manage(refresher)
         .invoke_handler(tauri::generate_handler![
             huddle_get,
-            huddle_refresh,
+            refresh::huddle_refresh,
             huddle_resize,
             huddle_hide,
             huddle_toggle_compact,
@@ -229,7 +219,7 @@ pub fn run() {
         .setup(|app| {
             create_widget(app.handle())?;
             tray::setup(app.handle())?;
-            refresh(app.handle());
+            refresh::start(app.handle(), refresh::EVERY);
             Ok(())
         })
         // The Windows app mode changed: the `system` theme follows it.

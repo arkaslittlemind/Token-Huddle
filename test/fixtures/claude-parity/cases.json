@@ -1,0 +1,592 @@
+[
+  {
+    "name": "two accounts, one connected and one linked",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      },
+      {
+        "key": "claude-abc123",
+        "label": "Work",
+        "home": "two"
+      }
+    ],
+    "files": {
+      "one/settings.json": {
+        "statusLine": {
+          "type": "command",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\""
+        }
+      },
+      "two/settings.json": {
+        "statusLine": {
+          "type": "command",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude-abc123.json\" -PassThrough | bash ~/.claude/my-line.sh"
+        }
+      },
+      "data/claude-claude.json": {
+        "captured_at": 1794916740,
+        "rate_limits": {
+          "five_hour": {
+            "used_percentage": 23.5,
+            "resets_at": 1794924000
+          },
+          "seven_day": {
+            "used_percentage": 41.2,
+            "resets_at": 1795176800
+          }
+        }
+      },
+      "data/claude-claude-abc123.json": {
+        "captured_at": 1794913200,
+        "rate_limits": {
+          "five_hour": {
+            "used_percentage": 91,
+            "resets_at": 1794916799
+          },
+          "seven_day": {
+            "used_percentage": 130
+          }
+        }
+      },
+      "one/projects/p/session.jsonl": [
+        {
+          "type": "user",
+          "message": {
+            "content": "hello"
+          }
+        },
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "a",
+            "usage": {
+              "input_tokens": 1200,
+              "output_tokens": 50
+            }
+          }
+        },
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "a",
+            "usage": {
+              "input_tokens": 1200,
+              "output_tokens": 50
+            }
+          }
+        },
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-15T00:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "b",
+            "usage": {
+              "input_tokens": 98750
+            }
+          }
+        },
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-07T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "c",
+            "usage": {
+              "cache_read_input_tokens": 2150000
+            }
+          }
+        }
+      ],
+      "one/projects/p/session/subagents/agent-1.jsonl": [
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "a",
+            "usage": {
+              "input_tokens": 1200,
+              "output_tokens": 50
+            }
+          }
+        },
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "d",
+            "usage": {
+              "cache_creation_input_tokens": 1000
+            }
+          }
+        }
+      ],
+      "two/projects/q/other.jsonl": [
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "a",
+            "usage": {
+              "input_tokens": 7
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "nothing recorded and not connected",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/settings.json": {}
+    }
+  },
+  {
+    "name": "connected, no reading yet",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/settings.json": {
+        "statusLine": {
+          "type": "command",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\""
+        }
+      }
+    }
+  },
+  {
+    "name": "own status line, no reading",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/settings.json": {
+        "statusLine": {
+          "type": "command",
+          "command": "mine"
+        }
+      }
+    }
+  },
+  {
+    "name": "settings that cannot be read",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/settings.json": "{ // comment\n}",
+      "data/claude-claude.json": {
+        "captured_at": 1794916800,
+        "rate_limits": {
+          "five_hour": {
+            "used_percentage": 10,
+            "resets_at": 1794916860
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "settings that cannot be read and no reading",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/settings.json": "{ // comment\n}"
+    }
+  },
+  {
+    "name": "disconnected by hand, totals and old limits",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/settings.json": {},
+      "data/claude-claude.json": {
+        "captured_at": 1794907800,
+        "rate_limits": {
+          "five_hour": {
+            "used_percentage": 64.25,
+            "resets_at": 1794917400
+          },
+          "seven_day": {
+            "used_percentage": 12,
+            "resets_at": 1795006800
+          }
+        }
+      },
+      "one/projects/p/session.jsonl": [
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "a",
+            "usage": {
+              "input_tokens": 2250
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "limits without totals, broken records",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/settings.json": {
+        "statusLine": {
+          "type": "command",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\""
+        }
+      },
+      "data/claude-claude.json": "\ufeff{\"captured_at\": 1794916795, \"rate_limits\": {\"five_hour\": {\"used_percentage\": 5, \"resets_at\": 1794917400}}}",
+      "one/projects/p/session.jsonl": [
+        "{broken"
+      ]
+    }
+  },
+  {
+    "name": "broken records and nothing else",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/projects/p/session.jsonl": [
+        "{broken"
+      ]
+    }
+  },
+  {
+    "name": "some broken records",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/projects/p/session.jsonl": [
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "a",
+            "usage": {
+              "input_tokens": 100500
+            }
+          }
+        },
+        "{\"type\":\"assist"
+      ]
+    }
+  },
+  {
+    "name": "projects is not a folder",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/projects": "text"
+    }
+  },
+  {
+    "name": "only old activity",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/projects/p/session.jsonl": [
+        {
+          "type": "assistant",
+          "timestamp": "2026-10-01T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "a",
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "only future activity",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/projects/p/session.jsonl": [
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.001Z",
+          "requestId": "r",
+          "message": {
+            "id": "a",
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "the copy in the last file counts when times are equal",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/projects/a/x.jsonl": [
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "m",
+            "usage": {
+              "input_tokens": 1
+            }
+          }
+        }
+      ],
+      "one/projects/a-b/x.jsonl": [
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "m",
+            "usage": {
+              "input_tokens": 20
+            }
+          }
+        }
+      ],
+      "one/projects/B/x.jsonl": [
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "m",
+            "usage": {
+              "input_tokens": 300
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "unusual but valid lines",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/projects/p/session.jsonl": [
+        "{\"type\":\"assistant\",\"timestamp\":\"2026-11-17T12:00:00.000Z\",\"requestId\":\"r\",\"message\":{\"id\":\"dot\",\"usage\":{\"input_tokens\":10.0,\"output_tokens\":1e2}}}",
+        "{\"type\":\"assistant\",\"timestamp\":\"2026-11-17T12:00:00.000Z\",\"message\":{\"id\":\"twice\",\"usage\":{\"input_tokens\":1,\"input_tokens\":2000}}}",
+        "{\"type\":\"assistant\",\"timestamp\":\"2026-11-17T17:30:00.9999+05:30\",\"requestId\":5,\"message\":{\"id\":\"offset\",\"usage\":{\"input_tokens\":30000}}}",
+        "{\"type\":\"assistant\",\"timestamp\":\"2026-11-17T17:30:00+05:30\",\"requestId\":5,\"message\":{\"id\":\"offset\",\"usage\":{\"input_tokens\":30000}}}",
+        "{\"type\":\"assistant\",\"timestamp\":\"2026-11-17T12:00:00Z\",\"requestId\":\"r\",\"message\":{\"id\":\"half\",\"usage\":{\"input_tokens\":400000,\"note\":\"\\ud83d\"},\"content\":[{\"text\":\"cut \\ud83d\"}]}}",
+        "{\"type\":\"assistant\",\"timestamp\":\"2026-11-17T12:00:00Z\",\"requestId\":\"r\",\"message\":{\"id\":\"sep\",\"usage\":{\"input_tokens\":5000000},\"content\":\"a\u2028b\u2029c\"}}\r{\"type\":\"assistant\",\"timestamp\":\"2026-11-17T12:00:00Z\",\"requestId\":\"r\",\"message\":{\"id\":\"cr\",\"usage\":{\"input_tokens\":60000000}}}\r",
+        "   ",
+        "[1]",
+        "\"text\"",
+        "null",
+        "{\"type\":\"assistant\",\"message\":[]}",
+        "{\"type\":[\"assistant\"],\"message\":{\"usage\":5}}"
+      ]
+    }
+  },
+  {
+    "name": "a byte order mark in the records",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/projects/p/session.jsonl": "\ufeff{\"type\": \"assistant\", \"timestamp\": \"2026-11-17T12:00:00.000Z\", \"requestId\": \"r\", \"message\": {\"id\": \"a\", \"usage\": {\"input_tokens\": 5}}}\n{\"type\": \"assistant\", \"timestamp\": \"2026-11-17T12:00:00.000Z\", \"requestId\": \"r\", \"message\": {\"id\": \"b\", \"usage\": {\"input_tokens\": 6}}}"
+    }
+  },
+  {
+    "name": "counts that are not whole numbers",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/projects/p/session.jsonl": [
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "a",
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "b",
+            "usage": {
+              "input_tokens": 1.5
+            }
+          }
+        },
+        "{\"type\":\"assistant\",\"timestamp\":\"2026-11-17T12:00:00Z\",\"message\":{\"id\":\"big\",\"usage\":{\"input_tokens\":1e999}}}",
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "max",
+            "usage": {
+              "input_tokens": 9007199254740991,
+              "output_tokens": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a snapshot with odd values",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/settings.json": {
+        "statusLine": {
+          "type": "command",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{data}/token-huddle-statusline.ps1\" \"{data}/claude-claude.json\""
+        }
+      },
+      "data/claude-claude.json": {
+        "captured_at": 0,
+        "rate_limits": {
+          "five_hour": {
+            "used_percentage": -4,
+            "resets_at": 0
+          },
+          "seven_day": {
+            "used_percentage": 50,
+            "resets_at": "soon"
+          }
+        }
+      },
+      "one/projects/p/session.jsonl": [
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "a",
+            "usage": {
+              "input_tokens": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a hidden card and an unknown tool",
+    "instances": [
+      {
+        "key": "claude",
+        "home": "one",
+        "enabled": false
+      },
+      {
+        "key": "x",
+        "provider": "x",
+        "home": "one"
+      }
+    ],
+    "files": {
+      "one/projects/p/session.jsonl": [
+        {
+          "type": "assistant",
+          "timestamp": "2026-11-17T12:00:00.000Z",
+          "requestId": "r",
+          "message": {
+            "id": "a",
+            "usage": {
+              "input_tokens": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+]

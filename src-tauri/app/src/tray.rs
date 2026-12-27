@@ -151,7 +151,7 @@ pub(crate) fn popup_menu<R: Runtime>(app: &AppHandle<R>) {
 pub fn click<R: Runtime>(app: &AppHandle<R>, id: &str) {
     match id {
         menu::TOGGLE_WIDGET => toggle_widget(app),
-        menu::REFRESH => refresh(app),
+        menu::REFRESH => refresh::spawn(app, true),
         menu::OPEN_SETTINGS => huddle_open_settings(),
         menu::QUIT => app.exit(0),
         _ => change(app, id),
@@ -170,7 +170,7 @@ fn change<R: Runtime>(app: &AppHandle<R>, id: &str) {
     };
     match effect {
         Some(Effect::Push) => push(app),
-        Some(Effect::Refresh) => refresh(app),
+        Some(Effect::Refresh) => refresh::spawn(app, true),
         None => {}
     }
 }
