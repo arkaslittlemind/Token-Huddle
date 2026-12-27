@@ -177,6 +177,9 @@ fn create_widget<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
         .inner_size(width, START_HEIGHT)
         .decorations(false)
         .transparent(true)
+        // Without it, Windows 11 left a white patch in the transparent margin
+        // after the window resized (compact view off and on again).
+        .no_redirection_bitmap(true)
         .shadow(false)
         .resizable(false)
         .maximizable(false)
@@ -186,18 +189,11 @@ fn create_widget<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
         .visible(false)
         .on_page_load(|window, payload| {
             if payload.event() == PageLoadEvent::Finished {
-                show(&window);
+                let _ = window.show();
             }
         })
         .build()?;
     Ok(())
-}
-
-fn show<R: Runtime>(window: &WebviewWindow<R>) {
-    let _ = window.show();
-    // Windows can add a taskbar button when a window it saw hidden is shown,
-    // so the builder's skip_taskbar is applied again once the window is visible.
-    let _ = window.set_skip_taskbar(true);
 }
 
 /// Electron's `userData` folder, so both builds share one settings file.
