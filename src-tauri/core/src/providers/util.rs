@@ -1,0 +1,100 @@
+//! Helpers the providers share. Ported from src/main/providers/util.js.
+
+use serde::Serialize;
+use serde_json::Value;
+
+pub const HOUR: i64 = 60 * 60 * 1000;
+pub const DAY: i64 = 24 * HOUR;
+
+/// The largest whole number JavaScript keeps exact.
+pub const MAX_SAFE_INTEGER: f64 = 9_007_199_254_740_991.0;
+
+/// One usage window of a Reading. Times are ms since the Unix epoch.
+#[derive(Debug, Clone, Default, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Window {
+    pub id: String,
+    pub label: String,
+    pub short: String,
+    pub window_ms: Option<f64>,
+    pub used_percent: f64,
+    pub resets_at: Option<f64>,
+    pub rolled_over: bool,
+}
+
+/// `Math.round`: halves go up, also below zero.
+fn round(n: f64) -> i64 {
+    (n + 0.5).floor() as i64
+}
+
+/// Names a usage window from its length, as (label, short): 5h -> Session, 7d -> Weekly.
+pub fn describe_window(window_ms: Option<f64>) -> (String, String) {
+    let (hour, day) = (HOUR as f64, DAY as f64);
+    let Some(ms) = window_ms.filter(|ms| *ms != 0.0 && !ms.is_nan()) else {
+        return ("Usage".into(), String::new());
+    };
+    let hours = || format!("{}h", round(ms / hour));
+    if ms <= 6.0 * hour {
+        ("Session".into(), hours())
+    } else if (ms - 7.0 * day).abs() < day {
+        ("Weekly".into(), "7d".into())
+    } else if ms < 2.0 * day {
+        ("Daily".into(), hours())
+    } else {
+        let days = round(ms / day);
+        (format!("{days}-day"), format!("{days}d"))
+    }
+}
+
+/// A snapshot taken before a window's reset time says nothing about the new
+/// window. Once the reset has passed, the usage in that window is zero.
+pub fn roll_over(mut windows: Vec<Window>, now: i64) -> Vec<Window> {
+    for window in &mut windows {
+        if window
+            .resets_at
+            .is_some_and(|at| at != 0.0 && at <= now as f64)
+        {
+            window.used_percent = 0.0;
+            window.resets_at = None;
+            window.rolled_over = true;
+        }
+    }
+    windows
+}
+
+pub fn clamp_percent(n: f64) -> f64 {
+    if n.is_nan() { 0.0 } else { n.clamp(0.0, 100.0) }
+}
+
+pub fn compact_number(n: f64) -> String {
+    if n >= 1e9 {
+        format!("{}B", to_fixed(n / 1e9, 1))
+    } else if n >= 1e6 {
+        format!("{}M", to_fixed(n / 1e6, 1))
+    } else if n >= 1e3 {
+        format!("{}k", to_fixed(n / 1e3, if n >= 1e5 { 0 } else { 1 }))
+    } else {
+        round(n).to_string()
+    }
+}
+
+/// `Number.toFixed` for 0 or 1 digits. It rounds an exact half up, where Rust
+/// rounds to even. Such a half is always a multiple of 1/4, and the next float
+/// above it rounds up in both.
+fn to_fixed(n: f64, digits: usize) -> String {
+    let n = if (n * 4.0).fract() == 0.0 {
+        n.next_up()
+    } else {
+        n
+    };
+    format!("{n:.digits$}")
+}
+
+/// A JSON number as JavaScript writes it: whole numbers have no `.0`.
+pub fn number(n: f64) -> Value {
+    if n.fract() == 0.0 && n.abs() <= MAX_SAFE_INTEGER {
+        Value::from(n as i64)
+    } else {
+        Value::from(n)
+    }
+}
