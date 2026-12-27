@@ -12,13 +12,16 @@ use std::{
 };
 
 use huddle_core::{
-    demo,
+    alerts, demo,
     instances::{self, Caches, Pass},
     providers::{PROVIDERS, Provider},
 };
 use tauri::{AppHandle, Manager, Runtime};
 
-use crate::{Shared, lock, push, settings_window};
+use crate::{
+    Shared, lock, push, settings_window,
+    toasts::{self, Toaster},
+};
 
 pub const EVERY: Duration = Duration::from_secs(60);
 
@@ -116,8 +119,18 @@ pub fn refresh<R: Runtime>(app: &AppHandle<R>, force: bool) {
         };
         instances::collect(&found.instances, providers, &mut caches, &pass)
     };
+    let can_alert = !launch.demo && app.try_state::<Toaster>().is_some();
+    let mut due = Vec::new();
     {
         let mut huddle = lock(&state);
+        if can_alert {
+            // Recorded before `caches` is free, so the next refresh never sends it again.
+            let (alerts, changed) = alerts::update(&mut huddle.settings, providers, &readings, now);
+            if changed {
+                huddle.save();
+            }
+            due = alerts;
+        }
         huddle.providers = readings;
         huddle.ready = true;
     }
@@ -126,6 +139,7 @@ pub fn refresh<R: Runtime>(app: &AppHandle<R>, force: bool) {
     // never reaches the widget after a newer one.
     let handle = app.clone();
     let _ = app.run_on_main_thread(move || push(&handle));
+    toasts::show(app, due);
 }
 
 fn now_ms() -> i64 {
