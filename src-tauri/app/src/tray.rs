@@ -14,7 +14,6 @@ use tauri::{
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
 };
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
-use windows_sys::Win32::UI::WindowsAndMessaging::{GetSystemMetrics, SM_CXSMICON};
 
 use crate::{Shared, WIDGET, huddle_open_settings, lock, push, refresh, taskbar_theme};
 
@@ -216,8 +215,7 @@ fn create_tray<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
 
 /// The tray sits on the taskbar, so it follows the taskbar's light or dark theme.
 fn icon() -> Image<'static> {
-    // SAFETY: no arguments to get wrong; 0 on failure, which gives the 16 px image.
-    let large = unsafe { GetSystemMetrics(SM_CXSMICON) } > 16;
+    let large = taskbar_theme::small_icon_size() > 16;
     match (taskbar_theme::is_light(), large) {
         (false, false) => include_image!("icons/tray-dark.png"),
         (false, true) => include_image!("icons/tray-dark@2x.png"),

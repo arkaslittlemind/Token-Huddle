@@ -1,4 +1,5 @@
-//! The light or dark theme of the Windows taskbar, which the tray icon follows.
+//! The light or dark theme of the Windows taskbar, which the tray icon follows,
+//! and the size of its icons.
 //! It is separate from the app theme, and Tauri's theme event follows only that.
 
 use std::ptr;
@@ -9,7 +10,7 @@ use windows_sys::{
         System::Registry::{HKEY_CURRENT_USER, RRF_RT_REG_DWORD, RegGetValueW},
         UI::{
             Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass},
-            WindowsAndMessaging::{WM_NCDESTROY, WM_SETTINGCHANGE},
+            WindowsAndMessaging::{GetSystemMetrics, SM_CXSMICON, WM_NCDESTROY, WM_SETTINGCHANGE},
         },
     },
     core::w,
@@ -37,6 +38,12 @@ pub fn is_light() -> bool {
         )
     };
     status != ERROR_SUCCESS || light != 0
+}
+
+/// The width of a tray icon in pixels: 16 at 100% scaling.
+pub fn small_icon_size() -> i32 {
+    // SAFETY: takes no pointers.
+    unsafe { GetSystemMetrics(SM_CXSMICON) }
 }
 
 /// Calls `on_change` each time Windows announces new theme colours, until the
