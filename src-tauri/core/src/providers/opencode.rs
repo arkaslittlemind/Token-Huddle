@@ -9,6 +9,7 @@ use std::{
     collections::HashMap,
     env,
     path::{Path, PathBuf},
+    time::Duration,
 };
 
 use rusqlite::{Connection, OpenFlags, types::ValueRef};
@@ -175,6 +176,8 @@ fn read_messages(file: &Path, since: i64) -> rusqlite::Result<Vec<Message>> {
     // Without `SQLITE_OPEN_URI`: a `?` or `#` in a folder name is just a name.
     let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX;
     let db = Connection::open_with_flags(file, flags)?;
+    // A refresh never waits for a locked database; rusqlite's default is 5 s per table.
+    db.busy_timeout(Duration::ZERO)?;
     let mut places = HashMap::new();
     let mut messages = Vec::new();
     for (table, is_assistant) in TABLES {

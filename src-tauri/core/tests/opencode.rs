@@ -1,6 +1,10 @@
 //! Ported from test/opencode.test.js.
 
-use std::{fs, path::Path};
+use std::{
+    fs,
+    path::Path,
+    time::{Duration, Instant},
+};
 
 use huddle_core::providers::{Account, Cache, Context, Options, Provider, opencode::OpenCode};
 use rusqlite::{Connection, params};
@@ -524,4 +528,18 @@ fn reads_messages_that_a_running_opencode_has_just_written() {
     assert_eq!(reading["stats"][0]["value"], "7");
     db.v2("later", NOW, &json!({ "tokens": tokens(5, 0) })); // reading left no lock behind
     assert_eq!(db.read()["stats"][0]["value"], "12");
+}
+
+/// As Electron: a refresh never waits for another program.
+#[test]
+fn a_locked_database_reads_as_no_activity_at_once() {
+    let db = Database::new();
+    db.v2("a", NOW, &json!({ "tokens": tokens(7, 0) }));
+    db.exec("begin exclusive");
+    let start = Instant::now();
+    let reading = db.read();
+    assert!(start.elapsed() < Duration::from_secs(2));
+    assert_eq!(reading["state"], "ok");
+    assert_eq!(reading["stats"][2]["value"], "0");
+    assert_eq!(message(&reading), "No activity in the last 30 days");
 }
