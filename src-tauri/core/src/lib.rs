@@ -2,6 +2,9 @@
 //! plain `cargo test`. The `app` crate wires it to windows and events.
 
 pub mod appearance;
+pub mod debounce;
 pub mod demo;
+pub mod desktop;
+pub mod placement;
 pub mod settings;
 pub mod snapshot;

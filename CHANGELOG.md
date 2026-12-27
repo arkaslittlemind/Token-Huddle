@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - A first Tauri build of the widget for the move from Electron in 0.2.0 (`npm run tauri:demo`). It uses the same widget page and the same settings file in `%APPDATA%\Token Huddle`, keeps the settings it does not use yet, and only shows demo cards for now. The Electron app is unchanged.
+- The Tauri build places the widget as Electron does: the saved position or the bottom-right corner, growing upward with its content, edge snapping at the end of a drag, and back into view after a monitor, resolution, scaling or taskbar change.
 
 ### Changed
 
