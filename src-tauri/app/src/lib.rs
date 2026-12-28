@@ -8,6 +8,7 @@ pub mod clipboard;
 pub mod consent;
 pub mod folder_picker;
 pub mod login_item;
+pub mod missing_webview;
 mod placement;
 pub mod refresh;
 pub mod releases;
