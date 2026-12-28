@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The Claude Code card no longer shows two full stops when Claude Code's `settings.json` cannot be read (Electron and Tauri).
 - A profiling run stops with a clear message when the widget is hidden or shown from outside the profiler (the hotkey, the tray menu, the hide button or Win+D), instead of a generic visibility failure or numbers from the wrong state.
 
 ## [0.1.4] - 2026-11-19

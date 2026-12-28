@@ -355,9 +355,12 @@ fn read_limits(context: &Context) -> Limits {
     }
 }
 
-fn join(messages: [&str; 2]) -> String {
-    let said: Vec<&str> = messages.into_iter().filter(|m| !m.is_empty()).collect();
-    said.join(". ")
+/// One text from the messages that are not empty. Some of them already end with a full stop.
+fn join([first, second]: [&str; 2]) -> String {
+    if first.is_empty() || second.is_empty() {
+        return format!("{first}{second}");
+    }
+    format!("{}. {second}", first.strip_suffix('.').unwrap_or(first))
 }
 
 fn read(context: &Context, cache: &mut SessionCache) -> Value {
