@@ -170,16 +170,29 @@ Assert (Wait-ForCard $reset) 'the status line updates the card of the Tauri app'
 Assert (-not $app.HasExited) 'the Tauri app stays open'
 Stop-App $app
 
-Write-Host '--- An old uninstaller that fails'
+Write-Host '--- Handovers that fail'
 Invoke-Setup "$dir\uninstall.exe" '/S /UPDATE'
 Assert (Wait-For 60 { -not (Test-Path $uninstallKey) }) 'the Tauri build is uninstalled'
 Install-Electron
 Set-Login "`"$oldExe`""
 $oldFiles = @(Get-ChildItem $oldDir -Recurse -File).Count
+
 # The old uninstaller would take the new app with it. 2: a setup that stopped itself.
 Invoke-Setup $setup "/S /D=$oldDir\Token Huddle" -exitCode 2
 Assert (-not (Test-Path $uninstallKey)) 'a setup into the folder of 0.1.4 installs nothing'
 Assert (@(Get-ChildItem $oldDir -Recurse -File).Count -eq $oldFiles) 'and leaves 0.1.4 as it is'
+
+$null = New-Item $dir -ItemType Directory -Force
+$null = icacls $dir /deny "${env:USERNAME}:(OI)(CI)(W)"
+Invoke-Setup $downloaded $updaterArguments $oldDir -exitCode 2
+$null = icacls $dir /remove:d $env:USERNAME
+Assert (-not (Get-ProcessIn $dir)) 'a setup that cannot write the new app starts nothing'
+Assert (Test-Path $oldUninstallKey) 'Windows still lists 0.1.4'
+Assert (@(Get-ChildItem $oldDir -Recurse -File).Count -eq $oldFiles) 'its files are all still there'
+Assert ((Get-LoginCommand) -ceq "`"$oldExe`"") 'the login entry still starts it'
+Assert ((Get-Shortcut $shortcut).Target -eq $oldExe) 'the Start menu entry still starts it'
+
+# The old uninstaller fails when a file of 0.1.4 is in use.
 $lock = [IO.File]::Open("$oldDir\resources\app.asar", 'Open', 'Read', 'None')
 Invoke-Setup $downloaded $updaterArguments $oldDir
 $app = Wait-For 30 { Get-ProcessIn $dir | Select-Object -First 1 }
