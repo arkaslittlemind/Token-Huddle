@@ -22,6 +22,10 @@
 ; The handover from 0.1.x, the Electron build. It has its own folder and
 ; uninstall entry, so the new app is installed completely before the old one is
 ; removed: whatever fails on the way, there is always an app that works.
+; A file that cannot be written stops the setup. By default a silent one skips it
+; and goes on, here to the removal of the old app.
+AllowSkipFiles off
+
 ; These names come from electron-builder; test/packaging.test.js checks them.
 !define ELECTRON_GUID "03d69dd4-444d-501f-93fc-56f85b5301e8"
 !define ELECTRON_EXE "Token Huddle.exe"
@@ -96,9 +100,9 @@ Var ElectronOpen
         Abort
       ${EndIf}
       ; Finds the processes by the path of the file, not by their name. Not
-      ; Tauri's CheckIfAppIsRunning: that stops the setup when Windows reports
-      ; an error, which it does for Electron although all its processes ended.
-      ; Whatever is still open then is left to the old uninstaller.
+      ; Tauri's CheckIfAppIsRunning: with it the setup sometimes stopped in the
+      ; handover check although all processes had ended. Whatever is still open
+      ; after this is left to the old uninstaller.
       !insertmacro RestartManager_StartSession $RestartManagerSession
       ${If} $RestartManagerSession != ""
         !insertmacro RestartManager_RegisterFile $RestartManagerSession "$ElectronDir\${ELECTRON_EXE}"
@@ -111,7 +115,9 @@ Var ElectronOpen
 !macroend
 
 !macro NSIS_HOOK_POSTINSTALL
+  ; An antivirus program can remove the new app right after the copy.
   ${If} $ElectronDir != ""
+  ${AndIf} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
     ; Both builds use the same shortcut files. New ones, because the old ones
     ; name 0.1.x as the program that Windows starts for a click on an alert.
     StrCpy $NoShortcutMode ""
