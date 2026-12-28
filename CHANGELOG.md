@@ -31,6 +31,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The Claude Code card no longer shows two full stops when Claude Code's `settings.json` cannot be read (Electron and Tauri).
+- The settings window of the Tauri build has the size and the smallest size of Electron's at every display scaling. It was about 2 DIPs too small at 125 %, and more at higher scalings.
+- Without Microsoft's WebView2 runtime, the Tauri build shows a message that names Token Huddle, says what is missing and links to Microsoft's download page.
 - A profiling run stops with a clear message when the widget is hidden or shown from outside the profiler (the hotkey, the tray menu, the hide button or Win+D), instead of a generic visibility failure or numbers from the wrong state.
 
 ## [0.1.4] - 2026-11-19

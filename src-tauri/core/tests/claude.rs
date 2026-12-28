@@ -123,7 +123,11 @@ impl Dirs {
     }
 
     fn read_at(&self, now: i64) -> Value {
-        self.with_account("claude", "windows", |account| {
+        self.read_on("windows", now)
+    }
+
+    fn read_on(&self, platform: &str, now: i64) -> Value {
+        self.with_account("claude", platform, |account| {
             let context = Context {
                 account,
                 local_only: false,
@@ -365,6 +369,29 @@ fn a_status_line_of_the_user_stays_as_it_is_and_only_the_snapshot_goes() {
         assert_eq!(bridge.files(), ["settings.json"]);
         assert!(!bridge.snapshot_file().exists());
     }
+}
+
+#[test]
+fn a_message_that_ends_with_a_full_stop_does_not_get_a_second_one() {
+    const LOCAL: &str = "No local token records yet. Run a Claude Code turn";
+    let dirs = Dirs::new();
+    assert_eq!(
+        message(&dirs.read()),
+        format!("Not connected yet. Open Settings to connect. {LOCAL}")
+    );
+    assert_eq!(
+        message(&dirs.read_on("macos", NOW)),
+        format!(
+            "Connecting Claude Code works on Windows only for now. Hide this card in Settings if you do not need it. {LOCAL}"
+        )
+    );
+    dirs.settings("{ not json");
+    assert_eq!(
+        message(&dirs.read()),
+        format!(
+            "Claude Code settings.json could not be read. Check it is valid JSON, then try again. {LOCAL}"
+        )
+    );
 }
 
 #[test]

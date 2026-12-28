@@ -26,7 +26,7 @@ struct Home(TempDir);
 impl Home {
     fn new() -> Self {
         let home = Self(tempfile::tempdir().unwrap());
-        for dir in ["Token Huddle/bridge", "claude"] {
+        for dir in ["Token Huddle/bridge", "claude", "no-runtime"] {
             fs::create_dir_all(home.0.path().join(dir)).unwrap();
         }
         home
@@ -59,6 +59,11 @@ impl Home {
             .env("CODEX_HOME", home.join("codex"))
             .env("XDG_DATA_HOME", home.join("opencode"))
             .env("WEBVIEW2_USER_DATA_FOLDER", home.join("webview"))
+            // As on a PC without the WebView2 runtime: an empty folder.
+            .env(
+                "WEBVIEW2_BROWSER_EXECUTABLE_FOLDER",
+                home.join("no-runtime"),
+            )
             .spawn()
             .unwrap()
     }

@@ -316,6 +316,12 @@ async function readLimits({
   return { state: 'missing', via, message: status.detail, windows: [] };
 }
 
+/** One text from the messages that are not empty. Some of them already end with a full stop. */
+function join(messages) {
+  const said = messages.filter(Boolean);
+  return said.map((message, i) => (i < said.length - 1 ? message.replace(/\.$/, '') : message)).join('. ');
+}
+
 async function read(context = {}) {
   const local = await readSessions({ home: claudeHome(context.options), cache: context.cache, now: context.now });
   const limits = await readLimits(context).catch(() => ({
@@ -324,13 +330,9 @@ async function read(context = {}) {
     message: 'Could not read subscription limits. Open Settings',
   }));
   if (!local.stats) {
-    if (limits.windows.length)
-      return { ...limits, message: [limits.message, local.message].filter(Boolean).join('. ') };
-    return {
-      ...limits,
-      state: local.state === 'error' ? 'error' : limits.state,
-      message: `${limits.message}. ${local.message}`,
-    };
+    const message = join([limits.message, local.message]);
+    if (limits.windows.length) return { ...limits, message };
+    return { ...limits, state: local.state === 'error' ? 'error' : limits.state, message };
   }
   return {
     ...local,
@@ -339,9 +341,10 @@ async function read(context = {}) {
     windows: limits.windows,
     quotaUpdatedAt: limits.updatedAt || null,
     quotaState: limits.state,
-    message: [local.message, limits.windows.length ? limits.message : 'Subscription limits are optional in Settings']
-      .filter(Boolean)
-      .join('. '),
+    message: join([
+      local.message,
+      limits.windows.length ? limits.message : 'Subscription limits are optional in Settings',
+    ]),
   };
 }
 

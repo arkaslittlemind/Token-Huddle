@@ -24,7 +24,7 @@ use crate::{
     clipboard::{self, Clipboard},
     consent::{self, ConsentDialog},
     folder_picker::{self, FolderPicker},
-    lock, refresh, system_dark,
+    lock, refresh, settings_frame, system_dark,
     updates::{self, Package},
     webview,
 };
@@ -75,11 +75,11 @@ pub(crate) fn open_on_first_run<R: Runtime>(app: &AppHandle<R>) {
 }
 
 fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
+    let (width, height) = core::SIZE;
     let window = WebviewWindowBuilder::new(app, SETTINGS, WebviewUrl::App("settings.html".into()))
         .title("Token Huddle settings")
-        // Electron's 480 x 700 and 400 x 420 include the frame; these do not.
-        .inner_size(464.0, 661.0)
-        .min_inner_size(384.0, 381.0)
+        // About right; `settings_frame` then sets the size with the frame.
+        .inner_size(f64::from(width), f64::from(height))
         .center()
         .background_color(background(theme(app)))
         .visible(false)
@@ -95,6 +95,8 @@ fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
             }
         })
         .build()?;
+    settings_frame::fit(&window);
+    let _ = window.center();
     let app = app.clone();
     window.on_window_event(move |event| {
         if let WindowEvent::Destroyed = event {

@@ -198,7 +198,7 @@
       "updatedAt": null,
       "quotaUpdatedAt": null,
       "quotaState": null,
-      "message": "Claude Code settings.json could not be read. Check it is valid JSON, then try again.. No local token records yet. Run a Claude Code turn",
+      "message": "Claude Code settings.json could not be read. Check it is valid JSON, then try again. No local token records yet. Run a Claude Code turn",
       "windows": [],
       "stats": [],
       "spark": []
