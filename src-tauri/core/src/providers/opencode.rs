@@ -115,7 +115,9 @@ fn without_numbers(state: State, message: &str) -> Value {
 enum Cell {
     Null,
     Number(f64),
-    /// Rare, and boxed to keep the others small.
+    /// Rare, and behind one thin pointer: a `String` or `Box<str>` here would
+    /// make every number half as large again.
+    #[allow(clippy::box_collection)]
     Text(Box<String>),
 }
 
