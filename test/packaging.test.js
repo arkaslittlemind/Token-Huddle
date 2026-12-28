@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
+const { UUID } = require('builder-util-runtime');
 const { publicKey } = require('../scripts/latest-json');
 const { outputNames, checkInstallerSize } = require('../scripts/tauri-dist');
 
@@ -116,4 +117,29 @@ test('the Tauri uninstaller runs the cleanup after the app is closed, and never 
     )
   );
   assert.ok(read('src-tauri/app/src/main.rs').includes('"--uninstall-cleanup"'), 'main.rs has no cleanup flag');
+});
+
+test('the Tauri installer looks for the Electron install under the names that electron-builder gave it', () => {
+  const define = (name) => hooks.match(new RegExp(`^!define ${name} "(.+)"$`, 'm'))?.[1];
+  // Its namespace for the id of an app without a guid of its own (NsisTarget.js).
+  const namespace = UUID.parse('50e065bc-3134-11e6-9bab-38c9862bdaf3');
+  assert.equal(pkg.build.nsis.guid, undefined);
+  assert.equal(define('ELECTRON_GUID'), UUID.v5(pkg.build.appId, namespace));
+  assert.equal(define('ELECTRON_EXE'), `${pkg.build.productName}.exe`);
+  assert.equal(define('ELECTRON_UNINSTALLER'), `Uninstall ${pkg.build.productName}.exe`);
+});
+
+test('a release of the Tauri build moves 0.1.x, and a pre-release does not', () => {
+  const steps = read('.github/workflows/release.yml').split(/^ {6}- /m);
+  const step = (name) => steps.findIndex((text) => text.startsWith(`name: ${name}\n`));
+  // After the signing, so that the checksum is of the published file.
+  assert.ok(step('Sign the Tauri installer') < step('Updater file for 0.1.x'));
+  assert.match(
+    steps[step('Updater file for 0.1.x')],
+    /if: env\.DIST == 'dist\/tauri'\s+run: node scripts\/latest-yml\.js/
+  );
+  assert.match(
+    steps[step('Draft release')],
+    /if \[\[ "\$TAG" != \*-\* \]\]; then updater\+=\("\$DIST\/latest\.yml"\); fi/
+  );
 });

@@ -185,6 +185,8 @@ From 0.2.0 on, the workflow builds the Tauri packages instead of the Electron on
 - the private key and its password as the GitHub Actions secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, and a backup of both outside GitHub. Without them, installed copies can never update again. Never replace the key pair after a release from 0.2.0 on, for the same reason;
 - the public key as `plugins.updater.pubkey` in `src-tauri/app/tauri.conf.json`. The workflow stops when it does not belong to the private key.
 
+0.1.x installs (Electron) move to the Tauri build with the same "Install update" click. They read `latest.yml`, always from the latest normal release, so every release from 0.2.0 on carries that file too and none may drop it. A pre-release (`v0.2.0-rc.1`) moves nobody: 0.1.x only asks GitHub for the latest release, and the workflow leaves the file out. The installer then takes over from the Electron install ([hooks.nsh](src-tauri/app/windows/hooks.nsh)); `scripts/check-handover.ps1` tests that on GitHub Actions with the published 0.1.4.
+
 Check a download with `Get-FileHash <file> -Algorithm SHA256` against `SHA256SUMS.txt`. A tag with a suffix (`v0.1.0-rc.1`) makes a pre-release that takes its notes from `[Unreleased]`; use it only to test the pipeline. `npm run dist` builds the same two files locally and never uploads anything.
 
 The release workflow also attaches `Token-Huddle-Setup.exe`, a copy of the versioned installer included in the checksums. The landing page uses `/releases/latest/download/Token-Huddle-Setup.exe` so clicking Download starts the installer download even without JavaScript or a successful GitHub API lookup. This requires a public, published stable release.
