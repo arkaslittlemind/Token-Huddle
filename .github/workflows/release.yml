@@ -83,6 +83,11 @@ jobs:
         if: env.DIST == 'dist/tauri'
         run: node scripts/latest-json.js
 
+      # The same installer for the updater of 0.1.x (electron-updater).
+      - name: Updater file for 0.1.x
+        if: env.DIST == 'dist/tauri'
+        run: node scripts/latest-yml.js
+
       # A stable asset name lets the landing page download without an API lookup.
       # Keep the versioned installer for the in-app updater and release selection.
       - name: Direct download alias
@@ -116,6 +121,9 @@ jobs:
             updater=(dist/*.blockmap dist/latest.yml)
           else
             updater=("$DIST/latest.json")
+            # Moves 0.1.x to the Tauri build, so never from a pre-release. Every
+            # later release needs it too: 0.1.x only looks at the latest one.
+            if [[ "$TAG" != *-* ]]; then updater+=("$DIST/latest.yml"); fi
           fi
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
             --title "${TAG#v}" --notes-file notes.md "${flags[@]}" \
