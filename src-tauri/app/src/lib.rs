@@ -134,6 +134,7 @@ fn huddle_resize<R: Runtime>(
     };
     lock(&state).height = height.ceil().clamp(60.0, 1200.0) as i32;
     placement::resize(&window);
+    widget::appear(&window);
 }
 
 #[tauri::command]
