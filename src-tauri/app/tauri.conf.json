@@ -31,5 +31,15 @@
         "installerHooks": "windows/hooks.nsh"
       }
     }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://github.com/arkaslittlemind/token-huddle/releases/latest/download/latest.json"],
+      "pubkey": "PLACEHOLDER: the public key of the release signing key (see README, Releasing)",
+      "requireSignedVersion": true,
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }

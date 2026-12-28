@@ -2,6 +2,14 @@
 use huddle_core::{
     menu::{self, Effect, Item, State},
     settings::Settings,
+    updates::{self, Event, Options},
+};
+
+const INSTALLED: Options = Options {
+    packaged: true,
+    portable: false,
+    demo: false,
+    enabled: true,
 };
 
 fn build(settings: &Settings) -> Vec<Item> {
@@ -10,6 +18,7 @@ fn build(settings: &Settings) -> Vec<Item> {
         widget_visible: true,
         hotkey_ready: true,
         open_at_login: Some(false),
+        update: &updates::present(&updates::State::default(), INSTALLED),
     })
 }
 
@@ -111,6 +120,7 @@ fn a_hotkey_that_another_app_holds_is_named_in_the_first_item() {
         widget_visible: true,
         hotkey_ready: false,
         open_at_login: Some(false),
+        update: &updates::present(&updates::State::default(), INSTALLED),
     });
 
     assert_eq!(
@@ -127,9 +137,42 @@ fn a_hidden_widget_is_offered_to_be_shown() {
         widget_visible: false,
         hotkey_ready: true,
         open_at_login: Some(false),
+        update: &updates::present(&updates::State::default(), INSTALLED),
     });
 
     assert_eq!(outline(&items)[1], "Show widget");
+}
+
+#[test]
+fn an_update_is_offered_after_refresh_now_and_only_an_offer_can_be_clicked() {
+    let settings = Settings::default();
+    let mut state = updates::State::default();
+    for (event, shown) in [
+        (Event::Checking { manual: false }, "Settings…"),
+        (
+            Event::Available {
+                version: "0.2.0".into(),
+            },
+            "Install update 0.2.0",
+        ),
+        (Event::InstallClicked, "Downloading update 0.2.0 (0%) (off)"),
+        (Event::Downloaded, "Restarting to install 0.2.0 (off)"),
+    ] {
+        state = state.reduce(&event);
+        let items = menu::build(State {
+            settings: &settings,
+            widget_visible: true,
+            hotkey_ready: true,
+            open_at_login: Some(false),
+            update: &updates::present(&state, INSTALLED),
+        });
+        assert_eq!(outline(&items)[2..4], ["Refresh now", shown]);
+        if let Item::Action { id, label, .. } = &items[3]
+            && label != "Settings…"
+        {
+            assert_eq!(id, menu::UPDATE);
+        }
+    }
 }
 
 #[test]
@@ -146,6 +189,7 @@ fn start_with_windows_shows_the_login_item() {
             widget_visible: true,
             hotkey_ready: true,
             open_at_login,
+            update: &updates::present(&updates::State::default(), INSTALLED),
         });
 
         assert!(outline(&items).contains(&line.to_owned()), "{line}");
@@ -209,7 +253,7 @@ fn the_switches_turn_their_setting_on_and_off() {
         (
             "Automatically check for updates",
             |s| s.check_updates,
-            Effect::Push,
+            Effect::UpdateChecks,
         ),
     ] {
         let mut settings = Settings::default();

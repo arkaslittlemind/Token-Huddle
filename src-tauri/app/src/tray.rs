@@ -16,7 +16,8 @@ use tauri::{
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
 use crate::{
-    Shared, lock, login_item::LoginItem, push, refresh, settings_window, taskbar_theme, widget,
+    Shared, lock, login_item::LoginItem, push, refresh, settings_window, taskbar_theme, updates,
+    widget,
 };
 
 const TRAY: &str = "tray";
@@ -45,11 +46,13 @@ pub fn menu<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let widget_visible = widget::is_shown(app);
     let hotkey_ready = app.try_state::<HotkeyReady>().is_some_and(|s| s.0);
     let open_at_login = app.try_state::<LoginItem>().map(|item| item.is_on());
+    let update = updates::view(app);
     let items = menu::build(State {
         settings: &lock(&app.state::<Shared>()).settings,
         widget_visible,
         hotkey_ready,
         open_at_login,
+        update: &update,
     });
     let items = native(app, &items)?;
     Menu::with_items(app, &refs(&items))
@@ -117,6 +120,9 @@ pub fn click<R: Runtime>(app: &AppHandle<R>, id: &str) {
     match id {
         menu::TOGGLE_WIDGET => widget::toggle(app),
         menu::REFRESH => refresh::spawn(app, true),
+        menu::UPDATE => {
+            updates::act(app);
+        }
         menu::OPEN_SETTINGS => settings_window::open(app),
         menu::START_WITH_WINDOWS => {
             if let Some(item) = app.try_state::<LoginItem>() {
@@ -141,6 +147,7 @@ fn change<R: Runtime>(app: &AppHandle<R>, id: &str) {
     match effect {
         Some(Effect::Push) => push(app),
         Some(Effect::Refresh) => refresh::spawn(app, true),
+        Some(Effect::UpdateChecks) => updates::switched(app),
         None => {}
     }
 }
@@ -198,5 +205,12 @@ fn icon() -> Image<'static> {
 pub(crate) fn set_tooltip<R: Runtime>(app: &AppHandle<R>, providers: &[Value]) {
     if let Some(tray) = app.tray_by_id(TRAY) {
         let _ = tray.set_tooltip(Some(tooltip(providers)));
+    }
+}
+
+/// Waits for the main thread.
+pub(crate) fn set_visible<R: Runtime>(app: &AppHandle<R>, visible: bool) {
+    if let Some(tray) = app.tray_by_id(TRAY) {
+        let _ = tray.set_visible(visible);
     }
 }

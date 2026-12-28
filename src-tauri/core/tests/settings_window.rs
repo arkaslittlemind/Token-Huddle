@@ -7,6 +7,7 @@ use huddle_core::{
     providers::{Account, Cache, Connection, ConnectionStatus, Context, Options, Plan, Provider},
     settings::Settings,
     settings_window::{self as window, View},
+    updates::{self, Event},
 };
 use serde_json::{Value, json};
 
@@ -127,6 +128,13 @@ fn the_state_has_a_welcome_only_until_the_onboarding_is_finished() {
             providers: &PROVIDERS,
             theme: "dark",
             version: "1.2.3",
+            update: &updates::State::default(),
+            options: updates::Options {
+                packaged: true,
+                portable: false,
+                demo: false,
+                enabled: settings.check_updates,
+            },
         }))
     };
 
@@ -142,6 +150,79 @@ fn the_state_has_a_welcome_only_until_the_onboarding_is_finished() {
     assert_eq!(later["thresholds"], json!([80, 95]));
     assert_eq!(later["updates"]["version"], "1.2.3");
     assert_eq!(later["updates"]["enabled"], false);
+}
+
+/// The page turns the button off without `canCheck`.
+#[test]
+fn a_check_can_be_started_when_none_runs_and_nothing_is_being_installed() {
+    let installed = updates::Options {
+        packaged: true,
+        portable: false,
+        demo: false,
+        enabled: false,
+    };
+    let shown = |update: &updates::State, options: updates::Options| {
+        let state = json!(window::state(&View {
+            settings: &Settings::default(),
+            detected: &BTreeMap::new(),
+            data_dir: Path::new("/data"),
+            providers: &[],
+            theme: "dark",
+            version: "1.2.3",
+            update,
+            options,
+        }));
+        state["updates"].clone()
+    };
+
+    let mut state = updates::State::default();
+    for (event, checking, can_check) in [
+        (Event::Disabled, false, true),
+        (Event::Checking { manual: true }, true, false),
+        (
+            Event::Available {
+                version: "2.0.0".into(),
+            },
+            false,
+            true,
+        ),
+        (Event::InstallClicked, false, false),
+        (Event::Downloaded, false, false),
+        (Event::Error, false, true),
+    ] {
+        state = state.reduce(&event);
+        let updates = shown(&state, installed);
+        assert_eq!(updates["checking"], checking, "{event:?}");
+        assert_eq!(updates["canCheck"], can_check, "{event:?}");
+    }
+    assert_eq!(
+        shown(&state, installed),
+        json!({
+            "version": "1.2.3",
+            "enabled": false,
+            "checking": false,
+            "canCheck": true,
+            "label": "Install update 2.0.0",
+            "clickable": true,
+            "status": "Update failed. Try again from the tray or Settings.",
+            "action": "install",
+        })
+    );
+    for options in [
+        updates::Options {
+            demo: true,
+            ..installed
+        },
+        updates::Options {
+            packaged: false,
+            ..installed
+        },
+    ] {
+        assert_eq!(
+            shown(&updates::State::default(), options)["canCheck"],
+            false
+        );
+    }
 }
 
 #[test]

@@ -24,7 +24,9 @@ use crate::{
     clipboard::{self, Clipboard},
     consent::{self, ConsentDialog},
     folder_picker::{self, FolderPicker},
-    lock, push as push_all, refresh, system_dark, webview,
+    lock, refresh, system_dark,
+    updates::{self, Package},
+    webview,
 };
 
 const SETTINGS: &str = "settings";
@@ -142,13 +144,16 @@ fn theme<R: Runtime>(app: &AppHandle<R>) -> &'static str {
 /// Reads files, so never call it on the main thread.
 fn state<R: Runtime>(app: &AppHandle<R>) -> State {
     let theme = theme(app);
-    let (settings, detected, data_dir) = {
+    let package = app.try_state::<Package>();
+    let (settings, detected, data_dir, update, options) = {
         let state = app.state::<Shared>();
         let huddle = lock(&state);
         (
             huddle.settings.clone(),
             huddle.detected.clone(),
             huddle.data_dir(),
+            huddle.update.clone(),
+            updates::options(package.as_deref(), &huddle),
         )
     };
     core::state(&View {
@@ -158,6 +163,8 @@ fn state<R: Runtime>(app: &AppHandle<R>) -> State {
         providers: &app.state::<refresh::Refresher>().providers,
         theme,
         version: &app.package_info().version.to_string(),
+        update: &update,
+        options,
     })
 }
 
@@ -468,7 +475,7 @@ pub(crate) async fn settings_link<R: Runtime>(window: WebviewWindow<R>, key: Arg
     .await
 }
 
-/// Only the switch, which the tray menu has too. Turning checks on or off comes with #28.
+/// The switch that the tray menu has too.
 #[tauri::command]
 pub(crate) fn settings_set_check_updates<R: Runtime>(app: AppHandle<R>, on: Arg) -> Outcome {
     let Some(Value::Bool(on)) = on else {
@@ -480,20 +487,24 @@ pub(crate) fn settings_set_check_updates<R: Runtime>(app: AppHandle<R>, on: Arg)
         huddle.settings.check_updates = on;
         huddle.save();
     }
-    push_all(&app);
+    updates::switched(&app);
     Ok::<_, String>(()).into()
 }
 
-// The commands below answer that there is nothing to do until their own tickets.
-
 #[tauri::command]
-pub(crate) fn settings_check_updates() -> Outcome {
-    // #28. Electron's answer when it runs from the source.
-    failed("Update checks require the installed or portable app.")
+pub(crate) fn settings_check_updates<R: Runtime>(app: AppHandle<R>) -> Outcome {
+    if updates::check(&app, true) {
+        Ok::<_, String>(()).into()
+    } else {
+        failed("Update checks require the installed or portable app.")
+    }
 }
 
 #[tauri::command]
-pub(crate) fn settings_update_action() -> Outcome {
-    // #28. Electron's answer when no update was found.
-    failed("There is no update to install right now.")
+pub(crate) fn settings_update_action<R: Runtime>(app: AppHandle<R>) -> Outcome {
+    if updates::act(&app) {
+        Ok::<_, String>(()).into()
+    } else {
+        failed("There is no update to install right now.")
+    }
 }

@@ -488,7 +488,15 @@ const SETTINGS_COMMANDS: [&str; 15] = [
     "settings_update_action",
 ];
 
-/// The commands that the page can call are the ones above.
+/// The updater plugin's own commands, which could install without the offer.
+const UPDATER_COMMANDS: [&str; 4] = [
+    "plugin:updater|check",
+    "plugin:updater|download",
+    "plugin:updater|install",
+    "plugin:updater|download_and_install",
+];
+
+/// The commands that the page can call are the first two lists above.
 #[test]
 fn the_bridge_calls_only_known_commands() {
     let bridge = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../src/renderer/bridge.js");
@@ -511,6 +519,8 @@ fn each_window_can_call_only_its_own_commands() {
     for (window, commands) in [
         (&huddle.widget, &SETTINGS_COMMANDS[..]),
         (&settings, &WIDGET_COMMANDS[..]),
+        (&huddle.widget, &UPDATER_COMMANDS[..]),
+        (&settings, &UPDATER_COMMANDS[..]),
     ] {
         for command in commands {
             let error = invoke(window, command, json!({})).unwrap_err();

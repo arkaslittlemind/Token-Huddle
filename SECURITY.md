@@ -11,7 +11,7 @@ Include what you found, how to reproduce it, and the version or commit you teste
 ## What the app touches
 
 - It never reads, stores or sends any tool's login token or credential file.
-- It makes no network calls of its own, with one exception: the installed and portable app check this project's GitHub Releases for a newer version ("Check for updates" turns this off). That request sends no personal data; GitHub sees an ordinary download request. An update is downloaded and installed only when you click, and checked against the SHA-512 in the release's `latest.yml`. Builds are not code-signed; check a download against the release's `SHA256SUMS.txt` (see [docs/code-signing.md](docs/code-signing.md)).
+- It makes no network calls of its own, with one exception: the installed and portable app check this project's GitHub Releases for a newer version ("Check for updates" turns this off). That request sends no personal data; GitHub sees an ordinary download request. An update is downloaded and installed only when you click, and checked against the SHA-512 in the release's `latest.yml`. From 0.2.0 on, it must instead carry this project's signature for exactly that version (`latest.json`). Builds are not code-signed; check a download against the release's `SHA256SUMS.txt` (see [docs/code-signing.md](docs/code-signing.md)).
 - From 0.2.0 on, the installer (not the app) downloads Microsoft's WebView2 runtime from Microsoft when Windows does not have it.
 - For live Codex limits it starts the installed `codex` program and asks it; Codex makes that call with its own login. "Local files only" turns this off.
 - It reads Codex's session logs and OpenCode's database, read only.
