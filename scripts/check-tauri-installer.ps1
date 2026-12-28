@@ -32,7 +32,7 @@ function Invoke-Exe($file, $arguments) {
 # The user turned on "Start with Windows" and connected Claude Code. $loginExe:
 # the copy of Token Huddle that starts with Windows.
 function Set-Connected($loginExe = $exe) {
-  foreach ($key in $runKey, $approvedKey) { if (-not (Test-Path $key)) { $null = New-Item $key } }
+  foreach ($key in $runKey, $approvedKey) { if (-not (Test-Path $key)) { $null = New-Item $key -Force } }
   Set-ItemProperty $runKey -Name $appId -Value "`"$loginExe`""
   Set-ItemProperty $approvedKey -Name $appId -Value ([byte[]](2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)) -Type Binary
   Set-ItemProperty $runKey -Name 'Another program' -Value 'another.exe'
