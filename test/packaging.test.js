@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
+const { AppInfo } = require('app-builder-lib');
 const { UUID } = require('builder-util-runtime');
 const { publicKey } = require('../scripts/latest-json');
 const { outputNames, checkInstallerSize } = require('../scripts/tauri-dist');
@@ -127,6 +128,16 @@ test('the Tauri installer looks for the Electron install under the names that el
   assert.equal(define('ELECTRON_GUID'), UUID.v5(pkg.build.appId, namespace));
   assert.equal(define('ELECTRON_EXE'), `${pkg.build.productName}.exe`);
   assert.equal(define('ELECTRON_UNINSTALLER'), `Uninstall ${pkg.build.productName}.exe`);
+  // The app looks for the same install before it removes the cache of the old updater.
+  assert.ok(
+    read('src-tauri/app/src/updater_cache.rs').includes(`const ELECTRON: &str = "${define('ELECTRON_GUID')}";`)
+  );
+});
+
+test('the Tauri build removes the folder that electron-builder gave the old updater', () => {
+  const { updaterCacheDirName } = new AppInfo({ metadata: pkg, config: pkg.build, projectDir: root }, null);
+  assert.equal(updaterCacheDirName, 'token-huddle-updater');
+  assert.ok(read('src-tauri/core/src/updater_cache.rs').includes(`const FOLDER: &str = "${updaterCacheDirName}";`));
 });
 
 test('a release of the Tauri build moves 0.1.x, and a pre-release does not', () => {
