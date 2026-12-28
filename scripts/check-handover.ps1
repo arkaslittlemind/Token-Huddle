@@ -15,10 +15,13 @@ $otherApp = "$env:RUNNER_TEMP\other\Token Huddle.exe"
 # electron-updater (NsisUpdater.js) starts the setup with these arguments, from
 # this folder, in the working folder of the app. test/latest-yml.test.js checks them.
 $updaterArguments = '--updated /S --force-run'
-$pending = "$env:LOCALAPPDATA\token-huddle-updater\pending"
-$null = New-Item $pending -ItemType Directory -Force
-Copy-Item $setup $pending
-$downloaded = "$pending\$(Split-Path $setup -Leaf)"
+$cache = "$env:LOCALAPPDATA\token-huddle-updater"
+$downloaded = "$cache\pending\$(Split-Path $setup -Leaf)"
+# The Tauri app removes the cache, so each handover needs it again.
+function Save-Download {
+  $null = New-Item (Split-Path $downloaded) -ItemType Directory -Force
+  Copy-Item $setup $downloaded
+}
 
 $oldSetup = "$env:RUNNER_TEMP\electron\Token-Huddle-Setup-0.1.4.exe"
 $null = New-Item (Split-Path $oldSetup) -ItemType Directory -Force
@@ -72,6 +75,28 @@ function Install-Electron {
 function Start-Electron {
   Start-Process $oldExe -WorkingDirectory $oldDir
   Assert (Wait-For 30 { @(Get-ProcessIn $oldDir).Count -ge 3 }) '0.1.4 is open'
+}
+function Stop-Electron {
+  Get-ProcessIn $oldDir | ForEach-Object { Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue }
+  Assert (Wait-For 30 { -not (Get-ProcessIn $oldDir) }) '0.1.4 is closed again'
+}
+function Start-Tauri($file = $exe, $arguments = '--') {
+  $app = Start-Process $file $arguments -WorkingDirectory $env:RUNNER_TEMP -PassThru
+  $null = $app.Handle
+  $app
+}
+# The app looks at the cache right after its start.
+function Assert-CacheStays($what, $file = $exe, $arguments = '--') {
+  $app = Start-Tauri $file $arguments
+  Start-Sleep -Seconds 8
+  Assert (-not $app.HasExited) "the app is open: $what"
+  Assert ((Test-Path "$cache\installer.exe") -and (Test-Path $downloaded)) 'the cache of the old updater is complete'
+  Stop-App $app
+}
+function Set-Link($path, $target) {
+  $link = (New-Object -ComObject WScript.Shell).CreateShortcut($path)
+  $link.TargetPath = $target
+  $link.Save()
 }
 function Assert-HandedOver {
   Assert (Test-Path $exe) "the Tauri app is in $dir"
@@ -137,6 +162,7 @@ Add-Activator $oldExe
 Write-Host '--- The handover, without the restart, so that no app writes to the files'
 $before = Get-UserFiles
 Write-Host $before
+Save-Download
 Invoke-Setup $downloaded '--updated /S' $oldDir
 Assert (-not (Get-ProcessIn $oldDir)) '0.1.4 is closed'
 Assert (-not $other.HasExited) 'the other Token Huddle.exe is still open'
@@ -155,9 +181,13 @@ Assert (Wait-For 60 { -not (Test-Path $uninstallKey) }) 'the Tauri build is unin
 Install-Electron
 Remove-ItemProperty $runKey -Name $appId
 Remove-Item $desktopLink
+Assert (Test-Path "$cache\installer.exe") 'the setup of 0.1.4 left a copy of itself in the cache of the updater'
+Save-Download
 Start-Electron
 
 Write-Host '--- The handover as the updater of 0.1.4 does it'
+# Keeps the setup file in use, as a setup that still runs when the app starts.
+$running = [IO.File]::Open($downloaded, 'Open', 'Read', 'Read')
 Invoke-Setup $downloaded $updaterArguments $oldDir
 Assert-HandedOver
 Assert ($null -eq (Get-LoginCommand)) 'there is still no login entry'
@@ -167,8 +197,21 @@ Assert ($null -ne $app) 'the Tauri app started again'
 $reset += 6 * 3600
 Send-StatusLine 92 $reset
 Assert (Wait-ForCard $reset) 'the status line updates the card of the Tauri app'
+Assert (Wait-For 30 { -not (Test-Path "$cache\installer.exe") }) 'the app removed the old setup from the cache of the updater'
+Assert (Test-Path $downloaded) 'the setup file in use is still there'
 Assert (-not $app.HasExited) 'the Tauri app stays open'
 Stop-App $app
+$running.Close()
+$app = Start-Tauri
+Assert (Wait-For 30 { -not (Test-Path $cache) }) 'the next start removed the rest of the cache'
+Assert (-not $app.HasExited) 'the Tauri app stays open'
+Stop-App $app
+
+Write-Host '--- Other runs of the Tauri build leave a cache alone'
+Save-Download
+Copy-Item $downloaded "$cache\installer.exe"
+Assert-CacheStays 'the demo' $exe '--demo'
+Assert-CacheStays 'the portable build' "$root\dist\tauri\Token-Huddle-$version-portable.exe"
 
 Write-Host '--- Handovers that fail'
 Invoke-Setup "$dir\uninstall.exe" '/S /UPDATE'
@@ -182,6 +225,8 @@ Invoke-Setup $setup "/S /D=$oldDir\Token Huddle" -exitCode 2
 Assert (-not (Test-Path $uninstallKey)) 'a setup into the folder of 0.1.4 installs nothing'
 Assert (@(Get-ChildItem $oldDir -Recurse -File).Count -eq $oldFiles) 'and leaves 0.1.4 as it is'
 
+Save-Download
+Start-Electron
 $null = New-Item $dir -ItemType Directory -Force
 $null = icacls $dir /deny "${env:USERNAME}:(OI)(CI)(W)"
 Invoke-Setup $downloaded $updaterArguments $oldDir -exitCode 2
@@ -191,6 +236,8 @@ Assert (Test-Path $oldUninstallKey) 'Windows still lists 0.1.4'
 Assert (@(Get-ChildItem $oldDir -Recurse -File).Count -eq $oldFiles) 'its files are all still there'
 Assert ((Get-LoginCommand) -ceq "`"$oldExe`"") 'the login entry still starts it'
 Assert ((Get-Shortcut $shortcut).Target -eq $oldExe) 'the Start menu entry still starts it'
+Assert (Wait-For 30 { @(Get-ProcessIn $oldDir).Count -ge 3 }) '0.1.4 is open again'
+Stop-Electron
 
 # The old uninstaller fails when a file of 0.1.4 is in use.
 $lock = [IO.File]::Open("$oldDir\resources\app.asar", 'Open', 'Read', 'None')
@@ -202,13 +249,43 @@ Assert-Shortcuts
 Assert (Test-Path $oldUninstallKey) 'Windows still lists 0.1.4'
 Assert (@(Get-ChildItem $oldDir -Recurse -File).Count -eq $oldFiles) 'its files are all still there'
 Stop-App $app
+Assert-CacheStays 'beside 0.1.4'
 
-Write-Host '--- An update of the Tauri build beside it does not touch 0.1.4'
+Write-Host '--- An update of the Tauri build tries again, and says nothing when that fails too'
+$before = Get-UserFiles
 Invoke-Setup $setup '/P /UPDATE'
-Assert (Test-Path $oldExe) '0.1.4 is still there'
+Assert (Test-Path $oldUninstallKey) 'Windows still lists 0.1.4'
+Assert (@(Get-ChildItem $oldDir -Recurse -File).Count -eq $oldFiles) 'its files are all still there'
+Assert-Shortcuts
 
-Write-Host '--- The next run of the setup finishes the handover'
+Write-Host '--- The next update finishes the handover'
 $lock.Close()
+# As when the user set up 0.1.4 again in between.
+Set-Link $shortcut $oldExe
+Set-Link $desktopLink $oldExe
+Set-Login "`"$oldExe`""
+Invoke-Setup $setup '/P /UPDATE'
+Assert-HandedOver
+Assert ((Get-LoginCommand) -ceq "`"$exe`"") 'the login entry starts the Tauri app'
+Assert ((Get-Shortcut $desktopLink).Target -eq $exe) 'the desktop shortcut starts the Tauri app'
+Assert ((Get-UserFiles) -eq $before) 'settings, bridge files and Claude Code settings are byte for byte the same'
+$reset += 6 * 3600
+Send-StatusLine 20 $reset
+$app = Start-Tauri
+Assert (Wait-For 30 { -not (Test-Path $cache) }) 'the next start removed the cache'
+Stop-App $app
+
+Write-Host '--- An update that finishes it brings back no shortcut that the user removed'
+Install-Electron
+Remove-Item $shortcut, $desktopLink
+Start-Electron
+Invoke-Setup $setup '/P /UPDATE'
+Assert (-not (Test-Path $oldDir)) 'the folder of 0.1.4 is gone'
+Assert (-not (Test-Path $shortcut)) 'there is still no Start menu entry'
+Assert (-not (Test-Path $desktopLink)) 'there is still no desktop shortcut'
+
+Write-Host '--- A setup that the user runs finishes it too'
+Install-Electron
 Invoke-Setup $setup '/P'
 Assert-HandedOver
 Assert ((Get-LoginCommand) -ceq "`"$exe`"") 'the login entry starts the Tauri app'
