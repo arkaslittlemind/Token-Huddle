@@ -119,8 +119,23 @@ Assert-LoginItemOff
 Write-Host '--- Update mode, as the in-app updater installs'
 Set-Connected
 Set-Traps
-Invoke-Exe $setup '/P /UPDATE'
+$update = Start-Process $setup '/P /UPDATE /R /ARGS' -PassThru
+$null = $update.Handle
+# Not Invoke-Exe: its -Wait could also wait for the app that the setup starts.
+Assert ($update.WaitForExit(120000)) 'the update ends within 2 minutes'
+Assert ($update.ExitCode -eq 0) 'the update exits 0'
 Assert (Test-RealApp) 'the update replaced the app'
+$deadline = (Get-Date).AddSeconds(30)
+do {
+  Start-Sleep -Milliseconds 500
+  $app = Get-Process token-huddle -ErrorAction SilentlyContinue | Where-Object Path -eq $exe | Select-Object -First 1
+} until ($app -or (Get-Date) -gt $deadline)
+Assert ($null -ne $app) 'the updated app started again'
+$null = $app.Handle
+Start-Sleep -Seconds 5
+Assert (-not $app.HasExited) 'the updated app stays open'
+Stop-Process -Id $app.Id -Force
+$app.WaitForExit()
 Assert (-not (Test-Uninstalled)) 'the update did not run the uninstaller'
 Assert (-not (Test-Path $env:STARTS_LOG)) 'the update did not run the cleanup'
 Assert-StillConnected
