@@ -20,7 +20,7 @@ $claude = "$env:RUNNER_TEMP\claude"
 
 function Assert($ok, $what) {
   if (-not $ok) { throw "FAILED: $what" }
-  Write-Host "ok - $what"
+  Write-Host "$(Get-Date -Format HH:mm:ss) ok - $what"
 }
 
 # Polls $test until it answers something, for at most $seconds.
