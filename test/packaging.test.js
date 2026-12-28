@@ -55,6 +55,31 @@ test('the Tauri installer is per user and carries the WebView2 bootstrapper', ()
   assert.equal(bundle.windows.webviewInstallMode.type, 'embedBootstrapper');
 });
 
+test('the Tauri build takes updates only from the releases of this project, signed for their version', () => {
+  const { owner, repo } = pkg.build.publish;
+  assert.deepEqual(Object.keys(tauri.plugins), ['updater']);
+  const { pubkey, ...updater } = tauri.plugins.updater;
+  assert.equal(typeof pubkey, 'string');
+  // The whole of it, so that no other server and no "dangerous" option gets in.
+  assert.deepEqual(updater, {
+    endpoints: [`https://github.com/${owner}/${repo}/releases/latest/download/latest.json`],
+    requireSignedVersion: true,
+    windows: { installMode: 'passive' },
+  });
+});
+
+test('no build signs by itself, so none needs the private key', () => {
+  assert.equal(bundle.createUpdaterArtifacts, undefined);
+  const workflow = (name) => read(`.github/workflows/${name}.yml`);
+  assert.doesNotMatch(workflow('verify'), /secrets\.|TAURI_SIGNING/);
+  // Only the step that signs gets it.
+  const steps = workflow('release').split(/^ {6}- /m);
+  assert.deepEqual(
+    steps.filter((step) => /TAURI_SIGNING/.test(step)).map((step) => step.split('\n')[0]),
+    ['name: Sign the Tauri installer']
+  );
+});
+
 test('the Tauri packages have the names of the 0.1.x release files', () => {
   const names = outputNames('0.2.0');
   assert.deepEqual(names, {
