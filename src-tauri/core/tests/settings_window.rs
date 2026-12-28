@@ -247,6 +247,32 @@ fn only_a_card_on_the_list_whose_tool_has_a_connection_can_be_connected() {
 }
 
 #[test]
+fn the_consent_breaks_a_long_path_after_a_folder_because_windows_would_shorten_it() {
+    let settings = settings(json!([card("a", "a")]));
+    let detail = |data_dir: &str| {
+        let bridge = window::bridge(&settings, &PROVIDERS, Path::new(data_dir), &json!("a"));
+        bridge.ok().unwrap().consent().detail
+    };
+
+    // 72 characters with the "/a" that the tool adds: the longest path on one line.
+    let fits = format!("/work/{}", "x".repeat(64));
+    assert!(detail(&fits).contains(&format!("\n{fits}/a\n")));
+
+    let deep = "/home/someone/customer-accounts/claude-code-profiles/production-environment/team-workspace/account-two";
+    assert!(detail(deep).contains(
+        "\n/home/someone/customer-accounts/claude-code-profiles/\nproduction-environment/team-workspace/account-two/a\n"
+    ));
+
+    // One name that is longer than a line.
+    let name = format!("/work/{}", "x".repeat(100));
+    assert!(detail(&name).contains(&format!(
+        "\n/work/\n{}\n{}/a\n",
+        "x".repeat(72),
+        "x".repeat(28)
+    )));
+}
+
+#[test]
 fn a_tool_without_a_link_says_so() {
     let settings = settings(json!([card("a", "a")]));
     let bridge = window::bridge(&settings, &PROVIDERS, Path::new("/data"), &json!("a"));

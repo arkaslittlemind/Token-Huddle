@@ -228,6 +228,26 @@ pub struct Consent {
     pub detail: String,
 }
 
+/// The longest word that stays on one line of the consent dialog. It fits there
+/// in capitals too (app/src/consent.rs sets the width), and it is enough for
+/// the backup in a user's default folder.
+const LONGEST_WORD: usize = 72;
+
+/// Windows' dialog shortens a word that is longer than its line, so a long path
+/// gets line breaks: after a folder, or inside a name that is too long itself.
+fn break_long_word(word: &str) -> String {
+    let mut lines = String::new();
+    let mut rest = word;
+    while let Some((end, _)) = rest.trim_end().char_indices().nth(LONGEST_WORD) {
+        let folder = rest[..end].rfind(['\\', '/']).map(|at| at + 1);
+        let (line, after) = rest.split_at(folder.unwrap_or(end));
+        lines.push_str(line);
+        lines.push('\n');
+        rest = after;
+    }
+    lines + rest
+}
+
 /// The card with this key; see `bridgeContext` in main.js.
 pub fn bridge<'a>(
     settings: &Settings,
@@ -289,7 +309,10 @@ impl Bridge<'_> {
                 "",
                 "Disconnect undoes this.",
             ]
-            .join("\n"),
+            .join("\n")
+            .split_inclusive([' ', '\n'])
+            .map(break_long_word)
+            .collect(),
         }
     }
 

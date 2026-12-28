@@ -38,6 +38,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Tauri build removes the download cache of the old updater (`%LOCALAPPDATA%\token-huddle-updater`, about 125 MB) at a start after the move from 0.1.x. It stays while 0.1.x is installed, and the portable app never touches it.
 - When the old version could not be removed during the move to the Tauri build, the next update of the Tauri build tries again. Settings, the Claude Code connection, "Start with Windows" and the shortcuts are kept.
 - When "Install update" in 0.1.x cannot write the new version, 0.1.x opens again. Before, the widget was gone until you opened it by hand.
+- The Connect dialog of the Tauri build shows the paths of the settings file and its backup in full, also in a long folder. Windows shortened them.
+- The widget of the Tauri build appears at its full height. Each time it was shown, it was only as high as its header for a moment.
 - A profiling run stops with a clear message when the widget is hidden or shown from outside the profiler (the hotkey, the tray menu, the hide button or Win+D), instead of a generic visibility failure or numbers from the wrong state.
 
 ## [0.1.4] - 2026-11-19

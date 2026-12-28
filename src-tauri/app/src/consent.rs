@@ -31,14 +31,16 @@ fn show(owner: isize, consent: &Consent) -> windows::core::Result<bool> {
             UI::Controls::{
                 TASKDIALOG_BUTTON, TASKDIALOGCONFIG, TASKDIALOGCONFIG_0, TD_INFORMATION_ICON,
                 TDCBF_CANCEL_BUTTON, TDF_ALLOW_DIALOG_CANCELLATION,
-                TDF_POSITION_RELATIVE_TO_WINDOW, TDF_SIZE_TO_CONTENT, TDF_USE_COMMAND_LINKS,
-                TaskDialogIndirect,
+                TDF_POSITION_RELATIVE_TO_WINDOW, TDF_USE_COMMAND_LINKS, TaskDialogIndirect,
             },
         },
         core::{HSTRING, PCWSTR},
     };
 
     const CONNECT: i32 = 100;
+    /// In dialog units, which follow the size of the text. Room for the longest
+    /// word that huddle-core leaves on one line, also in capitals.
+    const WIDTH: u32 = 360;
 
     let connect = HSTRING::from("Connect");
     let buttons = [TASKDIALOG_BUTTON {
@@ -51,8 +53,7 @@ fn show(owner: isize, consent: &Consent) -> windows::core::Result<bool> {
     let config = TASKDIALOGCONFIG {
         cbSize: size_of::<TASKDIALOGCONFIG>() as u32,
         hwndParent: HWND(owner as *mut _),
-        dwFlags: TDF_SIZE_TO_CONTENT
-            | TDF_ALLOW_DIALOG_CANCELLATION
+        dwFlags: TDF_ALLOW_DIALOG_CANCELLATION
             | TDF_POSITION_RELATIVE_TO_WINDOW
             | TDF_USE_COMMAND_LINKS,
         dwCommonButtons: TDCBF_CANCEL_BUTTON,
@@ -65,6 +66,7 @@ fn show(owner: isize, consent: &Consent) -> windows::core::Result<bool> {
         cButtons: buttons.len() as u32,
         pButtons: buttons.as_ptr(),
         nDefaultButton: CONNECT,
+        cxWidth: WIDTH,
         ..Default::default()
     };
     let mut clicked = 0;
