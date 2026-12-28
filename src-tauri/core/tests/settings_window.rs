@@ -278,3 +278,21 @@ fn a_card_with_another_folder_is_not_the_same_account() {
     assert!(before.same_account(&bridge(renamed)));
     assert!(!before.same_account(&bridge(moved)));
 }
+
+/// Electron's 480 x 700 and 400 x 420 include the frame, at every scaling.
+#[test]
+fn the_window_with_its_frame_has_the_size_of_electrons() {
+    for (dpi, size, smallest) in [
+        (96, (480, 700), (400, 420)),
+        (120, (600, 875), (500, 525)),
+        (144, (720, 1050), (600, 630)),
+        (168, (840, 1225), (700, 735)),
+        (192, (960, 1400), (800, 840)),
+        (288, (1440, 2100), (1200, 1260)),
+        // 104 %, a custom scaling.
+        (100, (500, 729), (417, 438)),
+    ] {
+        assert_eq!(window::pixels(window::SIZE, dpi), size, "{dpi} dpi");
+        assert_eq!(window::pixels(window::MIN_SIZE, dpi), smallest, "{dpi} dpi");
+    }
+}

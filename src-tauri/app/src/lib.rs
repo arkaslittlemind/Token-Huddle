@@ -13,6 +13,7 @@ pub mod refresh;
 pub mod releases;
 #[cfg(all(debug_assertions, windows))]
 mod screenshot;
+mod settings_frame;
 pub mod settings_window;
 mod taskbar_theme;
 pub mod toasts;
