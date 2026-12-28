@@ -133,7 +133,9 @@ directly.
   an hour with the desktop untouched; close every other Tauri copy first
 - Release: push a `vX.Y.Z` tag matching `package.json` `version`, with a
   matching `CHANGELOG.md` section; `.github/workflows/release.yml` builds a
-  draft GitHub Release (see README "Releasing")
+  draft GitHub Release (see README "Releasing"). `v0.1.*` ships Electron, later
+  versions the Tauri packages with a signed `latest.json`
+  (`scripts/latest-json.js`)
 - Screenshot the widget: `npm run screenshot -- out.png` (add `--real` for real
   data, `--settings` to also capture the settings window, `--view=compact` for
   the compact widget; uses a separate

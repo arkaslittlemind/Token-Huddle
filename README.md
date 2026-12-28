@@ -58,7 +58,7 @@ npm start
 
 `npm run demo` starts it with sample data.
 
-Version 0.2.0 moves the app from Electron to [Tauri](https://tauri.app) ([plan](https://github.com/arkaslittlemind/Token-Huddle/issues/15)). Until then both builds live side by side. The Tauri build also needs the Rust toolchain from [rustup](https://rustup.rs); `rust-toolchain.toml` pins the version. `npm run tauri:demo` opens its widget with sample data. It is not complete yet: it shows your real cards, but updates are still missing. `npm run tauri:dist` builds its installer and portable `.exe` in `dist/tauri/`; releases still ship the Electron build.
+Version 0.2.0 moves the app from Electron to [Tauri](https://tauri.app) ([plan](https://github.com/arkaslittlemind/Token-Huddle/issues/15)). Until then both builds live side by side. The Tauri build also needs the Rust toolchain from [rustup](https://rustup.rs); `rust-toolchain.toml` pins the version. `npm run tauri:demo` opens its widget with sample data. `npm run tauri:dist` builds its installer and portable `.exe` in `dist/tauri/`; releases still ship the Electron build.
 
 Drag the widget by its title bar; it remembers where you put it, and snaps to a screen edge when you let go close to one. Clicking the tray icon brings it forward on the first click and keeps it open. It stays above other apps when focus changes. Use the close button, **Hide widget** menu action, or **Ctrl+Alt+H** to hide it; the shortcut also reopens it. If a monitor goes away or the display scaling changes, the widget moves back into view on its own. A right-click on the tray icon (or the `···` button) opens the options: settings, compact view, theme (system, light or dark), style (solid or translucent), size (100, 115 or 130%), local files only, start with Windows.
 
@@ -178,6 +178,12 @@ Releases are built by GitHub Actions from a version tag ([.github/workflows/rele
 3. Commit, then push a tag `vX.Y.Z` that matches the version.
 4. The workflow runs the Verify checks, takes the release notes from that `CHANGELOG.md` section (it stops if the tag and version differ or the section is missing), builds the installer and the portable `.exe`, and attaches them to a **draft** GitHub Release with `SHA256SUMS.txt` and the files the in-app updater reads.
 5. Review the draft on GitHub and publish it.
+
+From 0.2.0 on, the workflow builds the Tauri packages instead of the Electron ones, signs the installer and attaches `latest.json`, which the in-app updater reads. Installed copies accept only an installer that is signed for its version with the release key, so this needs, once:
+
+- a key pair, made on your own computer with `npx tauri signer generate -w "$HOME/.tauri/token-huddle.key"` and a password;
+- the private key and its password as the GitHub Actions secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, and a backup of both outside GitHub. Without them, installed copies can never update again;
+- the public key as `plugins.updater.pubkey` in `src-tauri/app/tauri.conf.json`. Until it is there, the workflow stops before it builds.
 
 Check a download with `Get-FileHash <file> -Algorithm SHA256` against `SHA256SUMS.txt`. A tag with a suffix (`v0.1.0-rc.1`) makes a pre-release that takes its notes from `[Unreleased]`; use it only to test the pipeline. `npm run dist` builds the same two files locally and never uploads anything.
 
