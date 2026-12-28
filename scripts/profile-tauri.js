@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFile, spawn } = require('node:child_process');
 const { compactNumber } = require('../src/main/providers/util');
-const { readProcesses, stopTree, treeMemory } = require('./process-memory');
+const { readProcesses, stopTree, treeMembers, treeMemory } = require('./process-memory');
 const { discard, SAMPLE_AFTER_MS } = require('./profile-run');
 
 const TITLE = 'Token Huddle';
@@ -70,13 +70,26 @@ function cardProblems(snapshot, dataset) {
   return problems;
 }
 
-/** Why a sample does not count; empty when it does. `visible`: the widget before and after it. */
-function sampleProblems({ scenario, processes, visible, instances, dataset }) {
+/** Processes of an earlier look at the tree that still run (`now`) but are not in the `measured` tree. */
+const escapedFrom = (earlier, now, measured) =>
+  earlier.filter(
+    (item) =>
+      now.some((p) => p.pid === item.pid && p.started === item.started) && !measured.some((p) => p.pid === item.pid)
+  );
+
+/**
+ * Why a sample does not count; empty when it does. `visible`: the widget before and after it, `null`
+ * without a window. Hiding the widget closes its window, and WebView2 ends with the last window.
+ */
+function sampleProblems({ scenario, processes, escaped = [], visible, instances, dataset }) {
   const problems = [];
-  if (!processes.some((item) => item.name.toLowerCase() === WEBVIEW))
+  const hasWindow = visible.some((state) => state !== null);
+  if (hasWindow && !processes.some((item) => item.name.toLowerCase() === WEBVIEW))
     problems.push(`There is no ${WEBVIEW} in the process tree`);
+  for (const { name, pid } of escaped)
+    problems.push(`${name} (process ${pid}) left the process tree but is still running`);
   const expected = scenario !== 'hidden';
-  if (visible.some((state) => state !== expected))
+  if (visible.some((state) => (state === true) !== expected))
     problems.push(`The widget was ${expected ? 'hidden' : 'visible'} during the ${scenario} scenario`);
   if (JSON.stringify(instances.map((item) => item.key)) !== JSON.stringify(dataset.instances.map((item) => item.key)))
     problems.push('The build changed its list of cards, so it found more than the synthetic ones');
@@ -139,13 +152,13 @@ async function widgetVisible(pid) {
   return answer === 'True';
 }
 
-/** Closing the widget (Alt+F4) hides it; the app stays in the tray. */
+/** Closing the widget (Alt+F4) hides it; the app stays in the tray, without a window. */
 async function hideWidget(pid) {
   const WM_CLOSE = '0x10';
   await powershell(
     `${forWidget(pid)}\n$found | ForEach-Object { [void][Windows]::PostMessage($_, ${WM_CLOSE}, [IntPtr]::Zero, [IntPtr]::Zero) }`
   );
-  for (let look = 0; look < 5; look++) if ((await widgetVisible(pid)) === false) return;
+  for (let look = 0; look < 5; look++) if ((await widgetVisible(pid)) !== true) return;
   throw new Error('The widget did not hide');
 }
 
@@ -196,8 +209,10 @@ async function until(deadline, message, probe) {
 function tauriRun({ executable, dataset, scenario }) {
   return withApp({ executable, dataset, scenario }, async ({ pid, launched, settingsFile }) => {
     await until(launched + HIDE_AFTER_MS, 'The widget did not show', () => widgetVisible(pid));
+    let earlier = [];
     if (scenario === 'hidden') {
       await wait(launched + HIDE_AFTER_MS - Date.now());
+      earlier = treeMembers(await readProcesses(), pid);
       await hideWidget(pid);
     }
     // The look at the window takes a second or two and must be over before the sample.
@@ -208,7 +223,14 @@ function tauriRun({ executable, dataset, scenario }) {
     const external = { afterLaunchMs: Date.now() - launched, ...treeMemory(processes, pid) };
     const visible = [before, await widgetVisible(pid)];
     const { instances } = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-    const problems = sampleProblems({ scenario, processes: external.processes, visible, instances, dataset });
+    const problems = sampleProblems({
+      scenario,
+      processes: external.processes,
+      escaped: escapedFrom(earlier, processes, external.processes),
+      visible,
+      instances,
+      dataset,
+    });
     if (problems.length) throw new Error(problems.join('; '));
     return external;
   });
@@ -272,4 +294,4 @@ function checkCards({ executable, dataset }) {
   });
 }
 
-module.exports = { profileFolder, cardProblems, sampleProblems, tauriRun, checkCards };
+module.exports = { profileFolder, cardProblems, escapedFrom, sampleProblems, tauriRun, checkCards };

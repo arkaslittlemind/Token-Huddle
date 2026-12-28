@@ -1,5 +1,5 @@
-//! The tray icon, the options menu, the hotkey, and showing and hiding the
-//! widget. What the menu contains and changes is in `huddle_core::menu`.
+//! The tray icon, the options menu and the hotkey. What the menu contains and
+//! changes is in `huddle_core::menu`.
 
 use huddle_core::{
     menu::{self, Effect, Item, State},
@@ -7,7 +7,7 @@ use huddle_core::{
 };
 use serde_json::Value;
 use tauri::{
-    AppHandle, Manager, Runtime, WebviewWindow, WindowEvent,
+    AppHandle, Manager, Runtime,
     image::Image,
     include_image,
     menu::{CheckMenuItem, IsMenuItem, Menu, MenuItem, PredefinedMenuItem, Submenu},
@@ -15,7 +15,7 @@ use tauri::{
 };
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
-use crate::{Shared, WIDGET, lock, push, refresh, settings_window, taskbar_theme};
+use crate::{Shared, lock, push, refresh, settings_window, taskbar_theme, widget};
 
 const TRAY: &str = "tray";
 const HOTKEY: &str = "CommandOrControl+Alt+H";
@@ -29,62 +29,18 @@ pub(crate) fn setup<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
         .global_shortcut()
         .on_shortcut(HOTKEY, |app, _shortcut, event| {
             if event.state == ShortcutState::Pressed {
-                toggle_widget(app);
+                widget::toggle(app);
             }
         });
     app.manage(HotkeyReady(registered.is_ok()));
-    if let Some(window) = widget(app) {
-        hide_on_close(&window);
-    }
     Ok(())
-}
-
-// ------------------------------------------------------------------ widget
-
-fn widget<R: Runtime>(app: &AppHandle<R>) -> Option<WebviewWindow<R>> {
-    app.get_webview_window(WIDGET)
-}
-
-fn is_visible<R: Runtime>(app: &AppHandle<R>) -> bool {
-    widget(app).is_some_and(|window| window.is_visible().unwrap_or(false))
-}
-
-pub(crate) fn show_widget<R: Runtime>(app: &AppHandle<R>) {
-    let Some(window) = widget(app) else { return };
-    let _ = window.set_always_on_top(true);
-    if window.is_minimized().unwrap_or(false) {
-        let _ = window.unminimize();
-    }
-    crate::placement::keep_in_view(&window);
-    let _ = window.show();
-    let _ = window.set_focus();
-}
-
-fn toggle_widget<R: Runtime>(app: &AppHandle<R>) {
-    match widget(app) {
-        Some(window) if is_visible(app) => {
-            let _ = window.hide();
-        }
-        _ => show_widget(app),
-    }
-}
-
-/// The app lives in the tray: closing the widget (Alt+F4) hides it and does not quit.
-fn hide_on_close<R: Runtime>(window: &WebviewWindow<R>) {
-    let widget = window.clone();
-    window.on_window_event(move |event| {
-        if let WindowEvent::CloseRequested { api, .. } = event {
-            api.prevent_close();
-            let _ = widget.hide();
-        }
-    });
 }
 
 // -------------------------------------------------------------------- menu
 
 /// The native menu for the current state. It is built again each time it opens.
 pub fn menu<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
-    let widget_visible = is_visible(app);
+    let widget_visible = widget::is_shown(app);
     let hotkey_ready = app.try_state::<HotkeyReady>().is_some_and(|s| s.0);
     let items = menu::build(State {
         settings: &lock(&app.state::<Shared>()).settings,
@@ -140,8 +96,13 @@ pub(crate) fn popup_menu<R: Runtime>(app: &AppHandle<R>) {
     tauri::async_runtime::spawn(async move {
         let handle = app.clone();
         let _ = app.run_on_main_thread(move || {
-            if let (Some(window), Ok(menu)) = (widget(&handle), menu(&handle)) {
+            let Ok(menu) = menu(&handle) else { return };
+            if let Some(window) = widget::window(&handle) {
                 let _ = window.popup_menu(&menu);
+            } else if let Some(tray) = handle.tray_by_id(TRAY) {
+                // The hidden widget has no window for the menu to belong to.
+                let _ = tray.set_menu(Some(menu));
+                let _ = tray.show_menu();
             }
         });
     });
@@ -150,7 +111,7 @@ pub(crate) fn popup_menu<R: Runtime>(app: &AppHandle<R>) {
 /// A click on the menu item `id`.
 pub fn click<R: Runtime>(app: &AppHandle<R>, id: &str) {
     match id {
-        menu::TOGGLE_WIDGET => toggle_widget(app),
+        menu::TOGGLE_WIDGET => widget::toggle(app),
         menu::REFRESH => refresh::spawn(app, true),
         menu::OPEN_SETTINGS => settings_window::open(app),
         menu::QUIT => app.exit(0),
@@ -191,7 +152,7 @@ fn create_tray<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
             } = event
             {
                 match button {
-                    MouseButton::Left => show_widget(tray.app_handle()),
+                    MouseButton::Left => widget::show(tray.app_handle()),
                     MouseButton::Right => popup_menu(tray.app_handle()),
                     MouseButton::Middle => {}
                 }

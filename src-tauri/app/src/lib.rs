@@ -14,6 +14,8 @@ pub mod settings_window;
 mod taskbar_theme;
 pub mod toasts;
 pub mod tray;
+mod webview;
+mod widget;
 mod window_events;
 
 use std::{
@@ -29,8 +31,8 @@ use huddle_core::{
 };
 use serde_json::Value;
 use tauri::{
-    AppHandle, Builder, Emitter, Manager, Runtime, State, Theme, WebviewUrl, WebviewWindow,
-    WebviewWindowBuilder, WindowEvent, webview::PageLoadEvent,
+    AppHandle, Builder, Emitter, Manager, RunEvent, Runtime, State, Theme, WebviewWindow,
+    WindowEvent,
 };
 
 use refresh::Refresher;
@@ -72,13 +74,15 @@ fn lock(state: &Shared) -> MutexGuard<'_, Huddle> {
     state.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-/// The Windows app mode, which the `system` theme follows. Off the main thread
+/// The Windows app mode, which the `system` theme follows. While the widget is
+/// hidden there may be no window to ask. Off the main thread
 /// `theme()` waits for the main thread, which may be waiting for the `Shared`
 /// lock. Never hold `Shared` across a call to a window or the app.
 fn system_dark<R: Runtime>(app: &AppHandle<R>) -> bool {
-    app.get_webview_window(WIDGET)
-        .and_then(|window| window.theme().ok())
-        .is_none_or(|theme| theme == Theme::Dark)
+    match widget::window(app).and_then(|window| window.theme().ok()) {
+        Some(theme) => theme == Theme::Dark,
+        None => !taskbar_theme::apps_are_light(),
+    }
 }
 
 /// Takes the `Shared` lock itself, and only after the window call.
@@ -125,8 +129,8 @@ fn huddle_resize<R: Runtime>(
 }
 
 #[tauri::command]
-fn huddle_hide<R: Runtime>(window: WebviewWindow<R>) {
-    let _ = window.hide();
+fn huddle_hide<R: Runtime>(app: AppHandle<R>) {
+    widget::hide(&app);
 }
 
 #[tauri::command]
@@ -180,6 +184,7 @@ pub fn builder_with<R: Runtime>(
         .manage(Mutex::new(huddle))
         .manage(refresher)
         .manage(settings_window::Turns::default())
+        .manage(widget::Widget::default())
         .invoke_handler(tauri::generate_handler![
             huddle_get,
             refresh::huddle_refresh,
@@ -206,35 +211,6 @@ pub fn builder_with<R: Runtime>(
         ])
 }
 
-fn create_widget<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
-    let state = app.state::<Shared>();
-    let width = lock(&state).widget_width();
-    let window = WebviewWindowBuilder::new(app, WIDGET, WebviewUrl::App("index.html".into()))
-        .title("Token Huddle")
-        .inner_size(f64::from(width), f64::from(START_HEIGHT))
-        .decorations(false)
-        .transparent(true)
-        // Without it, Windows 11 left a white patch in the transparent margin
-        // after the window resized (compact view off and on again).
-        .no_redirection_bitmap(true)
-        .shadow(false)
-        .resizable(false)
-        .maximizable(false)
-        .minimizable(false)
-        .skip_taskbar(true)
-        .always_on_top(true)
-        .visible(false)
-        .on_page_load(|window, payload| {
-            if payload.event() == PageLoadEvent::Finished {
-                let _ = window.show();
-            }
-        })
-        .build()?;
-    window_events::watch(&window);
-    placement::open(&window);
-    Ok(())
-}
-
 /// Electron's `userData` folder, so both builds share one settings file.
 fn settings_file() -> PathBuf {
     let app_data = std::env::var_os("APPDATA").unwrap_or_default();
@@ -255,13 +231,13 @@ pub fn run() {
     // before it has a window or a tray icon.
     let app = Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-            tray::show_widget(app);
+            widget::show(app);
         }))
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .on_menu_event(|app, event| tray::click(app, event.id().as_ref()));
     builder(app, settings_file(), launch)
         .setup(|app| {
-            create_widget(app.handle())?;
+            widget::open(app.handle())?;
             tray::setup(app.handle())?;
             toasts::setup(app.handle());
             refresh::start(app.handle(), refresh::EVERY);
@@ -273,6 +249,15 @@ pub fn run() {
                 push(window.app_handle());
             }
         })
-        .run(context)
-        .expect("Token Huddle failed to start");
+        .build(context)
+        .expect("Token Huddle failed to start")
+        .run(|_app, event| {
+            // The last window has closed, but the app lives on in the tray. Quit has a code.
+            if let RunEvent::ExitRequested {
+                api, code: None, ..
+            } = event
+            {
+                api.prevent_exit();
+            }
+        });
 }

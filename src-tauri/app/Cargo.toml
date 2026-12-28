@@ -29,7 +29,6 @@ tauri-plugin-single-instance = "2.5"
 [target.'cfg(windows)'.dependencies]
 tauri-winrt-notification = "0.8.1"
 # The same versions as Tauri's, whose window and webview handles they take.
-# webview2-com is for the screenshot mode, which only debug builds have.
 webview2-com = "0.39"
 windows = { version = "0.62", features = [
     "Win32_Foundation",

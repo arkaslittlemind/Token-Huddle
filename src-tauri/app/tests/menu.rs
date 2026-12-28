@@ -1,12 +1,17 @@
 //! The options menu on Tauri's mock runtime: the native menu that opens, and
 //! what its clicks do. The tray icon itself is checked by hand.
 
-use std::{path::PathBuf, sync::mpsc, time::Duration};
+use std::{
+    path::PathBuf,
+    sync::mpsc,
+    thread,
+    time::{Duration, Instant},
+};
 
 use huddle_core::snapshot::Launch;
 use serde_json::Value;
 use tauri::{
-    App, Listener, WebviewWindowBuilder,
+    App, Listener, Manager,
     menu::{MenuItemKind, Submenu},
     test::{MockRuntime, mock_builder},
 };
@@ -21,7 +26,7 @@ struct Huddle {
 }
 
 impl Huddle {
-    /// Without its widget window; `with_widget` has one, and the mock runtime calls it visible.
+    /// With the widget hidden; `with_widget` shows it.
     fn new() -> Self {
         let dir = tempfile::tempdir().unwrap();
         let app = token_huddle::builder_with(
@@ -41,9 +46,7 @@ impl Huddle {
 
     fn with_widget() -> Self {
         let huddle = Self::new();
-        WebviewWindowBuilder::new(&huddle.app, "widget", Default::default())
-            .build()
-            .unwrap();
+        huddle.click("Show widget");
         huddle
     }
 
@@ -147,8 +150,23 @@ fn the_native_menu_has_every_item_in_order() {
 }
 
 #[test]
-fn without_a_visible_widget_the_menu_offers_to_show_it() {
-    assert_eq!(Huddle::new().labels()[1], "Show widget");
+fn the_menu_shows_and_hides_the_widget() {
+    let huddle = Huddle::new();
+    assert_eq!(huddle.labels()[1], "Show widget");
+    assert!(huddle.app.get_webview_window("widget").is_none());
+
+    huddle.click("Show widget");
+
+    assert_eq!(huddle.labels()[1], "Hide widget");
+    let until = Instant::now() + WAIT;
+    while huddle.app.get_webview_window("widget").is_none() {
+        assert!(Instant::now() < until, "the widget's window did not open");
+        thread::sleep(Duration::from_millis(10));
+    }
+
+    huddle.click("Hide widget");
+
+    assert_eq!(huddle.labels()[1], "Show widget");
 }
 
 #[test]

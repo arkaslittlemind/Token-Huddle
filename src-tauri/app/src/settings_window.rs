@@ -24,7 +24,7 @@ use crate::{
     clipboard::{self, Clipboard},
     consent::{self, ConsentDialog},
     folder_picker::{self, FolderPicker},
-    lock, push as push_all, refresh, system_dark,
+    lock, push as push_all, refresh, system_dark, webview,
 };
 
 const SETTINGS: &str = "settings";
@@ -81,6 +81,7 @@ fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
         .center()
         .background_color(background(theme(app)))
         .visible(false)
+        .additional_browser_args(webview::BROWSER_ARGS)
         // The page's title says which of its two views it shows.
         .on_document_title_changed(|window, title| {
             let _ = window.set_title(&title);

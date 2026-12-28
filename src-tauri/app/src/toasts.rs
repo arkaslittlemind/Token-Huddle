@@ -53,7 +53,7 @@ fn toast<R: Runtime>(
         // Arrives on a thread of Windows.
         .on_activated(move |_| {
             let app = handle.clone();
-            let _ = handle.run_on_main_thread(move || crate::tray::show_widget(&app));
+            let _ = handle.run_on_main_thread(move || crate::widget::show(&app));
             Ok(())
         });
     // Toasts take their image from a file. Written each time, because the

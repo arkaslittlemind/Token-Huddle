@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Windows packages for the Tauri build (`npm run tauri:dist`): a per-user installer that downloads Microsoft's WebView2 runtime only when it is missing, and a portable `.exe`. They have the names of the 0.1.x files, and the build fails when the installer is over 15 MB. Releases still ship the Electron packages.
 - Screenshots of the Tauri widget with the flags of the Electron command (`npm run tauri:screenshot`), in debug builds only.
 - A memory gate for 0.2.0 (`npm run tauri:gate`): it measures the packaged Tauri build beside the Electron 0.1.4 baseline and fails when a scenario uses more than half the memory or the installer is over 15 MB.
+- The Tauri build needs less than half the memory of Electron: WebView2 runs without graphics acceleration and in its low memory mode, and large Claude Code and OpenCode histories are read in much less memory. Hiding the widget now closes its window, so it takes about a second to come back.
 
 ### Changed
 
