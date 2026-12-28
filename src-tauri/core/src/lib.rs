@@ -10,6 +10,7 @@ pub mod desktop;
 pub mod instances;
 mod js;
 pub mod menu;
+pub mod missing_webview;
 pub mod placement;
 pub mod providers;
 pub mod settings;

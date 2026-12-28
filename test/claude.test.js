@@ -348,6 +348,24 @@ test('readings for an own status line, linked or not', async () => {
   assert.match(reading.message, /^Linked\. Send a message in Claude Code in a terminal/);
 });
 
+test('a message that ends with a full stop does not get a second one', async () => {
+  const LOCAL = 'No local token records yet. Run a Claude Code turn';
+  const damaged = makeDirs('{ not json');
+  assert.equal(
+    (await claude.read({ ...damaged.context, now: NOW })).message,
+    `Claude Code settings.json could not be read. Check it is valid JSON, then try again. ${LOCAL}`
+  );
+  const other = makeDirs({});
+  assert.equal(
+    (await claude.read({ ...other.context, platform: 'darwin', now: NOW })).message,
+    `Connecting Claude Code works on Windows only for now. Hide this card in Settings if you do not need it. ${LOCAL}`
+  );
+  assert.equal(
+    (await claude.read({ ...other.context, now: NOW })).message,
+    `Not connected yet. Open Settings to connect. ${LOCAL}`
+  );
+});
+
 test('this module never touches the login file or the network', () => {
   const source = fs.readFileSync(path.join(__dirname, '..', 'src', 'main', 'providers', 'claude.js'), 'utf8');
   assert.ok(!/credentials|accessToken|fetch\(|https?:\/\//.test(source));

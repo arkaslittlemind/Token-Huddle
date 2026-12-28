@@ -23,6 +23,20 @@ use crate::{
 
 type Providers<'a> = &'a [&'a dyn Provider];
 
+// -------------------------------------------------------------------- size
+
+/// The window's width and height in DIPs. As in Electron they include the
+/// frame, whose size in DIPs is another one at each scaling.
+pub const SIZE: (i32, i32) = (480, 700);
+/// The smallest size that the user can give it.
+pub const MIN_SIZE: (i32, i32) = (400, 420);
+
+/// A size in the pixels of a screen with `dpi`; 96 is 100 %.
+pub fn pixels((width, height): (i32, i32), dpi: u32) -> (i32, i32) {
+    let scaled = |dips: i32| (f64::from(dips) * f64::from(dpi) / 96.0).round() as i32;
+    (scaled(width), scaled(height))
+}
+
 // ------------------------------------------------------------------- state
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
