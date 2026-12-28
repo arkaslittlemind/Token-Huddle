@@ -22,6 +22,8 @@
 ; The handover from 0.1.x, the Electron build. It has its own folder and
 ; uninstall entry, so the new app is installed completely before the old one is
 ; removed: whatever fails on the way, there is always an app that works.
+; An update of the new app does it too when 0.1.x is still there, because its
+; uninstaller failed the first time.
 ; A file that cannot be written stops the setup. By default a silent one skips it
 ; and goes on, here to the removal of the old app.
 AllowSkipFiles off
@@ -56,17 +58,37 @@ Var ElectronOpen
   ${Next}
 !macroend
 
+!macro ReplaceShortcut file
+  CreateShortcut "${file}" "$INSTDIR\${MAINBINARYNAME}.exe"
+  !insertmacro SetLnkAppUserModelId "${file}"
+!macroend
+
+; The setup has stopped. The updater of 0.1.x closed the app for it and shows no
+; message, so without this the widget would just be gone. Uses only what NSIS
+; itself has at this point: Tauri's names are defined after this file.
+Function .onInstFailed
+  ${GetParameters} $0
+  ClearErrors
+  ${GetOptions} $0 "--force-run" $1
+  ${IfNot} ${Errors}
+    ReadRegStr $0 HKCU "Software\${ELECTRON_GUID}" "InstallLocation"
+    ${If} $0 != ""
+    ${AndIf} ${FileExists} "$0\${ELECTRON_EXE}"
+      SetOutPath $0
+      Exec '"$0\${ELECTRON_EXE}"'
+    ${EndIf}
+  ${EndIf}
+FunctionEnd
+
 !macro NSIS_HOOK_PREINSTALL
   StrCpy $ElectronDir ""
-  ${If} $UpdateMode <> 1
-    ReadRegStr $0 HKCU "${ELECTRON_UNINSTKEY}" "UninstallString"
-    ReadRegStr $1 HKCU "Software\${ELECTRON_GUID}" "InstallLocation"
-    ${If} $0 != ""
-    ${AndIf} $1 != ""
-    ${AndIf} ${FileExists} "$1\${ELECTRON_EXE}"
-    ${AndIf} ${FileExists} "$1\${ELECTRON_UNINSTALLER}"
-      StrCpy $ElectronDir $1
-    ${EndIf}
+  ReadRegStr $0 HKCU "${ELECTRON_UNINSTKEY}" "UninstallString"
+  ReadRegStr $1 HKCU "Software\${ELECTRON_GUID}" "InstallLocation"
+  ${If} $0 != ""
+  ${AndIf} $1 != ""
+  ${AndIf} ${FileExists} "$1\${ELECTRON_EXE}"
+  ${AndIf} ${FileExists} "$1\${ELECTRON_UNINSTALLER}"
+    StrCpy $ElectronDir $1
   ${EndIf}
 
   ${If} $ElectronDir != ""
@@ -120,10 +142,13 @@ Var ElectronOpen
   ${AndIf} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
     ; Both builds use the same shortcut files. New ones, because the old ones
     ; name 0.1.x as the program that Windows starts for a click on an alert.
-    StrCpy $NoShortcutMode ""
-    Call CreateOrUpdateStartMenuShortcut
+    ; Not with Tauri's functions, which do nothing in an update.
+    ${If} $UpdateMode <> 1
+    ${OrIf} ${FileExists} "$SMPROGRAMS\${PRODUCTNAME}.lnk"
+      !insertmacro ReplaceShortcut "$SMPROGRAMS\${PRODUCTNAME}.lnk"
+    ${EndIf}
     ${If} $ElectronDesktopLink = 1
-      Call CreateOrUpdateDesktopShortcut
+      !insertmacro ReplaceShortcut "$DESKTOP\${PRODUCTNAME}.lnk"
     ${EndIf}
 
     ; "Start with Windows": the app counts as on only with exactly this text.
@@ -147,7 +172,10 @@ Var ElectronOpen
       ${EndIf}
       Sleep 1000
     ${Next}
+    ; An update says nothing: it would wait for the answer, and the next one
+    ; tries again.
     ${If} $0 != ""
+    ${AndIf} $UpdateMode <> 1
       MessageBox MB_OK|MB_ICONINFORMATION "${PRODUCTNAME} is installed, but the older version could not be removed. Restart Windows and run this setup again to remove it." /SD IDOK
     ${EndIf}
 
