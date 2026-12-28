@@ -2,26 +2,7 @@
 # each step leaves behind. It changes the Windows user it runs as (Start menu,
 # uninstall entry, login entry, %LOCALAPPDATA%\Token Huddle), so it only runs
 # on a throwaway GitHub Actions runner. Build the setup first: npm run tauri:dist
-$ErrorActionPreference = 'Stop'
-if ($env:GITHUB_ACTIONS -ne 'true') { throw 'This replaces an installed Token Huddle. It only runs in GitHub Actions.' }
-
-$root = Split-Path $PSScriptRoot
-$version = (Get-Content "$root\package.json" -Raw | ConvertFrom-Json).version
-$appId = (Get-Content "$root\src-tauri\app\tauri.conf.json" -Raw | ConvertFrom-Json).identifier
-$setup = "$root\dist\tauri\Token-Huddle-Setup-$version.exe"
-$dir = "$env:LOCALAPPDATA\Token Huddle"
-$exe = "$dir\token-huddle.exe"
-$shortcut = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Token Huddle.lnk"
-$uninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Token Huddle'
-$runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
-$approvedKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
-$settingsFile = "$env:APPDATA\Token Huddle\settings.json"
-$claude = "$env:RUNNER_TEMP\claude"
-
-function Assert($ok, $what) {
-  if (-not $ok) { throw "FAILED: $what" }
-  Write-Host "ok - $what"
-}
+. "$PSScriptRoot\installer-check.ps1"
 
 # Waits for child processes too: an uninstaller runs from a copy it starts.
 function Invoke-Exe($file, $arguments) {
@@ -43,7 +24,6 @@ function Set-Connected($loginExe = $exe) {
   @{ theme = 'dark'; statusLine = @{ type = 'command'; command = $command } } |
     ConvertTo-Json | Set-Content "$claude\settings.json" -Encoding ascii
 }
-function Get-LoginCommand { (Get-ItemProperty $runKey).$appId }
 function Get-ClaudeSettings { Get-Content "$claude\settings.json" -Raw | ConvertFrom-Json }
 function Assert-LoginItemOff {
   Assert ($null -eq (Get-LoginCommand)) 'the login entry is gone'
@@ -87,9 +67,9 @@ Write-Host '--- First install'
 Invoke-Exe $setup '/S'
 Assert (Test-Path $exe) "the app is in $dir"
 Assert ((Get-ItemProperty $uninstallKey).DisplayVersion -eq $version) "Windows lists version $version"
-$link = (New-Object -ComObject Shell.Application).NameSpace((Split-Path $shortcut)).ParseName('Token Huddle.lnk')
-Assert ($link.ExtendedProperty('System.AppUserModel.ID') -eq $appId) "the Start menu shortcut carries the AppUserModelID $appId"
-Assert ($link.GetLink.Path -eq $exe) 'the Start menu shortcut starts the installed app'
+$link = Get-Shortcut $shortcut
+Assert ($link.AppId -eq $appId) "the Start menu shortcut carries the AppUserModelID $appId"
+Assert ($link.Target -eq $exe) 'the Start menu shortcut starts the installed app'
 
 function Invoke-Cleanup {
   $process = Start-Process $exe '--uninstall-cleanup' -PassThru
