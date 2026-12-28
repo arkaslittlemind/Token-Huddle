@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { profileFolder, cardProblems, sampleProblems } = require('../scripts/profile-tauri');
+const { profileFolder, cardProblems, escapedFrom, sampleProblems } = require('../scripts/profile-tauri');
 
 const instances = ['claude', 'opencode', 'codex'].map((provider) => ({
   key: `${provider}-1`,
@@ -100,4 +100,36 @@ test('a sample counts only with WebView2 in the tree and the widget in the expec
   assert.match(sampleProblems({ ...good, visible: [true, false] }).join(), /hidden/);
   assert.match(sampleProblems({ ...good, scenario: 'hidden', visible: [false, true] }).join(), /visible/);
   assert.match(sampleProblems({ ...good, instances: [...instances, { key: 'codex' }] }).join(), /cards/);
+});
+
+test('the hidden widget may close its window, but then WebView2 must have ended and not left the tree', () => {
+  const closed = {
+    scenario: 'hidden',
+    processes: [{ name: 'token-huddle.exe' }],
+    visible: [null, null],
+    instances,
+    dataset,
+  };
+  assert.deepEqual(sampleProblems(closed), []);
+  assert.match(
+    sampleProblems({ ...closed, escaped: [{ name: 'msedgewebview2.exe', pid: 7 }] }).join(),
+    /msedgewebview2\.exe \(process 7\)/
+  );
+  assert.match(sampleProblems({ ...closed, scenario: 'full' }).join(), /hidden/);
+  assert.match(sampleProblems({ ...closed, visible: [false, false] }).join(), /msedgewebview2\.exe/);
+});
+
+test('a process that left the tree but still runs is found, and a reused process id is not', () => {
+  const before = [
+    { pid: 1, started: 10 },
+    { pid: 2, started: 11 },
+    { pid: 3, started: 12 },
+    { pid: 4, started: 13 },
+  ];
+  const now = [
+    { pid: 1, started: 10 },
+    { pid: 2, started: 11 },
+    { pid: 3, started: 99 },
+  ];
+  assert.deepEqual(escapedFrom(before, now, [{ pid: 1 }]), [{ pid: 2, started: 11 }]);
 });

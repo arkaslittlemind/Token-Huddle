@@ -23,7 +23,7 @@ use windows::Win32::{
     UI::Shell::SHCreateMemStream,
 };
 
-use crate::{Shared, WIDGET, builder, create_widget, lock, refresh, settings_window};
+use crate::{Shared, WIDGET, builder, lock, refresh, settings_window, widget};
 
 const SETTINGS: &str = "settings";
 /// For a window to load and for one capture.
@@ -69,7 +69,7 @@ pub(crate) fn run(options: Outcome<Options>, launch: Launch, context: Context<Wr
     let settings_file = options.profile.join("settings.json");
     builder(Builder::default(), settings_file, launch)
         .setup(move |app| {
-            create_widget(app.handle())?;
+            widget::open(app.handle())?;
             refresh::start(app.handle(), refresh::EVERY);
             supervise(app.handle(), options);
             Ok(())

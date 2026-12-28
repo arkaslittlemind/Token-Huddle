@@ -1,6 +1,7 @@
 //! The light or dark theme of the Windows taskbar, which the tray icon follows,
 //! and the size of its icons.
 //! It is separate from the app theme, and Tauri's theme event follows only that.
+//! Also the app theme, for when there is no window to ask.
 
 use windows::{
     Win32::{
@@ -11,7 +12,7 @@ use windows::{
             WindowsAndMessaging::{GetSystemMetrics, SM_CXSMICON, WM_NCDESTROY, WM_SETTINGCHANGE},
         },
     },
-    core::w,
+    core::{PCWSTR, w},
 };
 
 /// Any value that no other subclass of the same window uses.
@@ -21,6 +22,15 @@ type OnChange = Box<dyn Fn()>;
 
 /// Light unless Windows says otherwise, as in Electron.
 pub fn is_light() -> bool {
+    setting_is_light(w!("SystemUsesLightTheme"))
+}
+
+/// The Windows app mode.
+pub fn apps_are_light() -> bool {
+    setting_is_light(w!("AppsUseLightTheme"))
+}
+
+fn setting_is_light(name: PCWSTR) -> bool {
     let mut light: u32 = 1;
     let mut size = size_of::<u32>() as u32;
     // SAFETY: the out pointers are a DWORD and its size, as RRF_RT_REG_DWORD needs.
@@ -28,7 +38,7 @@ pub fn is_light() -> bool {
         RegGetValueW(
             HKEY_CURRENT_USER,
             w!(r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"),
-            w!("SystemUsesLightTheme"),
+            name,
             RRF_RT_REG_DWORD,
             None,
             Some((&raw mut light).cast()),

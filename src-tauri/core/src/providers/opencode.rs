@@ -6,18 +6,21 @@
 //! reports token use for today, the last 7 days and the last 30 days.
 
 use std::{
-    collections::HashMap,
+    collections::{HashMap, hash_map::Entry},
     env,
     path::{Path, PathBuf},
     time::Duration,
 };
 
-use rusqlite::{Connection, OpenFlags, types::ValueRef};
+use rusqlite::{Connection, OpenFlags, Statement, types::ValueRef};
 use serde_json::{Value, json};
 
 use super::{
     Cache, Context, Options, Provider, Stat, State,
-    util::{DAY, MAX_SAFE_INTEGER, compact_number, number, start_of_day, to_fixed, utc_offset},
+    util::{
+        DAY, MAX_SAFE_INTEGER, compact_number, fingerprint, number, start_of_day, to_fixed,
+        utc_offset,
+    },
 };
 
 /// Old (v1) and current (v2) message tables, with what makes a row an
@@ -112,7 +115,10 @@ fn without_numbers(state: State, message: &str) -> Value {
 enum Cell {
     Null,
     Number(f64),
-    Text(String),
+    /// Rare, and behind one thin pointer: a `String` or `Box<str>` here would
+    /// make every number half as large again.
+    #[allow(clippy::box_collection)]
+    Text(Box<String>),
 }
 
 impl Cell {
@@ -124,7 +130,9 @@ impl Cell {
             }
             ValueRef::Integer(n) => Self::Number(n as f64),
             ValueRef::Real(n) => Self::Number(n),
-            ValueRef::Text(text) => Self::Text(String::from_utf8_lossy(text).into_owned()),
+            ValueRef::Text(text) => {
+                Self::Text(Box::new(String::from_utf8_lossy(text).into_owned()))
+            }
             ValueRef::Null | ValueRef::Blob(_) => Self::Null,
         })
     }
@@ -142,7 +150,7 @@ impl Cell {
     fn plus(&self, other: &Self) -> Self {
         match (self, other) {
             (Self::Number(a), Self::Number(b)) => Self::Number(a + b),
-            _ => Self::Text(format!("{}{}", self.text(), other.text())),
+            _ => Self::Text(Box::new(format!("{}{}", self.text(), other.text()))),
         }
     }
 
@@ -150,7 +158,7 @@ impl Cell {
         match self {
             Self::Null => String::new(),
             Self::Number(n) => n.to_string(),
-            Self::Text(text) => text.clone(),
+            Self::Text(text) => text.to_string(),
         }
     }
 
@@ -167,45 +175,73 @@ struct Message {
     at: f64,
     tokens: Cell,
     cost: f64,
-    model: Cell,
+    /// The place in [`Messages::models`].
+    model: usize,
 }
 
-/// The assistant messages since a moment, in the order they were found. The
-/// current table's copy of a message takes the place of the old table's.
-fn read_messages(file: &Path, since: i64) -> rusqlite::Result<Vec<Message>> {
+/// The assistant messages in the order they were found.
+#[derive(Default)]
+struct Messages {
+    list: Vec<Message>,
+    /// The place in `list` of each id.
+    places: HashMap<u64, usize>,
+    /// Without the repeats: messages in a row mostly have the same model.
+    models: Vec<Cell>,
+}
+
+impl Messages {
+    /// A later copy of a message takes the place of the earlier one.
+    fn add(&mut self, id: &str, message: Message) {
+        match self.places.entry(fingerprint(id)) {
+            Entry::Occupied(place) => self.list[*place.get()] = message,
+            Entry::Vacant(place) => {
+                place.insert(self.list.len());
+                self.list.push(message);
+            }
+        }
+    }
+
+    fn model(&mut self, model: Cell) -> usize {
+        if self.models.last() != Some(&model) {
+            self.models.push(model);
+        }
+        self.models.len() - 1
+    }
+}
+
+/// The assistant messages since a moment. The current table's copy of a
+/// message takes the place of the old table's.
+fn read_messages(file: &Path, since: i64) -> rusqlite::Result<Messages> {
     // Without `SQLITE_OPEN_URI`: a `?` or `#` in a folder name is just a name.
     let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX;
     let db = Connection::open_with_flags(file, flags)?;
     // A refresh never waits for a locked database; rusqlite's default is 5 s per table.
     db.busy_timeout(Duration::ZERO)?;
-    let mut places = HashMap::new();
-    let mut messages = Vec::new();
+    let mut messages = Messages::default();
+    let mut read = Vec::new();
     for (table, is_assistant) in TABLES {
-        // Missing in this OpenCode version, or a row that cannot be read: skip the table.
-        let Ok(rows) = read_table(&db, table, is_assistant, since) else {
+        // Missing in this OpenCode version: skip the table.
+        let Ok(mut table) = db.prepare(&query(table, is_assistant)) else {
             continue;
         };
-        for (id, message) in rows {
-            match places.get(&id) {
-                Some(&place) => messages[place] = message,
-                None => {
-                    places.insert(id, messages.len());
-                    messages.push(message);
-                }
+        if add_table(&mut table, since, &mut messages).is_ok() {
+            read.push(table);
+            continue;
+        }
+        // Half a table is never counted. Reading the others again is rare, and
+        // holding every table on its own would need far more memory.
+        messages = Messages::default();
+        for table in &mut read {
+            if add_table(table, since, &mut messages).is_err() {
+                return Ok(Messages::default());
             }
         }
     }
     Ok(messages)
 }
 
-/// Every row or none, so half a table is never counted.
-fn read_table(
-    db: &Connection,
-    table: &str,
-    is_assistant: &str,
-    since: i64,
-) -> Result<Vec<(String, Message)>, String> {
-    let sql = format!(
+fn query(table: &str, is_assistant: &str) -> String {
+    format!(
         "select id, time_created,
                 json_extract(data,'$.tokens.input'),
                 json_extract(data,'$.tokens.output'),
@@ -214,11 +250,13 @@ fn read_table(
                 coalesce(json_extract(data,'$.modelID'), json_extract(data,'$.model.id'))
            from {table}
           where time_created >= ? and {is_assistant}"
-    );
+    )
+}
+
+/// Fails at a row that cannot be read, after adding the rows before it.
+fn add_table(table: &mut Statement, since: i64, messages: &mut Messages) -> Result<(), String> {
     let text = |error: rusqlite::Error| error.to_string();
-    let mut statement = db.prepare(&sql).map_err(text)?;
-    let mut rows = statement.query([since]).map_err(text)?;
-    let mut messages = Vec::new();
+    let mut rows = table.query([since]).map_err(text)?;
     while let Some(row) = rows.next().map_err(text)? {
         let cell = |index| Cell::read(row.get_ref(index).map_err(text)?);
         let (input, output, reasoning) = (cell(2)?, cell(3)?, cell(4)?);
@@ -228,17 +266,17 @@ fn read_table(
                 .plus(&output.or_zero())
                 .plus(&reasoning.or_zero()),
             cost: cell(5)?.or_zero().number(),
-            model: cell(6)?,
+            model: messages.model(cell(6)?),
         };
-        messages.push((cell(0)?.text(), message));
+        messages.add(&cell(0)?.text(), message);
     }
-    Ok(messages)
+    Ok(())
 }
 
 // ------------------------------------------------------------- the reading
 
 impl OpenCode {
-    fn reading(&self, messages: &[Message], now: i64) -> Value {
+    fn reading(&self, messages: &Messages, now: i64) -> Value {
         let midnight = |at| start_of_day(at, self.utc_offset);
         let today = midnight(now) as f64;
         let week = (now - 7 * DAY) as f64;
@@ -250,7 +288,7 @@ impl OpenCode {
         let mut cost = 0.0;
         let mut latest: Option<&Message> = None;
 
-        for message in messages {
+        for message in &messages.list {
             let add = |total: &mut Cell| *total = total.plus(&message.tokens);
             let at = message.at;
             add(&mut in_month);
@@ -291,7 +329,7 @@ impl OpenCode {
             // As in Electron, the bar of a day with a count in text stays empty.
             _ => json!(0),
         });
-        let model = latest.map_or(Cell::Null, |latest| latest.model.clone());
+        let model = latest.map_or(Cell::Null, |latest| messages.models[latest.model].clone());
         json!({
             "state": State::Ok,
             "source": "local",
