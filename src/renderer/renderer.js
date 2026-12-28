@@ -238,6 +238,8 @@ function render() {
 
 /** The window is sized to the card. The body (card plus 8px padding) is measured as drawn, zoom included. */
 function reportHeight() {
+  // Until the first state is drawn the card is only its header, and the window would shrink to that.
+  if (!list.childNodes.length) return;
   api.resize(document.body.getBoundingClientRect().height);
 }
 
