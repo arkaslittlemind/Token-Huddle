@@ -150,10 +150,13 @@ fn create<R: Runtime>(app: &AppHandle<R>, focus: bool) -> tauri::Result<()> {
         })
         .build()?;
     webview::use_little_memory(&window);
-    window_events::watch(&window);
-    placement::open(&window);
     hide_on_close(&window);
-    Ok(())
+    // The window belongs to the main thread, and Windows lets only that thread
+    // watch it. At the start this is the main thread already.
+    app.run_on_main_thread(move || {
+        window_events::watch(&window);
+        placement::open(&window);
+    })
 }
 
 /// The app lives in the tray: closing the widget (Alt+F4) hides it and does not quit.

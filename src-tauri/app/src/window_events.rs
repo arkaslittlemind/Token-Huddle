@@ -44,6 +44,7 @@ mod hook {
             if !SetWindowSubclass(hwnd, Some(procedure::<R>), SUBCLASS_ID, data as usize).as_bool()
             {
                 drop(Box::from_raw(data));
+                debug_assert!(false, "watch must run on the window's thread");
             }
         }
     }
