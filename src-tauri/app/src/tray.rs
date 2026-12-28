@@ -15,7 +15,9 @@ use tauri::{
 };
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
-use crate::{Shared, lock, push, refresh, settings_window, taskbar_theme, widget};
+use crate::{
+    Shared, lock, login_item::LoginItem, push, refresh, settings_window, taskbar_theme, widget,
+};
 
 const TRAY: &str = "tray";
 const HOTKEY: &str = "CommandOrControl+Alt+H";
@@ -42,10 +44,12 @@ pub(crate) fn setup<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
 pub fn menu<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let widget_visible = widget::is_shown(app);
     let hotkey_ready = app.try_state::<HotkeyReady>().is_some_and(|s| s.0);
+    let open_at_login = app.try_state::<LoginItem>().map(|item| item.is_on());
     let items = menu::build(State {
         settings: &lock(&app.state::<Shared>()).settings,
         widget_visible,
         hotkey_ready,
+        open_at_login,
     });
     let items = native(app, &items)?;
     Menu::with_items(app, &refs(&items))
@@ -114,6 +118,11 @@ pub fn click<R: Runtime>(app: &AppHandle<R>, id: &str) {
         menu::TOGGLE_WIDGET => widget::toggle(app),
         menu::REFRESH => refresh::spawn(app, true),
         menu::OPEN_SETTINGS => settings_window::open(app),
+        menu::START_WITH_WINDOWS => {
+            if let Some(item) = app.try_state::<LoginItem>() {
+                item.set(!item.is_on());
+            }
+        }
         menu::QUIT => app.exit(0),
         _ => change(app, id),
     }
