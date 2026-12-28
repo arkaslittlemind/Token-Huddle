@@ -1,7 +1,7 @@
 # Installs, updates, upgrades and uninstalls the Tauri build and checks what
 # each step leaves behind. It changes the Windows user it runs as (Start menu,
-# uninstall entry, %LOCALAPPDATA%\Token Huddle), so it only runs on a
-# throwaway GitHub Actions runner. Build the setup first: npm run tauri:dist
+# uninstall entry, login entry, %LOCALAPPDATA%\Token Huddle), so it only runs
+# on a throwaway GitHub Actions runner. Build the setup first: npm run tauri:dist
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true') { throw 'This replaces an installed Token Huddle. It only runs in GitHub Actions.' }
 
@@ -13,6 +13,10 @@ $dir = "$env:LOCALAPPDATA\Token Huddle"
 $exe = "$dir\token-huddle.exe"
 $shortcut = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Token Huddle.lnk"
 $uninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Token Huddle'
+$runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+$approvedKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
+$settingsFile = "$env:APPDATA\Token Huddle\settings.json"
+$claude = "$env:RUNNER_TEMP\claude"
 
 function Assert($ok, $what) {
   if (-not $ok) { throw "FAILED: $what" }
@@ -25,8 +29,38 @@ function Invoke-Exe($file, $arguments) {
   Assert ($process.ExitCode -eq 0) "$(Split-Path $file -Leaf) $arguments exits 0"
 }
 
-# A stand-in for the installed app that records how it is started. The real
-# app leaves no trace of --uninstall-cleanup until #26.
+# The user turned on "Start with Windows" and connected Claude Code. $loginExe:
+# the copy of Token Huddle that starts with Windows.
+function Set-Connected($loginExe = $exe) {
+  foreach ($key in $runKey, $approvedKey) { if (-not (Test-Path $key)) { $null = New-Item $key -Force } }
+  Set-ItemProperty $runKey -Name $appId -Value "`"$loginExe`""
+  Set-ItemProperty $approvedKey -Name $appId -Value ([byte[]](2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)) -Type Binary
+  Set-ItemProperty $runKey -Name 'Another program' -Value 'another.exe'
+  $null = New-Item $claude, (Split-Path $settingsFile) -ItemType Directory -Force
+  $card = @{ key = 'claude'; provider = 'claude'; options = @{ home = $claude } }
+  @{ instances = @($card) } | ConvertTo-Json -Depth 5 | Set-Content $settingsFile -Encoding ascii
+  $command = 'powershell -NoProfile -ExecutionPolicy Bypass -File "C:/x/token-huddle-statusline.ps1" "C:/x/claude-claude.json"'
+  @{ theme = 'dark'; statusLine = @{ type = 'command'; command = $command } } |
+    ConvertTo-Json | Set-Content "$claude\settings.json" -Encoding ascii
+}
+function Get-LoginCommand { (Get-ItemProperty $runKey).$appId }
+function Get-ClaudeSettings { Get-Content "$claude\settings.json" -Raw | ConvertFrom-Json }
+function Assert-LoginItemOff {
+  Assert ($null -eq (Get-LoginCommand)) 'the login entry is gone'
+  Assert ($null -eq (Get-ItemProperty $approvedKey).$appId) "Task Manager's switch for it is gone"
+  Assert ((Get-ItemProperty $runKey).'Another program' -eq 'another.exe') "another program's login entry is still there"
+}
+function Assert-Disconnected {
+  $settings = Get-ClaudeSettings
+  Assert ($null -eq $settings.statusLine) "the status line is gone from Claude Code's settings"
+  Assert ($settings.theme -eq 'dark') "Claude Code's other settings are still there"
+}
+function Assert-StillConnected {
+  Assert ((Get-LoginCommand) -eq "`"$exe`"") 'the login entry still starts the installed app'
+  Assert ($null -ne (Get-ClaudeSettings).statusLine) 'Claude Code is still connected'
+}
+
+# A stand-in for the installed app that records how it is started.
 $env:STARTS_LOG = "$env:RUNNER_TEMP\starts.log"
 $recorder = "$env:RUNNER_TEMP\recorder.exe"
 Add-Type -OutputType WindowsApplication -OutputAssembly $recorder -TypeDefinition @'
@@ -57,18 +91,39 @@ $link = (New-Object -ComObject Shell.Application).NameSpace((Split-Path $shortcu
 Assert ($link.ExtendedProperty('System.AppUserModel.ID') -eq $appId) "the Start menu shortcut carries the AppUserModelID $appId"
 Assert ($link.GetLink.Path -eq $exe) 'the Start menu shortcut starts the installed app'
 
-Write-Host '--- The installed app with --uninstall-cleanup'
-$process = Start-Process $exe '--uninstall-cleanup' -PassThru
-$null = $process.Handle # Without it, ExitCode stays empty after WaitForExit.
-Assert ($process.WaitForExit(10000)) 'it ends within 10 s'
-Assert ($process.ExitCode -eq 0) 'it exits 0'
+function Invoke-Cleanup {
+  $process = Start-Process $exe '--uninstall-cleanup' -PassThru
+  $null = $process.Handle # Without it, ExitCode stays empty after WaitForExit.
+  Assert ($process.WaitForExit(10000)) 'the cleanup ends within 10 s'
+  Assert ($process.ExitCode -eq 0) 'the cleanup exits 0'
+}
+
+Write-Host '--- The installed app with --uninstall-cleanup, beside an open one'
+Set-Connected 'C:\Another copy\Token Huddle.exe'
+$app = Start-Process $exe -PassThru
+Start-Sleep -Seconds 5
+Assert (-not $app.HasExited) 'the app is open'
+Invoke-Cleanup
+Assert-LoginItemOff
+Assert-Disconnected
+Assert (-not $app.HasExited) 'the app is still open'
+Stop-Process -Id $app.Id -Force
+$app.WaitForExit()
+
+Write-Host '--- The same with settings that cannot be read'
+Set-Connected
+Set-Content $settingsFile '{ not json' -Encoding ascii
+Invoke-Cleanup
+Assert-LoginItemOff
 
 Write-Host '--- Update mode, as the in-app updater installs'
+Set-Connected
 Set-Traps
 Invoke-Exe $setup '/P /UPDATE'
 Assert (Test-RealApp) 'the update replaced the app'
 Assert (-not (Test-Uninstalled)) 'the update did not run the uninstaller'
 Assert (-not (Test-Path $env:STARTS_LOG)) 'the update did not run the cleanup'
+Assert-StillConnected
 
 Write-Host '--- A setup that uninstalls the old version before it installs'
 Set-Traps
@@ -76,13 +131,15 @@ Invoke-Exe $setup '/P'
 Assert (Test-RealApp) 'the setup replaced the app'
 Assert (Test-Uninstalled) 'the setup ran the old uninstaller'
 Assert (-not (Test-Path $env:STARTS_LOG)) 'the old uninstaller did not run the cleanup'
+Assert-StillConnected
 
 Write-Host '--- Uninstall'
-Set-Traps
 Invoke-Exe "$dir\uninstall.exe" '/S'
 $deadline = (Get-Date).AddSeconds(60)
 while ((Test-Path $uninstallKey) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 500 }
 Assert (-not (Test-Path $uninstallKey)) 'the uninstall entry is gone'
 Assert (-not (Test-Path $shortcut)) 'the Start menu shortcut is gone'
 Assert (-not (Test-Path $exe)) 'the app is gone'
-Assert ((Get-Content $env:STARTS_LOG -Raw).Trim() -eq '--uninstall-cleanup') 'the uninstaller ran the cleanup once'
+Assert-LoginItemOff
+Assert-Disconnected
+Assert (Test-Path $settingsFile) "Token Huddle's own settings are kept"

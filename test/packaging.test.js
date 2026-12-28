@@ -42,6 +42,8 @@ test('Token Huddle keeps its data folder on uninstall', () => {
 test('the Tauri build keeps the 0.1.x app id, name and version source', () => {
   // The Start menu shortcut carries the identifier, which Windows toasts need.
   assert.equal(tauri.identifier, pkg.build.appId);
+  // "Start with Windows" has to find the entry that 0.1.x wrote.
+  assert.ok(read('src-tauri/app/src/login_item.rs').includes(`const NAME: PCWSTR = w!("${pkg.build.appId}");`));
   assert.equal(tauri.productName, pkg.productName);
   assert.equal(path.resolve(root, 'src-tauri/app', tauri.version), path.join(root, 'package.json'));
   assert.equal(bundle.publisher, pkg.author);

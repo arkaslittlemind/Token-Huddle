@@ -17,6 +17,7 @@ fn build(settings: &Settings) -> Vec<Item> {
         settings,
         widget_visible: true,
         hotkey_ready: true,
+        open_at_login: Some(false),
         update: &updates::present(&updates::State::default(), INSTALLED),
     })
 }
@@ -103,7 +104,7 @@ fn the_menu_has_the_items_and_labels_of_electron_in_the_same_order() {
             "  [ ] 115%",
             "  [ ] 130%",
             "[ ] Local files only (do not ask Codex for live limits)",
-            "[ ] Start with Windows (off)",
+            "[ ] Start with Windows",
             "[x] Automatically check for updates",
             "---",
             "Quit Token Huddle",
@@ -118,6 +119,7 @@ fn a_hotkey_that_another_app_holds_is_named_in_the_first_item() {
         settings: &settings,
         widget_visible: true,
         hotkey_ready: false,
+        open_at_login: Some(false),
         update: &updates::present(&updates::State::default(), INSTALLED),
     });
 
@@ -134,6 +136,7 @@ fn a_hidden_widget_is_offered_to_be_shown() {
         settings: &settings,
         widget_visible: false,
         hotkey_ready: true,
+        open_at_login: Some(false),
         update: &updates::present(&updates::State::default(), INSTALLED),
     });
 
@@ -160,6 +163,7 @@ fn an_update_is_offered_after_refresh_now_and_only_an_offer_can_be_clicked() {
             settings: &settings,
             widget_visible: true,
             hotkey_ready: true,
+            open_at_login: Some(false),
             update: &updates::present(&state, INSTALLED),
         });
         assert_eq!(outline(&items)[2..4], ["Refresh now", shown]);
@@ -168,6 +172,27 @@ fn an_update_is_offered_after_refresh_now_and_only_an_offer_can_be_clicked() {
         {
             assert_eq!(id, menu::UPDATE);
         }
+    }
+}
+
+#[test]
+fn start_with_windows_shows_the_login_item() {
+    let settings = Settings::default();
+    for (open_at_login, line) in [
+        (Some(true), "[x] Start with Windows"),
+        (Some(false), "[ ] Start with Windows"),
+        // A build that has no login item.
+        (None, "[ ] Start with Windows (off)"),
+    ] {
+        let items = menu::build(State {
+            settings: &settings,
+            widget_visible: true,
+            hotkey_ready: true,
+            open_at_login,
+            update: &updates::present(&updates::State::default(), INSTALLED),
+        });
+
+        assert!(outline(&items).contains(&line.to_owned()), "{line}");
     }
 }
 

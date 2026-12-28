@@ -11,6 +11,7 @@ pub const TOGGLE_WIDGET: &str = "toggle-widget";
 pub const REFRESH: &str = "refresh";
 pub const UPDATE: &str = "update";
 pub const OPEN_SETTINGS: &str = "settings";
+pub const START_WITH_WINDOWS: &str = "start-with-windows";
 pub const QUIT: &str = "quit";
 
 const THEMES: [(&str, &str); 3] = [("system", "System"), ("light", "Light"), ("dark", "Dark")];
@@ -43,6 +44,8 @@ pub struct State<'a> {
     pub widget_visible: bool,
     /// False when another app already holds the hotkey; the menu says so.
     pub hotkey_ready: bool,
+    /// Whether the login item is on; `None` when this build has none.
+    pub open_at_login: Option<bool>,
     pub update: &'a updates::View,
 }
 
@@ -129,12 +132,11 @@ pub fn build(state: State<'_>) -> Vec<Item> {
             "Local files only (do not ask Codex for live limits)",
             settings.local_only,
         ),
-        // Off until the login item is ported (#26).
         Item::Check {
-            id: "start-with-windows".to_owned(),
+            id: START_WITH_WINDOWS.to_owned(),
             label: "Start with Windows".to_owned(),
-            enabled: false,
-            checked: false,
+            enabled: state.open_at_login.is_some(),
+            checked: state.open_at_login == Some(true),
         },
         check(
             "check-updates",

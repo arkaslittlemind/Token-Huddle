@@ -3,6 +3,7 @@
 
 pub mod alerts;
 pub mod appearance;
+pub mod cleanup;
 pub mod debounce;
 pub mod demo;
 pub mod desktop;

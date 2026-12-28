@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Tauri build shows your Claude Code card: token totals from the local session records, subscription limits when the status line is connected, and one card per account, read every 60 seconds and on refresh.
 - The Tauri build shows your OpenCode card: tokens for today, 7 days and 30 days, the 30-day cost and the 7-day bars, read from OpenCode's local database without changing it.
 - The Tauri build places the widget as Electron does: the saved position or the bottom-right corner, growing upward with its content, edge snapping at the end of a drag, and back into view after a monitor, resolution, scaling or taskbar change.
-- The Tauri build has the tray icon, the options menu, the Ctrl+Alt+H hotkey and the single instance of the Electron app. The tray icon follows the light or dark theme of the taskbar. "Start with Windows" is turned off in this menu until that part is moved too.
+- The Tauri build has the tray icon, the options menu, the Ctrl+Alt+H hotkey and the single instance of the Electron app. The tray icon follows the light or dark theme of the taskbar.
 - The Tauri build has the settings window of the Electron app: the first-run welcome, showing and hiding cards, their order, adding and removing accounts, the alert switch for each card, and the alert levels.
 - The Tauri build connects Claude Code as Electron does: it shows the full change first, keeps a backup, and adds the same status line script, so a connection made by 0.1.x stays connected. Disconnect undoes it, "Copy prefix" is for a status line of your own, and removing an account disconnects it first.
 - The Tauri build shows the threshold alerts of the Electron app as Windows notifications, once per limit until it resets, also across restarts and the move from 0.1.x. Selecting one shows the widget.
@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Screenshots of the Tauri widget with the flags of the Electron command (`npm run tauri:screenshot`), in debug builds only.
 - A memory gate for 0.2.0 (`npm run tauri:gate`): it measures the packaged Tauri build beside the Electron 0.1.4 baseline and fails when a scenario uses more than half the memory or the installer is over 15 MB.
 - The Tauri build needs less than half the memory of Electron: WebView2 runs without graphics acceleration and in its low memory mode, and large Claude Code and OpenCode histories are read in much less memory. Hiding the widget now closes its window, so it takes about a second to come back.
+- The Tauri build has the "Start with Windows" switch of the Electron app, with the same Windows login entry, so the setting is not lost with the move from 0.1.x. Uninstalling it turns that off and disconnects Claude Code, as the Electron uninstaller does.
 - The Tauri build checks for updates as Electron does: 30 seconds after the start, then every 6 hours, and when you click "Check for updates". "Install update" downloads, installs and restarts only when you click it, and the portable app links to the download. An update must carry this project's signature for exactly its version. The release workflow can build and sign these updates from 0.2.0 on; 0.1.x releases still ship the Electron packages.
 
 ### Changed

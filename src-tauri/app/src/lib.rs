@@ -3,9 +3,11 @@
 
 #[cfg(windows)]
 mod apartment;
+pub mod cleanup;
 pub mod clipboard;
 pub mod consent;
 pub mod folder_picker;
+pub mod login_item;
 mod placement;
 pub mod refresh;
 pub mod releases;
@@ -22,7 +24,7 @@ mod window_events;
 
 use std::{
     collections::BTreeMap,
-    path::PathBuf,
+    path::{Path, PathBuf},
     sync::{Mutex, MutexGuard, PoisonError},
 };
 
@@ -38,6 +40,7 @@ use tauri::{
     WindowEvent,
 };
 
+use login_item::LoginItem;
 use refresh::Refresher;
 
 const WIDGET: &str = "widget";
@@ -62,9 +65,8 @@ impl Huddle {
         let _ = settings::save(&self.file, &self.settings);
     }
 
-    /// Where Token Huddle keeps what the tools hand it.
     fn data_dir(&self) -> PathBuf {
-        self.file.with_file_name("bridge")
+        data_dir(&self.file)
     }
 
     fn widget_width(&self) -> i32 {
@@ -225,6 +227,11 @@ fn settings_file() -> PathBuf {
         .join("settings.json")
 }
 
+/// Where Token Huddle keeps what the tools hand it.
+fn data_dir(settings_file: &Path) -> PathBuf {
+    settings_file.with_file_name("bridge")
+}
+
 pub fn run() {
     let args: Vec<String> = std::env::args().collect();
     let launch = Launch::from_env(&args, |name| std::env::var(name).ok());
@@ -247,6 +254,9 @@ pub fn run() {
             widget::open(app.handle())?;
             tray::setup(app.handle())?;
             toasts::setup(app.handle());
+            if let Some(item) = LoginItem::installed() {
+                app.manage(item);
+            }
             if !tauri::is_dev() {
                 app.manage(updates::Package {
                     portable: cfg!(feature = "portable"),
