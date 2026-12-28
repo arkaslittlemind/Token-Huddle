@@ -16,7 +16,7 @@ use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 
 use super::{
     Stat, State,
-    util::{DAY, MAX_SAFE_INTEGER, compact_number, start_of_day, utc_offset},
+    util::{DAY, MAX_SAFE_INTEGER, compact_number, fingerprint, start_of_day, utc_offset},
 };
 
 pub struct Sessions {
@@ -69,8 +69,8 @@ impl Signature {
 }
 
 struct Record {
-    /// Request id and message id: copies of one answer share both.
-    id: (Box<str>, Box<str>),
+    /// Of the request id and the message id: copies of one answer share both.
+    id: u64,
     time: i64,
     tokens: u64,
 }
@@ -118,7 +118,7 @@ fn record(entry: &Object, message: &Object, usage: &RawValue) -> Option<Record> 
         tokens += count(&usage, key)?;
     }
     (tokens as f64 <= MAX_SAFE_INTEGER).then(|| Record {
-        id: (string(entry.get("requestId")).unwrap_or_default(), id),
+        id: fingerprint((string(entry.get("requestId")).unwrap_or_default(), id)),
         time: ms(time),
         tokens,
     })
@@ -256,10 +256,10 @@ pub fn read_sessions(home: &Path, cache: &mut SessionCache, now: i64) -> Session
 const NO_RECORDS: &str = "No local token records yet. Run a Claude Code turn";
 
 fn total(files: &[(PathBuf, SessionFile)], found: bool, failed: bool, now: i64) -> Sessions {
-    let mut seen: HashMap<&(Box<str>, Box<str>), &Record> = HashMap::new();
+    let mut seen: HashMap<u64, &Record> = HashMap::new();
     let records = files.iter().flat_map(|(_, file)| &file.records);
     for record in records.filter(|record| record.time <= now) {
-        let latest = seen.entry(&record.id).or_insert(record);
+        let latest = seen.entry(record.id).or_insert(record);
         if record.time >= latest.time {
             *latest = record;
         }

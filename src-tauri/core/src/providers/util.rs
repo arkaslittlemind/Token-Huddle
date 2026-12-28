@@ -1,5 +1,7 @@
 //! Helpers the providers share. Ported from src/main/providers/util.js.
 
+use std::hash::{DefaultHasher, Hash, Hasher};
+
 use serde::Serialize;
 use serde_json::Value;
 use time::{OffsetDateTime, UtcOffset};
@@ -120,4 +122,12 @@ pub fn start_of_day(at: i64, utc_offset: impl Fn(i64) -> i64) -> i64 {
     } else {
         day - before
     }
+}
+
+/// A number in the place of an id, so that a large history fits in little
+/// memory. Among 100,000 ids, the chance that two share one is below one in a billion.
+pub(crate) fn fingerprint(id: impl Hash) -> u64 {
+    let mut hasher = DefaultHasher::new();
+    id.hash(&mut hasher);
+    hasher.finish()
 }
