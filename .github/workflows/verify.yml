@@ -82,3 +82,8 @@ jobs:
         shell: powershell
         timeout-minutes: 5
         run: ./scripts/check-tauri-installer.ps1
+      # Downloads the published 0.1.4 and moves it to this build.
+      - name: Handover from the Electron install
+        shell: powershell
+        timeout-minutes: 10
+        run: ./scripts/check-handover.ps1
