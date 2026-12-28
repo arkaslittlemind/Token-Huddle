@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
+const { publicKey } = require('../scripts/latest-json');
 const { outputNames, checkInstallerSize } = require('../scripts/tauri-dist');
 
 const root = path.join(__dirname, '..');
@@ -61,7 +62,9 @@ test('the Tauri build takes updates only from the releases of this project, sign
   const { owner, repo } = pkg.build.publish;
   assert.deepEqual(Object.keys(tauri.plugins), ['updater']);
   const { pubkey, ...updater } = tauri.plugins.updater;
-  assert.equal(typeof pubkey, 'string');
+  // The release key. Installed copies trust only this one, so another key here
+  // would leave them without updates.
+  assert.equal(publicKey(pubkey).id, 'cca3e24ce819ffff');
   // The whole of it, so that no other server and no "dangerous" option gets in.
   assert.deepEqual(updater, {
     endpoints: [`https://github.com/${owner}/${repo}/releases/latest/download/latest.json`],

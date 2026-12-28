@@ -35,7 +35,7 @@
   "plugins": {
     "updater": {
       "endpoints": ["https://github.com/arkaslittlemind/token-huddle/releases/latest/download/latest.json"],
-      "pubkey": "PLACEHOLDER: the public key of the release signing key (see README, Releasing)",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEZGRkYxOUU4NENFMkEzQ0MKUldUTW8rSk02Qm4vLzNWS3Q2cGNHUlJBdm5qdVZJaDg0MEtZNUd3bkVLUUxCNlNDS1R0V3FYSUMK",
       "requireSignedVersion": true,
       "windows": {
         "installMode": "passive"
