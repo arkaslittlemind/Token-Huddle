@@ -20,7 +20,7 @@ $claude = "$env:RUNNER_TEMP\claude"
 
 function Assert($ok, $what) {
   if (-not $ok) { throw "FAILED: $what" }
-  Write-Host "$(Get-Date -Format HH:mm:ss) ok - $what"
+  Write-Host "ok - $what"
 }
 
 # Polls $test until it answers something, for at most $seconds.
@@ -34,11 +34,11 @@ function Wait-For($seconds, $test) {
 }
 
 # Not Start-Process -Wait: that also waits for an app that the setup starts.
-function Invoke-Setup($file, $arguments, $from = $env:RUNNER_TEMP) {
+function Invoke-Setup($file, $arguments, $from = $env:RUNNER_TEMP, $exitCode = 0) {
   $process = Start-Process $file $arguments -WorkingDirectory $from -PassThru
   $null = $process.Handle # Without it, ExitCode stays empty after WaitForExit.
   Assert ($process.WaitForExit(120000)) "$(Split-Path $file -Leaf) $arguments ends within 2 minutes"
-  Assert ($process.ExitCode -eq 0) "$(Split-Path $file -Leaf) $arguments exits 0"
+  Assert ($process.ExitCode -eq $exitCode) "$(Split-Path $file -Leaf) $arguments exits $exitCode"
 }
 
 function Get-LoginCommand { (Get-ItemProperty $runKey).$appId }

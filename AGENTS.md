@@ -123,8 +123,9 @@ directly.
   `dist/`; local only, never publishes)
 - Build the Tauri packages: `npm run tauri:dist` (the same two names in
   `dist/tauri/`; local only; fails when the installer is over 15 MB). CI also
-  installs, updates and uninstalls it (`scripts/check-tauri-installer.ps1`,
-  which refuses to run outside GitHub Actions)
+  installs, updates and uninstalls it (`scripts/check-tauri-installer.ps1`) and
+  moves the published 0.1.4 to it (`scripts/check-handover.ps1`); both refuse to
+  run outside GitHub Actions
 - Memory gate for 0.2.0: `npm run tauri:gate -- "--baseline-executable=<exe>"
   --baseline-commit=<sha>` after `npm run tauri:dist`. The baseline is an
   Electron profiling build (`node scripts/profile-package.js`). It runs both
@@ -135,7 +136,8 @@ directly.
   matching `CHANGELOG.md` section; `.github/workflows/release.yml` builds a
   draft GitHub Release (see README "Releasing"). `v0.1.*` ships Electron, later
   versions the Tauri packages with a signed `latest.json`
-  (`scripts/latest-json.js`)
+  (`scripts/latest-json.js`) and the `latest.yml` that moves 0.1.x to them
+  (`scripts/latest-yml.js`, not in pre-releases)
 - Screenshot the widget: `npm run screenshot -- out.png` (add `--real` for real
   data, `--settings` to also capture the settings window, `--view=compact` for
   the compact widget; uses a separate

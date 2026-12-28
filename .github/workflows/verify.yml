@@ -86,15 +86,4 @@ jobs:
       - name: Handover from the Electron install
         shell: powershell
         timeout-minutes: 10
-        run: |
-          Start-Transcript "$env:RUNNER_TEMP\handover.log" -IncludeInvocationHeader | Out-Null
-          try { ./scripts/check-handover.ps1 } catch {
-            Write-Host "$_"
-            Get-CimInstance Win32_Process | Sort-Object CreationDate | Select-Object -Last 40 | ForEach-Object { Write-Host "$($_.CreationDate.ToString('HH:mm:ss')) $($_.ProcessId) $($_.ParentProcessId) $($_.CommandLine)" }
-            throw
-          } finally { Stop-Transcript | Out-Null }
-      - if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: handover-log
-          path: ${{ runner.temp }}/handover.log
+        run: ./scripts/check-handover.ps1

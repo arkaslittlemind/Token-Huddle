@@ -176,6 +176,10 @@ Assert (Wait-For 60 { -not (Test-Path $uninstallKey) }) 'the Tauri build is unin
 Install-Electron
 Set-Login "`"$oldExe`""
 $oldFiles = @(Get-ChildItem $oldDir -Recurse -File).Count
+# The old uninstaller would take the new app with it. 2: a setup that stopped itself.
+Invoke-Setup $setup "/S /D=$oldDir\Token Huddle" -exitCode 2
+Assert (-not (Test-Path $uninstallKey)) 'a setup into the folder of 0.1.4 installs nothing'
+Assert (@(Get-ChildItem $oldDir -Recurse -File).Count -eq $oldFiles) 'and leaves 0.1.4 as it is'
 $lock = [IO.File]::Open("$oldDir\resources\app.asar", 'Open', 'Read', 'None')
 Invoke-Setup $downloaded $updaterArguments $oldDir
 $app = Wait-For 30 { Get-ProcessIn $dir | Select-Object -First 1 }
