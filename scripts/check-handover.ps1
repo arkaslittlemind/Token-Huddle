@@ -279,6 +279,11 @@ Write-Host '--- An update that finishes it brings back no shortcut that the user
 Install-Electron
 Remove-Item $shortcut, $desktopLink
 Start-Electron
+# Electron writes it once in each run (EnsureShortcut), so remove it after that.
+Assert (Wait-For 30 { (Test-Path $shortcut) -and (Get-Shortcut $shortcut).Target -eq $oldExe }) '0.1.4 itself made its Start menu entry again'
+Remove-Item $shortcut
+Start-Sleep -Seconds 2
+Assert (-not (Test-Path $shortcut)) 'there is no Start menu entry right before the setup'
 Invoke-Setup $setup '/P /UPDATE'
 Assert (-not (Test-Path $oldDir)) 'the folder of 0.1.4 is gone'
 Assert (-not (Test-Path $shortcut)) 'there is still no Start menu entry'
