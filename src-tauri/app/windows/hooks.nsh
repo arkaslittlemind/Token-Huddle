@@ -33,6 +33,24 @@
 Var ElectronDir
 ; 1 when the desktop shortcut starts 0.1.x.
 Var ElectronDesktopLink
+; 1 while 0.1.x is open.
+Var ElectronOpen
+
+; Checks up to `times` times, twice a second. Windows refuses to open the file of
+; a running program for writing.
+!macro WaitForElectronToClose times
+  StrCpy $ElectronOpen 1
+  ${For} $1 1 ${times}
+    ClearErrors
+    FileOpen $2 "$ElectronDir\${ELECTRON_EXE}" a
+    ${IfNot} ${Errors}
+      FileClose $2
+      StrCpy $ElectronOpen 0
+      ${ExitFor}
+    ${EndIf}
+    Sleep 500
+  ${Next}
+!macroend
 
 !macro NSIS_HOOK_PREINSTALL
   StrCpy $ElectronDir ""
@@ -66,21 +84,29 @@ Var ElectronDesktopLink
       ${If} $ElectronDesktopLink <> 1
         StrCpy $NoShortcutMode 1
       ${EndIf}
-      ; The app closes itself after it has started the setup. Windows refuses
-      ; to open its file for writing until then.
-      ${For} $1 1 10
-        ClearErrors
-        FileOpen $2 "$ElectronDir\${ELECTRON_EXE}" a
-        ${IfNot} ${Errors}
-          FileClose $2
-          ${ExitFor}
-        ${EndIf}
-        Sleep 500
-      ${Next}
+      ; The app closes itself after it has started the setup.
+      !insertmacro WaitForElectronToClose 10
+    ${Else}
+      !insertmacro WaitForElectronToClose 1
     ${EndIf}
-
-    ; Finds the processes by the path of the file, not by their name.
-    !insertmacro CheckIfAppIsRunning "$ElectronDir\${ELECTRON_EXE}" "${PRODUCTNAME}"
+    ${If} $ElectronOpen = 1
+      ${IfNot} ${Silent}
+      ${AndIf} $PassiveMode <> 1
+        MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "${PRODUCTNAME} is open. Select OK to close it and install the new version." IDOK +2
+        Abort
+      ${EndIf}
+      ; Finds the processes by the path of the file, not by their name. Not
+      ; Tauri's CheckIfAppIsRunning: that stops the setup when Windows reports
+      ; an error, which it does for Electron although all its processes ended.
+      ; Whatever is still open then is left to the old uninstaller.
+      !insertmacro RestartManager_StartSession $RestartManagerSession
+      ${If} $RestartManagerSession != ""
+        !insertmacro RestartManager_RegisterFile $RestartManagerSession "$ElectronDir\${ELECTRON_EXE}"
+        !insertmacro RestartManager_Shutdown $RestartManagerSession
+        !insertmacro RestartManager_EndSession $RestartManagerSession
+      ${EndIf}
+      !insertmacro WaitForElectronToClose 10
+    ${EndIf}
   ${EndIf}
 !macroend
 
