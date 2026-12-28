@@ -1,0 +1,2743 @@
+{
+  "events": [
+    {
+      "type": "checking"
+    },
+    {
+      "type": "checking",
+      "manual": true
+    },
+    {
+      "type": "not-available"
+    },
+    {
+      "type": "available",
+      "version": "0.2.0"
+    },
+    {
+      "type": "available",
+      "version": "0.3.0-rc.1"
+    },
+    {
+      "type": "available",
+      "version": "v0.2.0"
+    },
+    {
+      "type": "available",
+      "version": "0.2.0/../x"
+    },
+    {
+      "type": "available",
+      "version": ""
+    },
+    {
+      "type": "install-clicked"
+    },
+    {
+      "type": "progress",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "percent": 41.4
+    },
+    {
+      "type": "progress",
+      "percent": 41.5
+    },
+    {
+      "type": "progress",
+      "percent": 100
+    },
+    {
+      "type": "progress",
+      "percent": 140
+    },
+    {
+      "type": "progress",
+      "percent": -3
+    },
+    {
+      "type": "progress",
+      "percent": null
+    },
+    {
+      "type": "downloaded"
+    },
+    {
+      "type": "error"
+    },
+    {
+      "type": "disabled"
+    }
+  ],
+  "options": [
+    {
+      "packaged": true,
+      "portable": true,
+      "enabled": true
+    },
+    {
+      "packaged": true,
+      "portable": true,
+      "enabled": false
+    },
+    {
+      "packaged": true,
+      "portable": false,
+      "enabled": true
+    },
+    {
+      "packaged": true,
+      "portable": false,
+      "enabled": false
+    },
+    {
+      "packaged": false,
+      "portable": true,
+      "enabled": true
+    },
+    {
+      "packaged": false,
+      "portable": true,
+      "enabled": false
+    },
+    {
+      "packaged": false,
+      "portable": false,
+      "enabled": true
+    },
+    {
+      "packaged": false,
+      "portable": false,
+      "enabled": false
+    }
+  ],
+  "states": [
+    {
+      "busy": false,
+      "checking": false,
+      "next": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      "views": [
+        {
+          "label": null,
+          "clickable": false,
+          "status": "",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": true,
+      "next": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        6,
+        0
+      ],
+      "views": [
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Checking for updates.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Checking for updates.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": true,
+      "next": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        10,
+        10,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        10,
+        0
+      ],
+      "views": [
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Checking for updates.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Checking for updates.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Checking for updates.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Checking for updates.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": false,
+      "next": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        6,
+        0
+      ],
+      "views": [
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Token Huddle is up to date.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Token Huddle is up to date.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": false,
+      "next": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        11,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        0
+      ],
+      "views": [
+        {
+          "label": "Download 0.2.0",
+          "clickable": true,
+          "status": "Version 0.2.0 is available. The portable app cannot update itself: download the new version.",
+          "action": "open-release"
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": "Install update 0.2.0",
+          "clickable": true,
+          "status": "Version 0.2.0 is available.",
+          "action": "install"
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": false,
+      "next": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        12,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        6,
+        0
+      ],
+      "views": [
+        {
+          "label": "Download 0.3.0-rc.1",
+          "clickable": true,
+          "status": "Version 0.3.0-rc.1 is available. The portable app cannot update itself: download the new version.",
+          "action": "open-release"
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": "Install update 0.3.0-rc.1",
+          "clickable": true,
+          "status": "Version 0.3.0-rc.1 is available.",
+          "action": "install"
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": false,
+      "next": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        0
+      ],
+      "views": [
+        {
+          "label": null,
+          "clickable": false,
+          "status": "",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": false,
+      "next": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        10,
+        10,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        10,
+        0
+      ],
+      "views": [
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Token Huddle is up to date.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Token Huddle is up to date.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Token Huddle is up to date.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Token Huddle is up to date.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": false,
+      "next": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        10,
+        10,
+        13,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        10,
+        0
+      ],
+      "views": [
+        {
+          "label": "Download 0.2.0",
+          "clickable": true,
+          "status": "Version 0.2.0 is available. The portable app cannot update itself: download the new version.",
+          "action": "open-release"
+        },
+        {
+          "label": "Download 0.2.0",
+          "clickable": true,
+          "status": "Version 0.2.0 is available. The portable app cannot update itself: download the new version.",
+          "action": "open-release"
+        },
+        {
+          "label": "Install update 0.2.0",
+          "clickable": true,
+          "status": "Version 0.2.0 is available.",
+          "action": "install"
+        },
+        {
+          "label": "Install update 0.2.0",
+          "clickable": true,
+          "status": "Version 0.2.0 is available.",
+          "action": "install"
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": false,
+      "next": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        10,
+        10,
+        14,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10,
+        0
+      ],
+      "views": [
+        {
+          "label": "Download 0.3.0-rc.1",
+          "clickable": true,
+          "status": "Version 0.3.0-rc.1 is available. The portable app cannot update itself: download the new version.",
+          "action": "open-release"
+        },
+        {
+          "label": "Download 0.3.0-rc.1",
+          "clickable": true,
+          "status": "Version 0.3.0-rc.1 is available. The portable app cannot update itself: download the new version.",
+          "action": "open-release"
+        },
+        {
+          "label": "Install update 0.3.0-rc.1",
+          "clickable": true,
+          "status": "Version 0.3.0-rc.1 is available.",
+          "action": "install"
+        },
+        {
+          "label": "Install update 0.3.0-rc.1",
+          "clickable": true,
+          "status": "Version 0.3.0-rc.1 is available.",
+          "action": "install"
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": false,
+      "next": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        0
+      ],
+      "views": [
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Could not check for updates. Try again.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Could not check for updates. Try again.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Could not check for updates. Try again.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Could not check for updates. Try again.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        15,
+        16,
+        17,
+        17,
+        11,
+        11,
+        18,
+        19,
+        11
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.2.0 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        20,
+        21,
+        22,
+        22,
+        12,
+        12,
+        23,
+        24,
+        12
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.3.0-rc.1 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        25,
+        26,
+        27,
+        27,
+        13,
+        13,
+        28,
+        29,
+        13
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.2.0 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        30,
+        31,
+        32,
+        32,
+        14,
+        14,
+        33,
+        34,
+        14
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.3.0-rc.1 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (0%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        11,
+        15,
+        16,
+        17,
+        17,
+        11,
+        11,
+        18,
+        19,
+        15
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.2.0 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        11,
+        15,
+        16,
+        17,
+        17,
+        11,
+        11,
+        18,
+        19,
+        16
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.2.0 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        11,
+        15,
+        16,
+        17,
+        17,
+        11,
+        11,
+        18,
+        19,
+        17
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.2.0 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        19,
+        18
+      ],
+      "views": [
+        {
+          "label": "Restarting to install 0.2.0",
+          "clickable": false,
+          "status": "Restarting to install version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Restarting to install 0.2.0",
+          "clickable": false,
+          "status": "Restarting to install version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Restarting to install 0.2.0",
+          "clickable": false,
+          "status": "Restarting to install version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Restarting to install 0.2.0",
+          "clickable": false,
+          "status": "Restarting to install version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": false,
+      "next": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        11,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        0
+      ],
+      "views": [
+        {
+          "label": "Download 0.2.0",
+          "clickable": true,
+          "status": "Update failed. Try again from the tray or Settings.",
+          "action": "open-release"
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": "Install update 0.2.0",
+          "clickable": true,
+          "status": "Update failed. Try again from the tray or Settings.",
+          "action": "install"
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        12,
+        20,
+        21,
+        22,
+        22,
+        12,
+        12,
+        23,
+        24,
+        20
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.3.0-rc.1 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        12,
+        20,
+        21,
+        22,
+        22,
+        12,
+        12,
+        23,
+        24,
+        21
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.3.0-rc.1 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        12,
+        20,
+        21,
+        22,
+        22,
+        12,
+        12,
+        23,
+        24,
+        22
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.3.0-rc.1 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        24,
+        23
+      ],
+      "views": [
+        {
+          "label": "Restarting to install 0.3.0-rc.1",
+          "clickable": false,
+          "status": "Restarting to install version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Restarting to install 0.3.0-rc.1",
+          "clickable": false,
+          "status": "Restarting to install version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Restarting to install 0.3.0-rc.1",
+          "clickable": false,
+          "status": "Restarting to install version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Restarting to install 0.3.0-rc.1",
+          "clickable": false,
+          "status": "Restarting to install version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": false,
+      "next": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        12,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        0
+      ],
+      "views": [
+        {
+          "label": "Download 0.3.0-rc.1",
+          "clickable": true,
+          "status": "Update failed. Try again from the tray or Settings.",
+          "action": "open-release"
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": "Install update 0.3.0-rc.1",
+          "clickable": true,
+          "status": "Update failed. Try again from the tray or Settings.",
+          "action": "install"
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Update checks are off.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        13,
+        25,
+        26,
+        27,
+        27,
+        13,
+        13,
+        28,
+        29,
+        25
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.2.0 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        13,
+        25,
+        26,
+        27,
+        27,
+        13,
+        13,
+        28,
+        29,
+        26
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.2.0 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        13,
+        25,
+        26,
+        27,
+        27,
+        13,
+        13,
+        28,
+        29,
+        27
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.2.0 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.2.0 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        29,
+        28
+      ],
+      "views": [
+        {
+          "label": "Restarting to install 0.2.0",
+          "clickable": false,
+          "status": "Restarting to install version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Restarting to install 0.2.0",
+          "clickable": false,
+          "status": "Restarting to install version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Restarting to install 0.2.0",
+          "clickable": false,
+          "status": "Restarting to install version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": "Restarting to install 0.2.0",
+          "clickable": false,
+          "status": "Restarting to install version 0.2.0.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": false,
+      "next": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        10,
+        10,
+        13,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        0
+      ],
+      "views": [
+        {
+          "label": "Download 0.2.0",
+          "clickable": true,
+          "status": "Update failed. Try again from the tray or Settings.",
+          "action": "open-release"
+        },
+        {
+          "label": "Download 0.2.0",
+          "clickable": true,
+          "status": "Update failed. Try again from the tray or Settings.",
+          "action": "open-release"
+        },
+        {
+          "label": "Install update 0.2.0",
+          "clickable": true,
+          "status": "Update failed. Try again from the tray or Settings.",
+          "action": "install"
+        },
+        {
+          "label": "Install update 0.2.0",
+          "clickable": true,
+          "status": "Update failed. Try again from the tray or Settings.",
+          "action": "install"
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        14,
+        30,
+        31,
+        32,
+        32,
+        14,
+        14,
+        33,
+        34,
+        30
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.3.0-rc.1 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (41%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        14,
+        30,
+        31,
+        32,
+        32,
+        14,
+        14,
+        33,
+        34,
+        31
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.3.0-rc.1 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (42%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        14,
+        30,
+        31,
+        32,
+        32,
+        14,
+        14,
+        33,
+        34,
+        32
+      ],
+      "views": [
+        {
+          "label": "Downloading update 0.3.0-rc.1 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Downloading update 0.3.0-rc.1 (100%)",
+          "clickable": false,
+          "status": "Downloading version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": true,
+      "checking": false,
+      "next": [
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        34,
+        33
+      ],
+      "views": [
+        {
+          "label": "Restarting to install 0.3.0-rc.1",
+          "clickable": false,
+          "status": "Restarting to install version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Restarting to install 0.3.0-rc.1",
+          "clickable": false,
+          "status": "Restarting to install version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Restarting to install 0.3.0-rc.1",
+          "clickable": false,
+          "status": "Restarting to install version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": "Restarting to install 0.3.0-rc.1",
+          "clickable": false,
+          "status": "Restarting to install version 0.3.0-rc.1.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    },
+    {
+      "busy": false,
+      "checking": false,
+      "next": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        10,
+        10,
+        14,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        0
+      ],
+      "views": [
+        {
+          "label": "Download 0.3.0-rc.1",
+          "clickable": true,
+          "status": "Update failed. Try again from the tray or Settings.",
+          "action": "open-release"
+        },
+        {
+          "label": "Download 0.3.0-rc.1",
+          "clickable": true,
+          "status": "Update failed. Try again from the tray or Settings.",
+          "action": "open-release"
+        },
+        {
+          "label": "Install update 0.3.0-rc.1",
+          "clickable": true,
+          "status": "Update failed. Try again from the tray or Settings.",
+          "action": "install"
+        },
+        {
+          "label": "Install update 0.3.0-rc.1",
+          "clickable": true,
+          "status": "Update failed. Try again from the tray or Settings.",
+          "action": "install"
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        },
+        {
+          "label": null,
+          "clickable": false,
+          "status": "Updates are checked only in the installed and portable app.",
+          "action": null
+        }
+      ]
+    }
+  ]
+}

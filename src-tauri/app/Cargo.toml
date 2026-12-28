@@ -14,8 +14,8 @@ name = "token-huddle"
 path = "src/main.rs"
 
 [features]
-# The portable .exe (scripts/tauri-dist.js). The updater (#28) reads it: that
-# build offers "Download" and never installs.
+# The portable .exe (scripts/tauri-dist.js). It offers "Download" for a new
+# version and never installs one.
 portable = []
 
 [dependencies]
@@ -25,6 +25,12 @@ serde_json.workspace = true
 tauri = { version = "2.13", features = ["tray-icon"] }
 tauri-plugin-global-shortcut = "2.4"
 tauri-plugin-single-instance = "2.5"
+# Windows' own TLS instead of the default rustls, which needs more space. Its
+# minor versions may change the HTTP client that releases.rs configures.
+tauri-plugin-updater = { version = "~2.14", default-features = false, features = [
+    "native-tls",
+    "system-proxy",
+] }
 
 [target.'cfg(windows)'.dependencies]
 tauri-winrt-notification = "0.8.1"

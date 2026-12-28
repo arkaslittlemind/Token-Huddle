@@ -15,7 +15,7 @@ use tauri::{
 };
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
-use crate::{Shared, lock, push, refresh, settings_window, taskbar_theme, widget};
+use crate::{Shared, lock, push, refresh, settings_window, taskbar_theme, updates, widget};
 
 const TRAY: &str = "tray";
 const HOTKEY: &str = "CommandOrControl+Alt+H";
@@ -42,10 +42,12 @@ pub(crate) fn setup<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
 pub fn menu<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let widget_visible = widget::is_shown(app);
     let hotkey_ready = app.try_state::<HotkeyReady>().is_some_and(|s| s.0);
+    let update = updates::view(app);
     let items = menu::build(State {
         settings: &lock(&app.state::<Shared>()).settings,
         widget_visible,
         hotkey_ready,
+        update: &update,
     });
     let items = native(app, &items)?;
     Menu::with_items(app, &refs(&items))
@@ -113,6 +115,9 @@ pub fn click<R: Runtime>(app: &AppHandle<R>, id: &str) {
     match id {
         menu::TOGGLE_WIDGET => widget::toggle(app),
         menu::REFRESH => refresh::spawn(app, true),
+        menu::UPDATE => {
+            updates::act(app);
+        }
         menu::OPEN_SETTINGS => settings_window::open(app),
         menu::QUIT => app.exit(0),
         _ => change(app, id),
@@ -132,6 +137,7 @@ fn change<R: Runtime>(app: &AppHandle<R>, id: &str) {
     match effect {
         Some(Effect::Push) => push(app),
         Some(Effect::Refresh) => refresh::spawn(app, true),
+        Some(Effect::UpdateChecks) => updates::switched(app),
         None => {}
     }
 }
@@ -189,5 +195,12 @@ fn icon() -> Image<'static> {
 pub(crate) fn set_tooltip<R: Runtime>(app: &AppHandle<R>, providers: &[Value]) {
     if let Some(tray) = app.tray_by_id(TRAY) {
         let _ = tray.set_tooltip(Some(tooltip(providers)));
+    }
+}
+
+/// Waits for the main thread.
+pub(crate) fn set_visible<R: Runtime>(app: &AppHandle<R>, visible: bool) {
+    if let Some(tray) = app.tray_by_id(TRAY) {
+        let _ = tray.set_visible(visible);
     }
 }

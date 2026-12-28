@@ -18,6 +18,7 @@ use crate::{
     js,
     providers::{Account, Connection, Link, Provider},
     settings::Settings,
+    updates,
 };
 
 type Providers<'a> = &'a [&'a dyn Provider];
@@ -36,8 +37,7 @@ pub struct State {
     pub welcome: Option<Welcome>,
 }
 
-/// The Updates section. Update checks come with #28; until then this is what
-/// Electron shows when it runs from the source, where it does not check either.
+/// The Updates section.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Updates {
@@ -45,10 +45,8 @@ pub struct Updates {
     pub enabled: bool,
     pub checking: bool,
     pub can_check: bool,
-    pub label: Option<String>,
-    pub clickable: bool,
-    pub status: String,
-    pub action: Option<String>,
+    #[serde(flatten)]
+    pub view: updates::View,
 }
 
 /// What the state is made of.
@@ -63,6 +61,8 @@ pub struct View<'a> {
     pub theme: &'static str,
     /// The version of the app.
     pub version: &'a str,
+    pub update: &'a updates::State,
+    pub options: updates::Options,
 }
 
 /// Everything the settings window draws. Reads files, so call it without a lock.
@@ -70,6 +70,8 @@ pub fn state(view: &View) -> State {
     let View {
         settings,
         providers,
+        update,
+        options,
         ..
     } = *view;
     let cards = instances::sanitize(&settings.instances(), providers);
@@ -84,13 +86,12 @@ pub fn state(view: &View) -> State {
         ),
         updates: Updates {
             version: view.version.into(),
-            enabled: settings.check_updates,
-            checking: false,
-            can_check: false,
-            label: None,
-            clickable: false,
-            status: "Updates are checked only in the installed and portable app.".into(),
-            action: None,
+            enabled: options.enabled,
+            checking: update.is_checking(),
+            can_check: updates::should_check(options, true)
+                && !update.is_checking()
+                && !update.is_busy(),
+            view: updates::present(update, options),
         },
         welcome,
     }

@@ -2,13 +2,14 @@
 //! items it has for the current state, and what a click changes in the
 //! settings. Same items and labels as `buildMenu()` in src/main/main.js.
 
-use crate::settings::Settings;
+use crate::{settings::Settings, updates};
 
 const HOTKEY_LABEL: &str = "Ctrl+Alt+H";
 
 // The clicks that are not a change of a setting; the shell carries them out.
 pub const TOGGLE_WIDGET: &str = "toggle-widget";
 pub const REFRESH: &str = "refresh";
+pub const UPDATE: &str = "update";
 pub const OPEN_SETTINGS: &str = "settings";
 pub const QUIT: &str = "quit";
 
@@ -42,6 +43,7 @@ pub struct State<'a> {
     pub widget_visible: bool,
     /// False when another app already holds the hotkey; the menu says so.
     pub hotkey_ready: bool,
+    pub update: &'a updates::View,
 }
 
 /// What must follow a change of the settings, after they are saved.
@@ -49,6 +51,8 @@ pub struct State<'a> {
 pub enum Effect {
     Push,
     Refresh,
+    /// Update checks were turned on or off.
+    UpdateChecks,
 }
 
 fn action(id: &str, label: impl Into<String>, enabled: bool) -> Item {
@@ -105,11 +109,15 @@ pub fn build(state: State<'_>) -> Vec<Item> {
     } else {
         "Show widget"
     };
-    vec![
+    let mut items = vec![
         action("hotkey", hotkey, false),
         action(TOGGLE_WIDGET, toggle, true),
         action(REFRESH, "Refresh now", true),
-        // The update offer goes here (#28).
+    ];
+    if let Some(label) = &state.update.label {
+        items.push(action(UPDATE, label, state.update.clickable));
+    }
+    items.extend([
         action(OPEN_SETTINGS, "Settings…", true),
         Item::Separator,
         check("compact", "Compact view", settings.compact),
@@ -135,7 +143,8 @@ pub fn build(state: State<'_>) -> Vec<Item> {
         ),
         Item::Separator,
         action(QUIT, "Quit Token Huddle", true),
-    ]
+    ]);
+    items
 }
 
 /// Applies a click on the item `id` to the settings. `None` when the item is
@@ -148,7 +157,10 @@ pub fn change(settings: &mut Settings, id: &str) -> Option<Effect> {
         Some(("size", value)) => appearance.size = chosen(&SIZES, value)?,
         _ => match id {
             "compact" => settings.compact = !settings.compact,
-            "check-updates" => settings.check_updates = !settings.check_updates,
+            "check-updates" => {
+                settings.check_updates = !settings.check_updates;
+                return Some(Effect::UpdateChecks);
+            }
             "local-only" => {
                 settings.local_only = !settings.local_only;
                 return Some(Effect::Refresh);

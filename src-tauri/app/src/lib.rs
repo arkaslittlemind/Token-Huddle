@@ -8,12 +8,14 @@ pub mod consent;
 pub mod folder_picker;
 mod placement;
 pub mod refresh;
+pub mod releases;
 #[cfg(all(debug_assertions, windows))]
 mod screenshot;
 pub mod settings_window;
 mod taskbar_theme;
 pub mod toasts;
 pub mod tray;
+pub mod updates;
 mod webview;
 mod widget;
 mod window_events;
@@ -28,6 +30,7 @@ use huddle_core::{
     desktop::widget_width,
     settings::{self, Settings},
     snapshot::{self, Launch, Snapshot},
+    updates::{CHECK_DELAY, CHECK_INTERVAL, State as Update},
 };
 use serde_json::Value;
 use tauri::{
@@ -50,6 +53,7 @@ struct Huddle {
     ready: bool,
     /// The widget's height in DIPs, as the page last reported it.
     height: i32,
+    update: Update,
 }
 
 impl Huddle {
@@ -179,12 +183,14 @@ pub fn builder_with<R: Runtime>(
         detected: BTreeMap::new(),
         ready: false,
         height: START_HEIGHT,
+        update: Update::default(),
     };
     builder
         .manage(Mutex::new(huddle))
         .manage(refresher)
         .manage(settings_window::Turns::default())
         .manage(widget::Widget::default())
+        .manage(Mutex::new(updates::Timer::default()))
         .invoke_handler(tauri::generate_handler![
             huddle_get,
             refresh::huddle_refresh,
@@ -234,12 +240,20 @@ pub fn run() {
             widget::show(app);
         }))
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .on_menu_event(|app, event| tray::click(app, event.id().as_ref()));
     builder(app, settings_file(), launch)
         .setup(|app| {
             widget::open(app.handle())?;
             tray::setup(app.handle())?;
             toasts::setup(app.handle());
+            if !tauri::is_dev() {
+                app.manage(updates::Package {
+                    portable: cfg!(feature = "portable"),
+                    updater: Box::new(releases::Releases::new(app.handle())),
+                });
+            }
+            updates::start(app.handle(), CHECK_DELAY, CHECK_INTERVAL);
             refresh::start(app.handle(), refresh::EVERY);
             Ok(())
         })

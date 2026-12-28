@@ -15,3 +15,4 @@ pub mod settings;
 pub mod settings_window;
 pub mod snapshot;
 pub mod tooltip;
+pub mod updates;
