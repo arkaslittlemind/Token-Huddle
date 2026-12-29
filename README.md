@@ -171,7 +171,7 @@ Releases are built by GitHub Actions from a version tag ([.github/workflows/rele
 1. Set `version` in `package.json` (`0.x` until the public launch is stable).
 2. In `CHANGELOG.md`, rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, add a fresh empty `[Unreleased]` above it, and update the link references at the bottom. 
 3. Commit, then push a tag `vX.Y.Z` that matches the version.
-4. The workflow runs the Verify checks, takes the release notes from that `CHANGELOG.md` section (it stops if the tag and version differ or the section is missing), builds the installer and the portable `.exe`, and attaches them to a **draft** GitHub Release with `SHA256SUMS.txt` and the files the in-app updater reads.
+4. The workflow checks that the tag, the version and that `CHANGELOG.md` section belong together (it stops if the tag and version differ or the section is missing), runs the whole Verify workflow, which builds the installer and the portable `.exe` and tests them, takes the release notes from the section, and attaches both files to a **draft** GitHub Release with `SHA256SUMS.txt` and the files the in-app updater reads.
 5. Review the draft on GitHub and publish it.
 
 The workflow signs the installer for the updater and attaches `latest.json`, which the in-app updater reads. Installed copies accept only an installer that is signed for its version with the release key, so this needed, once:

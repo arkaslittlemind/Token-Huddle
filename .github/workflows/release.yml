@@ -7,17 +7,42 @@ on:
   push:
     tags: ['v*.*.*']
 
-# Only this workflow may write releases; Verify stays read-only.
 permissions:
-  contents: write
+  contents: read
 
 # No concurrency group: a release run is never cancelled by a newer push.
 
 jobs:
+  # Installed copies refuse every update without the right public key, so nothing
+  # is built unless tauri.conf.json has a valid one. A tag that does not match
+  # package.json, or a missing CHANGELOG.md section, stops the release here too.
+  ready:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: node scripts/latest-json.js --check-key
+      - run: node scripts/release-notes.js "$GITHUB_REF_NAME"
+
+  # Every check of a pull request, and the packages: the ones that it installs,
+  # updates and uninstalls are the ones that get released. It gets no secrets.
+  verify:
+    needs: ready
+    uses: ./.github/workflows/verify.yml
+
   release:
+    needs: verify
     runs-on: windows-latest
-    # The packages are two more release compiles after Verify.
-    timeout-minutes: 60
+    timeout-minutes: 15
+    # Only this job may write releases. It compiles nothing.
+    permissions:
+      contents: write
     env:
       TAG: ${{ github.ref_name }}
       DIST: dist/tauri
@@ -29,32 +54,19 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            site/package-lock.json
-      # Installed copies refuse every update without the right public key, so
-      # nothing is built unless tauri.conf.json has a valid one.
-      - name: Updater public key
-        run: node scripts/latest-json.js --check-key
-      # The toolchain pinned in rust-toolchain.toml.
-      - run: rustup toolchain install
       - run: npm ci
-      # The landing page is its own npm project; Verify builds and tests it too.
-      - run: npm ci --prefix site
-      - run: npm run verify
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: package-*
+          merge-multiple: true
+          path: ${{ env.DIST }}
 
-      # Before the build, so a tag that does not match package.json, or a
-      # missing CHANGELOG.md section, stops the release in seconds.
       - name: Release notes
         shell: bash
         run: node scripts/release-notes.js "$TAG" > notes.md
 
-      - name: Build the packages
-        shell: bash
-        run: npm run dist
-
-      # The only step that gets the private key: it runs after the build, so no
-      # dependency's build script can read it. The signature is bound to this
+      # The only step that gets the private key: the build ran on other machines, so
+      # no dependency's build script can read it. The signature is bound to this
       # version, so an old installer cannot be offered as a new one.
       - name: Sign the installer
         shell: bash
