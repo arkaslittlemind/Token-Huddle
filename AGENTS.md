@@ -125,7 +125,8 @@ pages in `src/renderer` are plain files that Tauri embeds without a build step.
   `dist/tauri/`; local only, never publishes; fails when the installer is over
   15 MB). CI also installs, updates and uninstalls the installer
   (`scripts/check-tauri-installer.ps1`) and moves the published 0.1.4 to it
-  (`scripts/check-handover.ps1`); both refuse to run outside GitHub Actions
+  (`scripts/check-handover.ps1`); both refuse to run outside GitHub Actions.
+  The second runs in four parts (`-Part`), each on its own runner
 - Memory gate: `npm run gate -- "--baseline-executable=<exe>"
   --baseline-commit=<sha>` after `npm run dist`. The baseline is a profiling
   build of Electron 0.1.4, made at commit `c476fa4` with `npm ci` and
