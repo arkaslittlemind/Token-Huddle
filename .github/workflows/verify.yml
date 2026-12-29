@@ -46,11 +46,16 @@ jobs:
       - run: npm ci --prefix site
       - run: npm run verify
 
-  # The packages: builds both and fails on an installer over 15 MB. Its own job,
-  # so it runs beside Verify.
+  # The packages: fails on an installer over 15 MB. Two compiles of the app, so
+  # each has a job of its own, beside Verify.
   packages:
+    name: packages (${{ matrix.package }})
     runs-on: windows-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [installer, portable]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -59,29 +64,47 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: rustup toolchain install
-      # Not Verify's cache: that key would never save this job's release build.
-      - uses: actions/cache@v6
-        with:
-          path: |
-            ~/.cargo/registry/index/
-            ~/.cargo/registry/cache/
-            ~/.cargo/git/db/
-            src-tauri/target/
-          key: cargo-release-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'src-tauri/Cargo.lock') }}
-          restore-keys: cargo-release-${{ runner.os }}-
-      - run: npm ci
-      - name: Build the packages and check the installer size
-        run: npm run dist
+      # Cargo and rustup unpack thousands of small files, which is slow on drive C.
+      - name: Keep Rust on the drive of the workspace
+        shell: bash
+        run: |
+          echo "CARGO_HOME=$RUNNER_TEMP\\cargo" >> "$GITHUB_ENV"
+          echo "RUSTUP_HOME=$RUNNER_TEMP\\rustup" >> "$GITHUB_ENV"
+      # None of these needs another one.
+      - parallel:
+          - run: rustup toolchain install
+          - run: npm ci
+          # The compiled dependencies, which both packages share. Not Verify's cache:
+          # that key would never save this job's release build.
+          - uses: actions/cache/restore@v6
+            id: cargo
+            with:
+              path: src-tauri/target/
+              key: cargo-release-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'src-tauri/Cargo.lock') }}
+              restore-keys: cargo-release-${{ runner.os }}-
+      - name: Build the package
+        run: npm run dist -- ${{ matrix.package }}
       # Overwrite, so that a second attempt of this job can upload again.
       - uses: actions/upload-artifact@v7
         with:
-          name: packages
+          name: package-${{ matrix.package }}
           path: dist/tauri/*.exe
           if-no-files-found: error
           compression-level: 0
           retention-days: 1
           overwrite: true
+      # Without the app itself, which every run compiles again.
+      - name: Leave only the dependencies in the cache
+        if: matrix.package == 'installer' && steps.cargo.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          cargo clean --release --manifest-path src-tauri/Cargo.toml -p huddle-core -p token-huddle
+          rm -rf src-tauri/target/release/bundle
+      - uses: actions/cache/save@v6
+        if: matrix.package == 'installer' && steps.cargo.outputs.cache-hit != 'true'
+        with:
+          path: src-tauri/target/
+          key: ${{ steps.cargo.outputs.cache-primary-key }}
 
   # Installs, updates and uninstalls the packages. Each check changes the Windows
   # user that it runs as, so each has a runner of its own, and they run at once.
@@ -116,7 +139,8 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
-          name: packages
+          pattern: package-*
+          merge-multiple: true
           path: dist/tauri
       - name: Check
         shell: powershell

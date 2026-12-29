@@ -1,6 +1,7 @@
 // Builds the Tauri packages into dist/tauri/: the NSIS installer and the
 // portable .exe, under the names of the 0.1.x release files. Fails when the
-// installer is over the size limit. `npm run dist`; never publishes.
+// installer is over the size limit. `npm run dist`; never publishes. CI builds
+// them side by side: `npm run dist -- installer` or `portable` makes only that one.
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -46,22 +47,27 @@ function collect(from, name) {
   return size;
 }
 
-function main() {
+function main(only) {
   const names = outputNames(version);
+  if (only && !Object.hasOwn(names, only)) throw new Error(`Unknown package: ${only}`);
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
 
   // Both builds write the same token-huddle.exe, so each is copied before the next.
   const exe = path.join(release, 'token-huddle.exe');
-  tauriBuild('--no-bundle', '--features', 'portable');
-  checkNoScreenshotMode(fs.readFileSync(exe));
-  collect(exe, names.portable);
-  tauriBuild('--bundles', 'nsis');
-  checkNoScreenshotMode(fs.readFileSync(exe));
-  const setup = path.join(release, 'bundle', 'nsis', `Token Huddle_${version}_x64-setup.exe`);
-  checkInstallerSize(collect(setup, names.installer));
+  if (only !== 'installer') {
+    tauriBuild('--no-bundle', '--features', 'portable');
+    checkNoScreenshotMode(fs.readFileSync(exe));
+    collect(exe, names.portable);
+  }
+  if (only !== 'portable') {
+    tauriBuild('--bundles', 'nsis');
+    checkNoScreenshotMode(fs.readFileSync(exe));
+    const setup = path.join(release, 'bundle', 'nsis', `Token Huddle_${version}_x64-setup.exe`);
+    checkInstallerSize(collect(setup, names.installer));
+  }
 }
 
-if (require.main === module) main();
+if (require.main === module) main(process.argv[2]);
 
 module.exports = { outputNames, checkInstallerSize, checkNoScreenshotMode, MAX_INSTALLER_BYTES, SCREENSHOT_MARK };
