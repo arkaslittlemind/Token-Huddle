@@ -114,7 +114,8 @@ pages in `src/renderer` are plain files that Tauri embeds without a build step.
   (Prettier, `.prettierrc.json`); `cargo fmt` for Rust
 - Verify: `npm run verify` (lint, format check, tests, `rust:verify`, then the landing page's
   own verify; the one automated gate, also run by `.github/workflows/verify.yml`
-  on Windows for pull requests and pushes to `main`)
+  for pull requests and pushes to `main`: `npm run verify:app`, all but the landing
+  page, on Windows, and the landing page on Linux)
 - Landing page (`site/`, Astro 7 + TypeScript, its own npm project; needs
   Node.js 22.23.4 or newer): install once with `npm ci --prefix site`, then
   `npm run site:dev` (dev server; the CSP is not applied in dev),
