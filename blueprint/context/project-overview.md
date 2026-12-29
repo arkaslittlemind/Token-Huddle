@@ -90,11 +90,11 @@ No server and no database of Token Huddle's own. Everything below is local JSON 
 
 > Locked: `key` format and the rule that only added accounts (key ≠ provider) can be removed.
 
-### Provider (code contract, `src/main/providers/index.js`)
+### Provider (code contract, the `Provider` trait in `src-tauri/core/src/providers/mod.rs`)
 
 - `id`, `name`, `accent` (hex colour), `about` (one sentence on where the numbers come from), `connect` (`auto` | `bridge`)
 - `detect(options)` → boolean
-- `read({ options, key, dataDir, cache, localOnly, force, now })` → Reading
+- `read(context, cache)` → Reading
 - `connection` (bridge only): `status`, `plan`, `connect`, `disconnect`, optional `link` (→ `{ prefix, file }`, writes only to Token Huddle's data folder); status is `connected` | `linked` | `disconnected` | `conflict` | `unsupported` | `error`
 
 ### Reading (validated by `normalize` before the UI sees it)
@@ -137,15 +137,15 @@ Read assistant usage metadata from account-local projects/**/*.jsonl, including 
 
 ## Tech stack
 
-- **Electron 45** - desktop shell; `contextIsolation` and `sandbox` on, strict CSP
+- **Tauri 2** (0.2.0, replaced Electron) - desktop shell in Rust on Windows' WebView2; a capability file per window, strict CSP
 - **Plain HTML, CSS, JavaScript** - renderer; no framework, no build step
-- **Node built-ins** - `node:sqlite`, `node:child_process`, `node:fs`; no runtime dependencies
-- **Node test runner** - offline tests with recorded fixtures and a stand-in `codex`
+- **Rust** - all logic in `src-tauri/core`, without Tauri, so plain `cargo test` covers it; `rusqlite` for OpenCode's database
+- **`cargo test` and the Node test runner** - offline tests of the app, and of the pages and scripts, with recorded fixtures and a stand-in `codex`
 - **Blueprint** - planning and feature workflow in `blueprint/`
 - **CHANGELOG.md** - Keep a Changelog, Semantic Versioning
 - **ESLint, Prettier, Verify command** (step 11) - lint, format check and tests in one command
 - **Geist** - the one font bundled in the app, for text and the wordmark; the landing page adds **Newsreader** for serif accents (both SIL OFL); nothing loads from the network
-- **electron-builder + electron-updater** (steps 18 to 19) - installer, portable build, GitHub Releases updates
+- **Tauri bundler + updater** - NSIS installer, portable build, signed updates from GitHub Releases; every release also moves 0.1.x installs
 - **Astro 7 + TypeScript** (step 21b) - the landing page in `site/`, static build, its own npm project; reuses `tokens.css` and `mark.js`; Vitest, `astro check`, Prettier, run by the root Verify; redesigned in 21c with Tailwind CSS 4, without a UI framework
 - **GitHub Actions** - Verify on pull requests and `main` (step 11); tagged release builds (step 19)
 

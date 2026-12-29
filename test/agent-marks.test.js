@@ -7,7 +7,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const marks = require('../src/renderer/agent-marks.js');
-const registry = require('../src/main/providers');
 
 const SITE = path.join(__dirname, '..', 'site', 'src', 'assets', 'agents');
 const SITE_FILES = { claude: 'claude-code.svg', codex: 'codex.svg', opencode: 'opencode.svg' };
@@ -77,9 +76,12 @@ test('the unaltered check rejects SVG drawing it does not compare', () => {
 });
 
 test('every registered provider has a mark', () => {
-  for (const provider of registry.providers) {
-    assert.ok(marks[provider.id], `no mark for provider ${provider.id}`);
-  }
+  const folder = path.join(__dirname, '..', 'src-tauri/core/src/providers');
+  const ids = fs.readdirSync(folder).flatMap((file) => {
+    const id = fs.readFileSync(path.join(folder, file), 'utf8').match(/fn id\(&self\) -> &str \{\s+"([a-z]+)"/)?.[1];
+    return id ? [id] : [];
+  });
+  assert.deepEqual(ids.toSorted(), Object.keys(marks).toSorted());
 });
 
 test('each mark is the landing page SVG, unaltered', () => {

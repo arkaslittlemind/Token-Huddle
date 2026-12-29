@@ -1,7 +1,9 @@
 // The memory gate of 0.2.0 (GitHub issues 15 and 29): the packaged Tauri build beside the Electron
 // 0.1.4 baseline, measured from outside in the same session. Exits with 1 unless the gate passes.
-//   npm run tauri:dist
-//   npm run tauri:gate -- "--baseline-executable=<Electron profiling build>.exe" --baseline-commit=<sha>
+//   npm run dist
+//   npm run gate -- "--baseline-executable=<Electron profiling build>.exe" --baseline-commit=<sha>
+// The baseline was made at commit c476fa4 (0.1.4) with `npm ci` and `node scripts/profile-package.js`,
+// which are no longer on main.
 // Leave the desktop alone meanwhile. A full gate takes over an hour. To try it out, use for example
 // --runs=1 --workloads=small --scenarios=full; that is reported as incomplete.
 const fs = require('node:fs');

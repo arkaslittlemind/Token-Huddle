@@ -27,7 +27,7 @@ module.exports = [
     rules: { 'no-unused-vars': ['error', { ignoreRestSiblings: true }] },
   },
   {
-    files: ['src/main/**/*.js', 'scripts/**/*.js', 'test/**/*.js', 'eslint.config.js'],
+    files: ['scripts/**/*.js', 'test/**/*.js', 'eslint.config.js'],
     languageOptions: { globals: globals.node },
   },
   {
@@ -36,7 +36,7 @@ module.exports = [
     languageOptions: { sourceType: 'script', globals: globals.browser },
   },
   {
-    // Shared files: the page loads them with <script>, main with require().
+    // Shared files: the page loads them with <script>, scripts and tests with require().
     files: [
       'src/renderer/mark.js',
       'src/renderer/agent-marks.js',

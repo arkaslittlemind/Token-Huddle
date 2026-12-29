@@ -1,11 +1,11 @@
-// Captures the Tauri widget to a PNG, then quits. The flags are those of scripts/screenshot.js:
-//   npm run tauri:screenshot -- out.png                 (demo data)
-//   npm run tauri:screenshot -- out.png --real          (your real data)
-//   npm run tauri:screenshot -- out.png --settings      (also saves out-settings.png)
-//   npm run tauri:screenshot -- out.png --theme=light --style=translucent --size=130
+// Captures the widget to a PNG, then quits:
+//   npm run screenshot -- out.png                 (demo data)
+//   npm run screenshot -- out.png --real          (your real data)
+//   npm run screenshot -- out.png --settings      (also saves out-settings.png)
+//   npm run screenshot -- out.png --theme=light --style=translucent --size=130
 //                                                       (appearance; defaults: dark, solid, 100)
-//   npm run tauri:screenshot -- out.png --view=compact  (compact widget; default: full)
-//   npm run tauri:screenshot -- out.png --onboarding    (first-run welcome in out-settings.png)
+//   npm run screenshot -- out.png --view=compact  (compact widget; default: full)
+//   npm run screenshot -- out.png --onboarding    (first-run welcome in out-settings.png)
 // The capture itself is src-tauri/app/src/screenshot.rs, which only debug builds have.
 const fs = require('node:fs');
 const os = require('node:os');

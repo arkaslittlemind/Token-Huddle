@@ -12,6 +12,6 @@ package-lock.json
 node_modules/
 dist/
 coverage/
-# The Tauri build: Cargo output and generated files.
+# Cargo output and generated files.
 src-tauri/target/
 src-tauri/app/gen/

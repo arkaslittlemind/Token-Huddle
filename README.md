@@ -12,7 +12,7 @@ Compact view:
 
 Token Huddle does not read, store or use any tool's login token, and it makes no network calls of its own, except checking this project's GitHub Releases for a newer version, which **Automatically check for updates** turns off. That check sends no personal data. Otherwise it only reads what each tool hands over or writes to disk. That keeps it inside the vendors' terms, which reserve subscription logins for their own apps.
 
-The installer is separate from the app: from 0.2.0 on, it downloads Microsoft's WebView2 runtime from Microsoft, only when Windows does not have it yet.
+The installer is separate from the app: it downloads Microsoft's WebView2 runtime from Microsoft, only when Windows does not have it yet.
 
 | Agent | What you see | Where it comes from |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Every card says where its numbers came from: `live` (asked just now) or how long
 
 [Download for Windows](https://github.com/arkaslittlemind/token-huddle/releases/latest/download/Token-Huddle-Setup.exe), or choose the portable build from the [latest release](https://github.com/arkaslittlemind/token-huddle/releases/latest).
 
-Two Windows builds, made with `npm run dist` (in `dist/`):
+Two Windows builds:
 
 - **`Token-Huddle-Setup-<version>.exe`** installs Token Huddle for your Windows user, with a Start menu entry and an uninstaller.
 - **`Token-Huddle-<version>-portable.exe`** runs without installing.
@@ -49,16 +49,16 @@ Uninstall Token Huddle from Windows Settings > Apps. The uninstaller removes the
 
 ## Run it from source
 
-Requires [Node.js](https://nodejs.org) 22 or newer.
+Requires Windows, [Node.js](https://nodejs.org) 22 or newer and the Rust toolchain from [rustup](https://rustup.rs), with the Microsoft C++ Build Tools that rustup asks for. `rust-toolchain.toml` pins the Rust version.
 
 ```sh
 npm install
 npm start
 ```
 
-`npm run demo` starts it with sample data.
+`npm run demo` starts it with sample data. The first start takes a few minutes, because it compiles the app.
 
-Version 0.2.0 moves the app from Electron to [Tauri](https://tauri.app) ([plan](https://github.com/arkaslittlemind/Token-Huddle/issues/15)). Until then both builds live side by side. The Tauri build also needs the Rust toolchain from [rustup](https://rustup.rs); `rust-toolchain.toml` pins the version. `npm run tauri:demo` opens its widget with sample data. `npm run tauri:dist` builds its installer and portable `.exe` in `dist/tauri/`; releases still ship the Electron build.
+The app is built with [Tauri](https://tauri.app): a small Rust program that shows its windows in WebView2, the web engine that is part of Windows. `npm run dist` builds the installer and the portable `.exe` in `dist/tauri/`; it never uploads anything. Versions up to 0.1.4 used Electron; the tag `v0.2.0-rc.1` is the last one with that code.
 
 Drag the widget by its title bar; it remembers where you put it, and snaps to a screen edge when you let go close to one. Clicking the tray icon brings it forward on the first click and keeps it open. It stays above other apps when focus changes. Use the close button, **Hide widget** menu action, or **Ctrl+Alt+H** to hide it; the shortcut also reopens it. If a monitor goes away or the display scaling changes, the widget moves back into view on its own. A right-click on the tray icon (or the `···` button) opens the options: settings, compact view, theme (system, light or dark), style (solid or translucent), size (100, 115 or 130%), local files only, start with Windows.
 
@@ -108,27 +108,20 @@ To unlink, delete the prefix from the command again.
 ## Project layout
 
 ```text
-src/main/main.js             windows, tray, settings, refresh loop
-src/main/instances.js        the user's list of cards; validates every reading
-src/main/providers/index.js  the provider registry and the provider contract
-src/main/providers/*.js      one file per agent
-src/main/alerts.js           threshold notifications, once per limit until it resets
-src/main/updates.js          the update check against this project's GitHub Releases
-src/main/appearance.js       theme, style and size
-src/main/placement.js        window position, edge snapping and off-screen recovery
-src/main/cleanup.js          what the uninstaller undoes (disconnect every card)
+src-tauri/core/              the logic, without Tauri: cards, readings, settings, alerts, placement, updates
+src-tauri/core/src/providers/  one file per agent; mod.rs is the registry and the provider contract
+src-tauri/app/               the app: windows, tray, hotkey, refresh loop, notifications, updater
+src-tauri/app/windows/       what the installer adds: the move from 0.1.x and the uninstaller's disconnect step
 src/renderer/                the widget and the settings window (plain HTML, CSS and JS)
-scripts/launch.js            starts Electron with a clean environment
-scripts/screenshot.js        captures the widget to a PNG
-scripts/tauri-screenshot.js  the same for the Tauri build (debug builds only)
-scripts/make-icon.js         writes build/icon.ico from the drawn mark (npm run dist)
+scripts/tauri-dist.js        builds the packages and checks the installer size
+scripts/tauri-screenshot.js  captures the widget to a PNG (debug builds only)
+scripts/tauri-icons.js       draws the app, tray and alert icons from the mark
+scripts/profile-gate.js      measures the packaged app's memory beside Electron 0.1.4
+scripts/check-*.ps1          install, update, uninstall and move from 0.1.4, on GitHub Actions only
 scripts/release-notes.js     takes a release's notes from CHANGELOG.md
-build/installer.nsh          the uninstaller's disconnect step
-src-tauri/app/windows/       the same step for the Tauri installer
-scripts/tauri-dist.js        builds the Tauri packages and checks the installer size
-scripts/profile-gate.js      measures the packaged Tauri build beside Electron for the 0.2.0 memory gate
+scripts/latest-*.js          the update files that installed copies read
 scripts/capture-statusline.ps1  records Claude Code's status line input to refresh a test fixture
-test/                        tests and sample vendor data
+test/                        tests of the pages and scripts, and sample vendor data for all tests
 docs/                        screenshots, brand, code signing, beta guide, launch playbook, site deployment
 .github/workflows/           Verify (pull requests and main) and the tagged release build
 site/                        the landing page (Astro + TypeScript); reads the brand from src/renderer at build time
@@ -136,22 +129,24 @@ site/                        the landing page (Astro + TypeScript); reads the br
 
 ## Adding a provider
 
-1. Add a file in `src/main/providers/` that exports `id`, `name`, `accent`, `about` (one sentence on where its numbers come from, shown in the first-run welcome), `connect`, `detect()` and `read()`. The contract is described at the top of [providers/index.js](src/main/providers/index.js).
-2. Add it to the list in `providers/index.js`.
-3. Add a sample of the vendor's data to `test/fixtures/` and a test that reads it.
+1. Add `src-tauri/core/src/providers/<id>.rs` with a struct that implements the `Provider` trait. The steps and the contract are at the top of [providers/mod.rs](src-tauri/core/src/providers/mod.rs).
+2. Declare the module there and add the struct to `PROVIDERS`.
+3. Add the tool's official mark to `src/renderer/agent-marks.js`.
+4. Add a sample of the vendor's data to `test/fixtures/` and a test that reads it in `src-tauri/core/tests/`.
 
 Two rules for every provider:
 
 - **No logins.** Do not read a tool's token or credential file, and do not call a vendor's service with it. Use data the tool itself writes or hands over.
-- **No shared state.** Keep per-account state in the `cache` object passed to `read()`, not in module variables, so two accounts of the same provider do not share it.
+- **No shared state.** Keep per-account state in the `cache` passed to `read()`, not in statics, so two accounts of the same provider do not share it.
 
 ## Tests
 
 ```sh
 npm test
+cargo test --manifest-path src-tauri/Cargo.toml --workspace
 ```
 
-The tests use Node's built-in runner and need no network. [test/fixtures/README.md](test/fixtures/README.md) says where each sample came from.
+The first command tests the pages and the scripts with Node's built-in runner, the second the app. Neither needs the network. `npm run icons` once draws the icons that a build of the app needs. [test/fixtures/README.md](test/fixtures/README.md) says where each sample came from.
 
 Before sending a change, run the full check:
 
@@ -159,7 +154,7 @@ Before sending a change, run the full check:
 npm run verify
 ```
 
-It runs ESLint, the Prettier format check (`npm run format` fixes formatting), the tests (and fails if no test ran), then the landing page's own checks, tests and build. The landing page is a separate npm project that needs Node.js 22.23.4 or newer; install it once with `npm ci --prefix site`. GitHub Actions runs the same command on Windows for every pull request and every push to `main` ([.github/workflows/verify.yml](.github/workflows/verify.yml)).
+It runs ESLint, the Prettier format check (`npm run format` fixes formatting), the tests (and fails if no test ran), the Rust format check, Clippy and the Rust tests, then the landing page's own checks, tests and build. The landing page is a separate npm project that needs Node.js 22.23.4 or newer; install it once with `npm ci --prefix site`. GitHub Actions runs the same command on Windows for every pull request and every push to `main` ([.github/workflows/verify.yml](.github/workflows/verify.yml)).
 
 ## Landing page deployment
 
@@ -174,20 +169,20 @@ To work on the page locally, run `npm run site:dev` (dev server) or `npm run sit
 Releases are built by GitHub Actions from a version tag ([.github/workflows/release.yml](.github/workflows/release.yml)), never from a local machine:
 
 1. Set `version` in `package.json` (`0.x` until the public launch is stable).
-2. In `CHANGELOG.md`, rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, add a fresh empty `[Unreleased]` above it, and update the link references at the bottom. For the first release, also delete the line that starts with "Nothing has been released yet", or it opens the release notes.
+2. In `CHANGELOG.md`, rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, add a fresh empty `[Unreleased]` above it, and update the link references at the bottom. 
 3. Commit, then push a tag `vX.Y.Z` that matches the version.
 4. The workflow runs the Verify checks, takes the release notes from that `CHANGELOG.md` section (it stops if the tag and version differ or the section is missing), builds the installer and the portable `.exe`, and attaches them to a **draft** GitHub Release with `SHA256SUMS.txt` and the files the in-app updater reads.
 5. Review the draft on GitHub and publish it.
 
-From 0.2.0 on, the workflow builds the Tauri packages instead of the Electron ones, signs the installer and attaches `latest.json`, which the in-app updater reads. Installed copies accept only an installer that is signed for its version with the release key, so this needed, once:
+The workflow signs the installer for the updater and attaches `latest.json`, which the in-app updater reads. Installed copies accept only an installer that is signed for its version with the release key, so this needed, once:
 
 - a key pair, made on your own computer with `npx tauri signer generate -w "$HOME/.tauri/token-huddle.key"` and a password;
 - the private key and its password as the GitHub Actions secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, and a backup of both outside GitHub. Without them, installed copies can never update again. Never replace the key pair after a release from 0.2.0 on, for the same reason;
 - the public key as `plugins.updater.pubkey` in `src-tauri/app/tauri.conf.json`. The workflow stops when it does not belong to the private key.
 
-0.1.x installs (Electron) move to the Tauri build with the same "Install update" click. They read `latest.yml`, always from the latest normal release, so every release from 0.2.0 on carries that file too and none may drop it. A pre-release (`v0.2.0-rc.1`) moves nobody: 0.1.x only asks GitHub for the latest release, and the workflow leaves the file out. The installer then takes over from the Electron install ([hooks.nsh](src-tauri/app/windows/hooks.nsh)); `scripts/check-handover.ps1` tests that on GitHub Actions with the published 0.1.4. If the old uninstaller fails, 0.1.x stays installed beside the new app and the next update of the Tauri build tries again. The app itself removes only the download cache of the old updater, at a normal start of the installed release build and never while 0.1.x is installed.
+0.1.x installs (Electron) move to the current version with the same "Install update" click. They read `latest.yml`, always from the latest normal release, so every release from 0.2.0 on carries that file too and none may drop it. A pre-release (`v0.2.0-rc.1`) moves nobody: 0.1.x only asks GitHub for the latest release, and the workflow leaves the file out. The installer then takes over from the Electron install ([hooks.nsh](src-tauri/app/windows/hooks.nsh)); `scripts/check-handover.ps1` tests that on GitHub Actions with the published 0.1.4. If the old uninstaller fails, 0.1.x stays installed beside the new app and the next update of the Tauri build tries again. The app itself removes only the download cache of the old updater, at a normal start of the installed release build and never while 0.1.x is installed.
 
-Check a download with `Get-FileHash <file> -Algorithm SHA256` against `SHA256SUMS.txt`. A tag with a suffix (`v0.1.0-rc.1`) makes a pre-release that takes its notes from `[Unreleased]`; use it only to test the pipeline. `npm run dist` builds the same two files locally and never uploads anything.
+Check a download with `Get-FileHash <file> -Algorithm SHA256` against `SHA256SUMS.txt`. A tag with a suffix (`v0.1.0-rc.1`) makes a pre-release that takes its notes from `[Unreleased]`; use it only to test the pipeline. `npm run dist` builds the same two files locally.
 
 The release workflow also attaches `Token-Huddle-Setup.exe`, a copy of the versioned installer included in the checksums. The landing page uses `/releases/latest/download/Token-Huddle-Setup.exe` so clicking Download starts the installer download even without JavaScript or a successful GitHub API lookup. This requires a public, published stable release.
 

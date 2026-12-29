@@ -69,7 +69,7 @@ only. It can remain private; making it public belongs to the launch work.
 | Environment variable | `SKIP_DEPENDENCY_INSTALL=1` |
 
 Set these variables for production and previews. Skipping automatic dependency
-installation avoids installing the root Electron project; the build command
+installation avoids installing the root project of the app; the build command
 installs the site's locked dependencies explicitly. Keep the repository root as
 the build root because the site imports shared fonts, tokens and the mark from
 `src/renderer`. The verify command runs Astro checks, formatting, Vitest and the

@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { encodeIco } = require('../scripts/ico');
-const { iconPixels } = require('../src/main/icon');
+const { iconPixels } = require('../scripts/icon');
 
 /** One premultiplied BGRA pixel buffer of a single colour. */
 function solid(size, [b, g, r, a]) {

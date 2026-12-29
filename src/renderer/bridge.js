@@ -1,10 +1,9 @@
-// The `window.huddle` API on Tauri, with the same names as src/main/preload.js.
-// Under Electron the preload has already defined it, so this file does nothing.
-// Commands are the IPC channel names with `:` and `-` as `_`
+// The `window.huddle` API of both windows, on top of Tauri's commands and events.
+// Commands are the channel names with `:` and `-` as `_`
 // (`huddle:get` is `huddle_get`); pushes arrive as events of the same name.
 (() => {
   const tauri = window.__TAURI__;
-  if (window.huddle || !tauri) return;
+  if (!tauri) return;
   const { invoke } = tauri.core;
   const on = (name, callback) => tauri.event.listen(name, (event) => callback(event.payload));
   const command = (channel) => channel.replace(/[:-]/g, '_');
@@ -45,7 +44,7 @@
     },
   };
 
-  // The header drags the frameless window, as Electron's drag region does; its buttons do not.
+  // The header drags the frameless window; its buttons do not.
   window.addEventListener('mousedown', (event) => {
     if (event.button !== 0 || !event.target.closest('#bar') || event.target.closest('button')) return;
     tauri.window.getCurrentWindow().startDragging();

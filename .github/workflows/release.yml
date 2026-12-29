@@ -3,8 +3,6 @@ name: Release
 # A pushed version tag (vMAJOR.MINOR.PATCH, or a pre-release such as
 # v0.1.0-rc.1) builds both Windows packages and attaches them to a draft
 # GitHub Release. The maintainer reviews the draft and publishes it by hand.
-# 0.1.x ships the Electron packages, every later version the Tauri ones; both
-# have the same file names.
 on:
   push:
     tags: ['v*.*.*']
@@ -18,13 +16,11 @@ permissions:
 jobs:
   release:
     runs-on: windows-latest
-    # The Tauri packages are two more release compiles after Verify.
+    # The packages are two more release compiles after Verify.
     timeout-minutes: 60
     env:
-      # electron-builder downloads its own Electron; the tests never start it.
-      ELECTRON_SKIP_BINARY_DOWNLOAD: 1
       TAG: ${{ github.ref_name }}
-      DIST: ${{ startsWith(github.ref_name, 'v0.1.') && 'dist' || 'dist/tauri' }}
+      DIST: dist/tauri
     steps:
       - uses: actions/checkout@v7
         with:
@@ -39,9 +35,8 @@ jobs:
       # Installed copies refuse every update without the right public key, so
       # nothing is built unless tauri.conf.json has a valid one.
       - name: Updater public key
-        if: env.DIST == 'dist/tauri'
         run: node scripts/latest-json.js --check-key
-      # Verify also checks the Tauri build: the toolchain pinned in rust-toolchain.toml.
+      # The toolchain pinned in rust-toolchain.toml.
       - run: rustup toolchain install
       - run: npm ci
       # The landing page is its own npm project; Verify builds and tests it too.
@@ -54,24 +49,14 @@ jobs:
         shell: bash
         run: node scripts/release-notes.js "$TAG" > notes.md
 
-      # Build only. electron-builder's own publishing uploads each target in
-      # parallel and, since a draft cannot be found by its tag, made one draft
-      # per target in the first test run. One `gh release create` below avoids that.
-      - name: Build
-        if: env.DIST == 'dist'
+      - name: Build the packages
         shell: bash
         run: npm run dist
-
-      - name: Build the Tauri packages
-        if: env.DIST == 'dist/tauri'
-        shell: bash
-        run: npm run tauri:dist
 
       # The only step that gets the private key: it runs after the build, so no
       # dependency's build script can read it. The signature is bound to this
       # version, so an old installer cannot be offered as a new one.
-      - name: Sign the Tauri installer
-        if: env.DIST == 'dist/tauri'
+      - name: Sign the installer
         shell: bash
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -80,12 +65,10 @@ jobs:
 
       # Checks the signature with the public key that installed copies have.
       - name: Updater file
-        if: env.DIST == 'dist/tauri'
         run: node scripts/latest-json.js
 
       # The same installer for the updater of 0.1.x (electron-updater).
       - name: Updater file for 0.1.x
-        if: env.DIST == 'dist/tauri'
         run: node scripts/latest-yml.js
 
       # A stable asset name lets the landing page download without an API lookup.
@@ -117,14 +100,10 @@ jobs:
           flags=()
           if [[ "$TAG" == *-* ]]; then flags+=(--prerelease); fi
           # What the in-app updater reads.
-          if [[ "$DIST" == dist ]]; then
-            updater=(dist/*.blockmap dist/latest.yml)
-          else
-            updater=("$DIST/latest.json")
-            # Moves 0.1.x to the Tauri build, so never from a pre-release. Every
-            # later release needs it too: 0.1.x only looks at the latest one.
-            if [[ "$TAG" != *-* ]]; then updater+=("$DIST/latest.yml"); fi
-          fi
+          updater=("$DIST/latest.json")
+          # Moves 0.1.x to this build, so never from a pre-release. Every
+          # later release needs it too: 0.1.x only looks at the latest one.
+          if [[ "$TAG" != *-* ]]; then updater+=("$DIST/latest.yml"); fi
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
             --title "${TAG#v}" --notes-file notes.md "${flags[@]}" \
             "$DIST"/*.exe "${updater[@]}" "$DIST/SHA256SUMS.txt"

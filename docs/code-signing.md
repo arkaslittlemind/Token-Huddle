@@ -4,6 +4,13 @@ Should the Windows builds of Token Huddle be code-signed, and how? This record
 compares the options and keeps the decision. Sources were checked on
 2026-11-16. Prices and rules change, so check them again before you act on them.
 
+It was written for 0.1.x, which electron-builder packed and electron-updater
+updated. From 0.2.0 on, Tauri's bundler makes the packages, so the notes below on
+those two tools apply only to 0.1.x. What stays true: a code signature changes
+the bytes of the `.exe`. So the release workflow must add it before it signs the
+installer for the updater and before it writes `latest.json`, `latest.yml` and
+`SHA256SUMS.txt`.
+
 ## Summary
 
 | Option                     | Cost                             | Who can use it                                                      | Signs in CI                                          | Name users see                                    | Can start                                     |

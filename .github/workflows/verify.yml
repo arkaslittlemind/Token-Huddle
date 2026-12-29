@@ -19,9 +19,6 @@ jobs:
     runs-on: windows-latest
     # A cold Tauri compile takes several minutes on its own.
     timeout-minutes: 30
-    env:
-      # The tests never start Electron; skip its large binary download.
-      ELECTRON_SKIP_BINARY_DOWNLOAD: 1
     steps:
       - uses: actions/checkout@v7
         with:
@@ -33,7 +30,7 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             site/package-lock.json
-      # The Tauri build: the toolchain pinned in rust-toolchain.toml, with rustfmt and clippy.
+      # The toolchain pinned in rust-toolchain.toml, with rustfmt and clippy.
       - run: rustup toolchain install
       - uses: actions/cache@v6
         with:
@@ -49,14 +46,12 @@ jobs:
       - run: npm ci --prefix site
       - run: npm run verify
 
-  # The Tauri packages: builds both, fails on an installer over 15 MB, then
+  # The packages: builds both, fails on an installer over 15 MB, then
   # installs, updates and uninstalls it. Its own job, so it runs beside Verify.
   packages:
     runs-on: windows-latest
     # Usually 6. A crash of the handover check has left the job hanging twice.
     timeout-minutes: 15
-    env:
-      ELECTRON_SKIP_BINARY_DOWNLOAD: 1
     steps:
       - uses: actions/checkout@v7
         with:
@@ -78,13 +73,13 @@ jobs:
           restore-keys: cargo-release-${{ runner.os }}-
       - run: npm ci
       - name: Build the packages and check the installer size
-        run: npm run tauri:dist
+        run: npm run dist
       - name: Install, update and uninstall
         shell: powershell
         timeout-minutes: 5
         run: ./scripts/check-tauri-installer.ps1
       # Downloads the published 0.1.4 and moves it to this build.
-      - name: Handover from the Electron install
+      - name: Move from 0.1.4
         shell: powershell
         timeout-minutes: 10
         run: ./scripts/run-check.ps1 ./scripts/check-handover.ps1

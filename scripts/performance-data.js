@@ -16,23 +16,6 @@ function summarize(values) {
   };
 }
 
-function compare(before, after) {
-  if (!before.context || !after.context) return { unavailable: 'Missing measurement context' };
-  if (JSON.stringify(before.context) !== JSON.stringify(after.context))
-    return { unavailable: 'Measurement contexts differ' };
-  if (!Number.isFinite(before.value) || !Number.isFinite(after.value) || before.value < 0 || after.value < 0)
-    return { unavailable: 'Missing or invalid measurement' };
-  return {
-    delta: after.value - before.value,
-    percent: before.value === 0 ? null : ((after.value - before.value) / before.value) * 100,
-  };
-}
-
-function summarizeSamples(values) {
-  const valid = values.filter((value) => Number.isFinite(value) && value >= 0);
-  return valid.length ? { ...summarize(valid), invalidSamples: values.length - valid.length } : null;
-}
-
 // `now` stamps every row. A build that reads the real clock needs the current time, in whole seconds:
 // a fraction would change the file sizes in the manifest.
 function fixtures(root, workload = 'small', now = NOW) {
@@ -128,4 +111,4 @@ function fixtures(root, workload = 'small', now = NOW) {
   return { instances, manifest, now, workload };
 }
 
-module.exports = { fixtures, summarize, summarizeSamples, compare, NOW };
+module.exports = { fixtures, summarize, NOW };

@@ -1,6 +1,6 @@
 // Draws the Token Huddle mark as raw pixels, so the project ships no icon files.
-// Pure: no Electron. main.js turns the result into a nativeImage.
-const mark = require('../renderer/mark.js');
+// Pure: no I/O. scripts/tauri-icons.js writes the files.
+const mark = require('../src/renderer/mark.js');
 
 const SAMPLES = 4; // 4 x 4 samples per pixel smooth the rounded edges
 
@@ -49,8 +49,7 @@ function layers(colourway) {
 }
 
 /**
- * The mark as a size x size bitmap in the BGRA, premultiplied-alpha order that
- * nativeImage.createFromBitmap takes.
+ * The mark as a size x size bitmap in BGRA order with premultiplied alpha.
  * @param {number} size  pixels per side
  * @param {'dark'|'light'|'tile'} colourway
  */

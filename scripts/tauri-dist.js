@@ -1,7 +1,6 @@
 // Builds the Tauri packages into dist/tauri/: the NSIS installer and the
 // portable .exe, under the names of the 0.1.x release files. Fails when the
-// installer is over the size limit. `npm run tauri:dist`; never publishes.
-// Not dist/ itself: `npm run dist` writes the Electron files of the same names there.
+// installer is over the size limit. `npm run dist`; never publishes.
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
