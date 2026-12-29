@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-29
+
 ### Changed
 
 - Token Huddle runs on [Tauri](https://tauri.app) instead of Electron. It looks and works as before, needs less than half the memory, and its installer is about 6 MB instead of 122 MB. The app is a small Rust program that shows its windows in WebView2, the web engine that is part of Windows. The widget, the settings window, the tray icon and its menu, Ctrl+Alt+H, the alerts, "Start with Windows" and the update check work as in 0.1.4.
@@ -260,7 +262,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Claude Code and Codex login files to call the vendors' usage endpoints; that is
   outside what Anthropic's terms allow for third-party apps.
 
-[Unreleased]: https://github.com/arkaslittlemind/token-huddle/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/arkaslittlemind/token-huddle/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/arkaslittlemind/token-huddle/compare/v0.1.4...v0.2.0
 [0.1.4]: https://github.com/arkaslittlemind/token-huddle/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/arkaslittlemind/token-huddle/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/arkaslittlemind/token-huddle/compare/v0.1.1...v0.1.2
