@@ -1,4 +1,4 @@
-// Packs images from src/main/icon.js into a Windows .ico file. Pure: no I/O.
+// Packs images from scripts/icon.js into a Windows .ico file. Pure: no I/O.
 // Each image is stored as a 32-bit BMP (with alpha), which every Windows icon
 // reader accepts, NSIS's included.
 

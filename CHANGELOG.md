@@ -7,40 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-- A first Tauri build of the widget for the move from Electron in 0.2.0 (`npm run tauri:demo`). It uses the same widget page and the same settings file in `%APPDATA%\Token Huddle`, and keeps the settings it does not use yet. The Electron app is unchanged.
-- The Tauri build shows your Codex card: live limits from the installed `codex` program, asked every 5 minutes and when you refresh, or the last snapshot in Codex's session logs when it cannot answer or "Local files only" is on. Codex opens no console window.
-- The Tauri build shows your Claude Code card: token totals from the local session records, subscription limits when the status line is connected, and one card per account, read every 60 seconds and on refresh.
-- The Tauri build shows your OpenCode card: tokens for today, 7 days and 30 days, the 30-day cost and the 7-day bars, read from OpenCode's local database without changing it.
-- The Tauri build places the widget as Electron does: the saved position or the bottom-right corner, growing upward with its content, edge snapping at the end of a drag, and back into view after a monitor, resolution, scaling or taskbar change.
-- The Tauri build has the tray icon, the options menu, the Ctrl+Alt+H hotkey and the single instance of the Electron app. The tray icon follows the light or dark theme of the taskbar.
-- The Tauri build has the settings window of the Electron app: the first-run welcome, showing and hiding cards, their order, adding and removing accounts, the alert switch for each card, and the alert levels.
-- The Tauri build connects Claude Code as Electron does: it shows the full change first, keeps a backup, and adds the same status line script, so a connection made by 0.1.x stays connected. Disconnect undoes it, "Copy prefix" is for a status line of your own, and removing an account disconnects it first.
-- The Tauri build shows the threshold alerts of the Electron app as Windows notifications, once per limit until it resets, also across restarts and the move from 0.1.x. Selecting one shows the widget.
-- Windows packages for the Tauri build (`npm run tauri:dist`): a per-user installer that downloads Microsoft's WebView2 runtime only when it is missing, and a portable `.exe`. They have the names of the 0.1.x files, and the build fails when the installer is over 15 MB.
-- Screenshots of the Tauri widget with the flags of the Electron command (`npm run tauri:screenshot`), in debug builds only.
-- A memory gate for 0.2.0 (`npm run tauri:gate`): it measures the packaged Tauri build beside the Electron 0.1.4 baseline and fails when a scenario uses more than half the memory or the installer is over 15 MB.
-- The Tauri build needs less than half the memory of Electron: WebView2 runs without graphics acceleration and in its low memory mode, and large Claude Code and OpenCode histories are read in much less memory. Hiding the widget now closes its window, so it takes about a second to come back.
-- The Tauri build has the "Start with Windows" switch of the Electron app, with the same Windows login entry, so the setting is not lost with the move from 0.1.x. Uninstalling it turns that off and disconnects Claude Code, as the Electron uninstaller does.
-- The Tauri build checks for updates as Electron does: 30 seconds after the start, then every 6 hours, and when you click "Check for updates". "Install update" downloads, installs and restarts only when you click it, and the portable app links to the download. An update must carry this project's signature for exactly its version. The release workflow can build and sign these updates from 0.2.0 on; 0.1.x releases still ship the Electron packages.
-- "Install update" in 0.1.x installs the Tauri build from 0.2.0 on. Its installer takes over from the Electron install: settings, alerts, the Claude Code connection and "Start with Windows" stay as they are, the old version is removed once the new one is in place, and the widget opens again. A desktop shortcut that you removed does not come back, and selecting an alert no longer starts the old version. Every release from 0.2.0 on carries the update file that 0.1.x reads (`latest.yml`); pre-releases do not.
-
 ### Changed
 
-- Performance profiling measures each build's memory from outside the app, as the Task Manager "Memory" total of its whole process tree 60 seconds after launch, so different builds compare the same way.
+- Token Huddle runs on [Tauri](https://tauri.app) instead of Electron. It looks and works as before, needs less than half the memory, and its installer is about 6 MB instead of 122 MB. The app is a small Rust program that shows its windows in WebView2, the web engine that is part of Windows. The widget, the settings window, the tray icon and its menu, Ctrl+Alt+H, the alerts, "Start with Windows" and the update check work as in 0.1.4.
+- Memory use, measured beside 0.1.4 on the same data, WebView2 included: 38 MB instead of 85 MB with a small history, and 59 MB instead of 165 MB with a large one. With the widget hidden: 4 MB instead of 82 MB, and 26 MB instead of 169 MB. The method and every run are in `docs/performance-tauri-memory-gate.md`.
+- Hiding the widget closes its window, so it takes about a second to come back.
+- "Install update" in 0.1.x moves you to this version. Your cards, settings, alerts, the Claude Code connection and "Start with Windows" stay as they are, the old version and its download cache (about 125 MB) are removed, and the widget opens again. A desktop shortcut that you removed does not come back. If the old version cannot be removed, the next update tries again.
+- The installer downloads Microsoft's WebView2 runtime from Microsoft, only when Windows does not have it yet. Without it, the portable app says what is missing and links to the download.
+- An update must carry this project's signature for exactly its version, or it is not installed.
+- To run Token Huddle from source you now need the Rust toolchain. `npm start`, `npm run demo`, `npm run dist` and `npm run screenshot` keep their names; `npm run dist` writes to `dist/tauri/`.
+
+### Removed
+
+- The Electron app with its packages, its tests and its scripts. The tag `v0.2.0-rc.1` is the last version with that code.
 
 ### Fixed
 
-- The Claude Code card no longer shows two full stops when Claude Code's `settings.json` cannot be read (Electron and Tauri).
-- The settings window of the Tauri build has the size and the smallest size of Electron's at every display scaling. It was about 2 DIPs too small at 125 %, and more at higher scalings.
-- Without Microsoft's WebView2 runtime, the Tauri build shows a message that names Token Huddle, says what is missing and links to Microsoft's download page.
-- The Tauri build removes the download cache of the old updater (`%LOCALAPPDATA%\token-huddle-updater`, about 125 MB) at a start after the move from 0.1.x. It stays while 0.1.x is installed, and the portable app never touches it.
-- When the old version could not be removed during the move to the Tauri build, the next update of the Tauri build tries again. Settings, the Claude Code connection, "Start with Windows" and the shortcuts are kept.
+- The Claude Code card no longer shows two full stops when Claude Code's `settings.json` cannot be read.
+- Closing the settings window during a refresh no longer causes an error in the background.
 - When "Install update" in 0.1.x cannot write the new version, 0.1.x opens again. Before, the widget was gone until you opened it by hand.
-- The Connect dialog of the Tauri build shows the paths of the settings file and its backup in full, also in a long folder. Windows shortened them.
-- The widget of the Tauri build appears at its full height. Each time it was shown, it was only as high as its header for a moment.
-- A profiling run stops with a clear message when the widget is hidden or shown from outside the profiler (the hotkey, the tray menu, the hide button or Win+D), instead of a generic visibility failure or numbers from the wrong state.
 
 ## [0.1.4] - 2026-11-19
 

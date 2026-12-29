@@ -1,8 +1,7 @@
 # Coding Standards
 
-Conventions for Token Huddle: an Electron desktop widget written in plain
-JavaScript, with no framework, no build step and one runtime dependency,
-`electron-updater` (in-app updates, step 19b).
+Conventions for Token Huddle: a Tauri desktop widget. The logic is Rust, the
+pages are plain HTML, CSS and JavaScript with no framework and no build step.
 
 ## Project rules
 
@@ -13,7 +12,7 @@ These two rules override every other convention.
   `~/.codex/auth.json`), and never call a vendor service with one. Use only
   data a tool hands over (Claude Code's status line, the `codex` program) or
   writes to disk. Token Huddle makes no network calls of its own, except
-  checking this project's GitHub Releases for a newer version (`electron-updater`,
+  checking this project's GitHub Releases for a newer version (Tauri's updater,
   packaged app only, "Check for updates" turns it off). It sends no personal data.
 - **Another tool's settings are changed only on an explicit user action**, after
   showing the exact change, with a backup kept, and with a way to undo it. Never
@@ -25,95 +24,82 @@ These two rules override every other convention.
 
 ## Runtime and language
 
-- Electron (main process) and Node.js 22+; CommonJS (`require`,
-  `module.exports`)
-- Plain JavaScript, no TypeScript and no transpiler. Use JSDoc one-liners only
-  where a shape is not obvious
-- Node built-ins first (`node:fs/promises`, `node:path`, `node:sqlite`,
-  `node:child_process`). Add an npm dependency only for a current requirement
-  and only as a `devDependency` unless it must ship
-- Async I/O with `async`/`await`; no synchronous file I/O in hot paths except
-  small startup reads
+- Rust for the app, on the toolchain that `rust-toolchain.toml` pins; `cargo fmt`
+  and Clippy without warnings. Add a crate only for a current requirement
+- Plain JavaScript for the pages and scripts, no TypeScript and no transpiler.
+  Use JSDoc one-liners only where a shape is not obvious
+- Scripts run on Node.js 22+ as CommonJS (`require`, `module.exports`), with Node
+  built-ins first. npm packages are development tools only
+- Never block the main thread or hold an app lock during file, database or
+  process work; providers read on their own threads
 
 ## Project structure
 
-- `src/main/main.js` - windows, tray, menus, settings persistence, IPC handlers,
-  refresh loop. The only file that wires Electron together
-- `src/main/instances.js` - the user's card list (sanitize, discover, add,
-  remove, move), reading validation (`normalize`), and `collect`. Must not
-  import Electron, so it stays testable under plain Node
-- `src/main/providers/<id>.js` - one file per tool, registered in
-  `providers/index.js`, which documents the provider contract
-- `src/main/providers/util.js` - small shared helpers (window names, roll-over,
-  clamping, number formatting)
-- `src/main/preload.js` - the only bridge to the renderer, via
-  `contextBridge`
+- `src-tauri/core/` - the logic: the user's card list (`instances.rs`), readings,
+  settings file, alerts, placement, menu and update state. Must not depend on
+  Tauri, so all of it runs under plain `cargo test`
+- `src-tauri/core/src/providers/<id>.rs` - one module per tool, registered in
+  `providers/mod.rs`, which documents the provider contract; shared helpers
+  (window names, roll-over, clamping, number formatting) are in `util.rs`
+- `src-tauri/app/` - the Tauri shell around the core: windows, tray, hotkey,
+  commands and events, refresh loop, notifications, updater. Keep decisions in
+  the core; the head of each module says what it does
+- `src-tauri/app/capabilities/` - which commands each window may call
+- `src-tauri/app/windows/hooks.nsh` - what the installer adds: the move from
+  0.1.x, which must stay in every release, and the uninstaller's disconnect
 - `src/renderer/` - one HTML, CSS and JS file per window (`index.*` for the
   widget, `settings.*` for the settings window), plus files both windows share:
   `tokens.css` (brand colours and fonts), `fonts/` (bundled Geist)
   and `mark.js` (the logo as data)
+- `src/renderer/bridge.js` - the only way from a page to the app
+  (`window.huddle`), on top of Tauri's commands and events
 - `src/renderer/mark.js` - the one place the logo is defined. The widget page
-  loads it with `<script>`; `src/main/icon.js` `require()`s it to draw the tray
-  and window icons as pixels. Keep it plain data with no imports
+  loads it with `<script>`; `scripts/icon.js` `require()`s it to draw the app,
+  tray and alert icons as pixels. Keep it plain data with no imports
 - `src/renderer/agent-marks.js` - the official agent marks the widget shows
   beside each tool's name, keyed by provider id, copied unaltered from
   `site/src/assets/agents/`. The widget page loads it with `<script>`;
   `test/agent-marks.test.js` `require()`s it. Keep it plain data with no imports
-- `src/main/icon.js` - draws the mark as raw pixels; must not import Electron
-- `src/main/alerts.js` - threshold alert rules (which windows crossed a level,
-  what was already sent); must not import Electron. `main.js` shows the
-  notifications
-- `src/main/placement.js` - where the widget may sit (visibility, default
-  corner, edge snapping, staying inside a work area) on plain rectangles; must
-  not import Electron. `main.js` applies it to the window
 - `src/renderer/duration.js` - time spans as the widget writes them, shared
-  the same way as `mark.js` (`<script>` in the widget, `require()` in main)
+  the same way as `mark.js` (`<script>` in the widget, `require()` in tests)
 - `src/renderer/guidance.js` - what a card without a usable reading says (state label and
   next action), plus the shared `ago()` wording; same sharing as `duration.js`
-- `src/main/updates.js` - in-app update state and its tray and Settings copy;
-  must not import Electron. `main.js` feeds it `electron-updater`'s events
-- `src/main/cleanup.js` - what the uninstaller undoes (disconnect every card,
-  through each provider's own `disconnect`); must not import Electron.
-  `main.js` runs it for `--uninstall-cleanup`
-- `scripts/` - developer scripts (launch, screenshot, status line capture,
-  `make-icon.js` with `ico.js` for the build icon, `release-notes.js` for the
-  release workflow)
+- `scripts/` - developer and release scripts (icons, packages, screenshot, memory
+  gate, status line capture, installer checks, release notes and update files)
 - `.github/workflows/` - `verify.yml` (pull requests and `main`) and
   `release.yml` (version tags, draft GitHub Release)
-- `build/` - electron-builder resources: `installer.nsh` (tracked) and the
-  generated, ignored `icon.ico`
-- `test/` - tests and `test/fixtures/` with sample tool data
+- `test/` - tests of the pages and scripts, and `test/fixtures/` with sample tool
+  data for these and the Rust tests
 
 ## Providers
 
-- Export `id`, `name`, `accent`, `connect` (`auto` or `bridge`),
-  `detect(options)` and `read(context)`; a bridge provider also exports
-  `connection` (`status`, `plan`, `connect`, `disconnect`)
+- Implement the `Provider` trait: `id`, `name`, `accent`, `about`, `detect` and
+  `read`. A tool that hands its data over only after the user connects it also
+  returns a `Connection` (`status`, `plan`, `connect`, `disconnect`)
 - `read()` returns a Reading (`state`, `source`, `via`, `windows`, ...) and
-  never throws for expected conditions such as a missing tool or file; it
+  never fails for expected conditions such as a missing tool or file; it
   returns `state: 'missing'` or `'error'` with a short user-facing `message`
-- Keep per-account state in the `cache` object passed to `read()`, never in
-  module variables, so two accounts of one tool do not share it
+- Keep per-account state in the `cache` passed to `read()`, never in statics, so two accounts of one tool do not share it
 - Every path comes from `options.home` (one account's folder) or the tool's
   default; never hard-code a user's path
-- Take `now` and `platform` from the context so tests can control them
+- Take the time from the context so tests can control it
 - A window past its reset time reads as 0% (`rollOver`), never as the old value
-- The Tauri port has the same contract as a Rust trait. To add a provider there,
-  follow the steps at the top of `src-tauri/core/src/providers/mod.rs`: one new
-  module and one line in `PROVIDERS`
+- To add a provider, follow the steps at the top of
+  `src-tauri/core/src/providers/mod.rs`
 
-## Electron and security
+## Tauri and security
 
-- `contextIsolation: true` and `sandbox: true` on every window; no
-  `nodeIntegration`
-- Each HTML file keeps the strict content security policy
-  (`default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'`); no inline
-  scripts or styles, no remote content
+- Each window has its own capability file that lists its commands by name; give a
+  window a command only when its page uses it. No shell, file system or HTTP
+  plugin
+- Each HTML file keeps the strict content security policy (`default-src 'none'`,
+  only the app's own styles, fonts and scripts, and Tauri's IPC as the only
+  connection); no inline scripts or styles, no remote content
 - Renderer code builds DOM with `textContent` and `createElement`, never
   `innerHTML` with data
-- The preload exposes named functions only, never `ipcRenderer` itself
-- IPC handlers in `main.js` validate their arguments and report
-  `{ ok, error }` to the settings window rather than throwing across IPC
+- Page scripts call `window.huddle` only, never `window.__TAURI__` itself
+- Commands validate their arguments and report `{ ok, error }` to the settings
+  window rather than failing across IPC
 
 ## Naming
 
@@ -127,10 +113,9 @@ These two rules override every other convention.
 
 - Plain CSS per window on top of the shared `tokens.css`; use its custom
   properties instead of literal colours (see `docs/brand.md`)
-- Light and dark themes: main resolves the theme (`system` follows the
-  Windows app mode) and each window sets `data-theme` on `<html>`. Do not set
-  `nativeTheme.themeSource`: it would also flip the taskbar value the tray
-  icon follows
+- Light and dark themes: the app resolves the theme (`system` follows the
+  Windows app mode) and each window sets `data-theme` on `<html>`. The
+  tray icon follows the taskbar's own theme instead
 - `test/contrast.test.js` checks every text token in both themes and in the
   translucent style; change a colour only with that test passing
 - Geist for text and the wordmark, bundled; tabular numbers for percentages.
@@ -187,24 +172,23 @@ of the switch; the skills and `ai-interaction.md` only point back here.
   `/implement` writes the test with the step, and if a step surfaces logic the spec
   didn't foresee, add a focused test then.
 - An empty suite should fail, not pass, so "no tests ran" never looks like "passed".
-- Test files live in `test/`, one per module (for example `test/codex.test.js`),
-  with sample tool data in `test/fixtures/`. Record each fixture's provenance in
+- Rust tests live in `src-tauri/core/tests/` and `src-tauri/app/tests/`, one file
+  per module; tests of the pages and scripts in `test/`, with sample tool data in `test/fixtures/`. Record each fixture's provenance in
   `test/fixtures/README.md`, and never commit tokens, emails or account ids.
 - The landing page (`site/`) is its own stack: Vitest, with tests beside the code
   (`site/src/**/*.test.ts`), run by `npm --prefix site test` and the root Verify.
 - Run them via the project's test command (see Commands in `AGENTS.md`), not a
   hardcoded tool name.
 
-Stack binding: Node's built-in runner (`node:test`, `node:assert/strict`).
-Use temporary folders (`fs.mkdtempSync` in `os.tmpdir()`) instead of real tool
-folders, `t.mock.method` for globals, a stand-in program for external tools
-(see `test/fixtures/fake-codex.js`), and an explicit `now` for time-dependent
-logic. Tests never touch the network or the developer's real tool data.
+Stack binding: `cargo test` for the app, Node's built-in runner (`node:test`,
+`node:assert/strict`) for the pages and scripts. Use temporary folders instead of
+real tool folders, a stand-in program for external tools (see
+`test/fixtures/fake-codex.js`), and an explicit time for time-dependent logic. Tests never touch the network or the developer's real tool data.
 
 ## Browser Verification
 
 Token Huddle is a desktop app, so "browser evidence" means a capture of the real
-Electron windows: `npm run screenshot -- out.png` (demo data), with `--real`
+windows: `npm run screenshot -- out.png` (demo data), with `--real`
 for real tool data and `--settings` for the settings window. It runs in a
 separate profile and never touches the user's settings. Capture the widget for
 every UI change.

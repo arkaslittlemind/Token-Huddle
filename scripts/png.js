@@ -1,4 +1,4 @@
-// Packs an image from src/main/icon.js into a PNG file. Pure: no I/O.
+// Packs an image from scripts/icon.js into a PNG file. Pure: no I/O.
 // Used for the Tauri tray images, which the shell embeds at compile time.
 const zlib = require('node:zlib');
 const { unpremultiply } = require('./ico');

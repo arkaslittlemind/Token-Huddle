@@ -1,7 +1,7 @@
 # Installs, updates, upgrades and uninstalls the Tauri build and checks what
 # each step leaves behind. It changes the Windows user it runs as (Start menu,
 # uninstall entry, login entry, %LOCALAPPDATA%\Token Huddle), so it only runs
-# on a throwaway GitHub Actions runner. Build the setup first: npm run tauri:dist
+# on a throwaway GitHub Actions runner. Build the setup first: npm run dist
 . "$PSScriptRoot\installer-check.ps1"
 
 # Waits for child processes too: an uninstaller runs from a copy it starts.

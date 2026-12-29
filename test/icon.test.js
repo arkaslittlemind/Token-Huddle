@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { iconPixels, palette } = require('../src/main/icon');
+const { iconPixels, palette } = require('../scripts/icon');
 const mark = require('../src/renderer/mark');
 
 const pixel = ({ buffer, width }, x, y) => {

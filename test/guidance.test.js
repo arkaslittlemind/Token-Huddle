@@ -1,12 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const guidance = require('../src/renderer/guidance');
-const claude = require('../src/main/providers/claude');
-const codex = require('../src/main/providers/codex');
-const opencode = require('../src/main/providers/opencode');
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
 
 const NOW = Date.UTC(2026, 10, 15, 12);
 
@@ -65,60 +59,23 @@ test('any input yields strings and never throws', () => {
   }
 });
 
-test('every missing or error message the providers produce has a next step', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'huddle-guidance-'));
-  try {
-    const empty = path.join(dir, 'none');
-    const reads = [
-      await claude.read({ options: { home: empty }, key: 'claude', dataDir: dir, platform: 'win32' }),
-      await claude.read({ options: { home: empty }, key: 'claude', dataDir: null, platform: 'win32' }),
-      await codex.read({ options: { home: empty }, key: 'codex', dataDir: dir, cache: {}, localOnly: true, now: NOW }),
-      await opencode.read({ options: { home: empty }, now: NOW }),
-    ];
-    for (const reading of reads) {
-      assert.notEqual(reading.state, 'ok');
-      const { action } = guidance(reading, NOW);
+test('every missing, stale or error card of the providers has a next step', () => {
+  // The cards that the Rust tests check the providers against.
+  const cards = (value) => {
+    if (!value || typeof value !== 'object') return [];
+    return typeof value.state === 'string' ? [value] : Object.values(value).flatMap(cards);
+  };
+  for (const provider of ['claude', 'codex', 'opencode']) {
+    const all = cards(require(`./fixtures/${provider}-parity/expected.json`));
+    assert.ok(all.length, provider);
+    for (const card of all.filter(({ state }) => state !== 'ok')) {
       assert.match(
-        action,
-        /Settings|Refresh|Restart|Install|Update|Send|Run|Connect/i,
-        `no next step: ${reading.message}`
+        guidance(card, NOW).action,
+        /Settings|Refresh|Restart|Install|Update|Send|Run|Connect|Turn it off/i,
+        `no next step: ${card.message}`
       );
     }
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
   }
-});
-
-test('a missing default Codex card advises installing Codex', async (t) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'huddle-guidance-'));
-  const previous = process.env.CODEX_HOME;
-  t.after(() => {
-    if (previous === undefined) delete process.env.CODEX_HOME;
-    else process.env.CODEX_HOME = previous;
-    fs.rmSync(dir, { recursive: true, force: true });
-  });
-  process.env.CODEX_HOME = path.join(dir, 'missing');
-
-  const reading = await codex.read({ options: {}, localOnly: true, now: NOW });
-  assert.equal(reading.state, 'missing');
-  assert.match(reading.message, /Install Codex/);
-  assert.deepEqual(guidance(reading, NOW), { label: 'no data', action: reading.message });
-});
-
-test('a missing default OpenCode card advises installing OpenCode', async (t) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'huddle-guidance-'));
-  const previous = process.env.XDG_DATA_HOME;
-  t.after(() => {
-    if (previous === undefined) delete process.env.XDG_DATA_HOME;
-    else process.env.XDG_DATA_HOME = previous;
-    fs.rmSync(dir, { recursive: true, force: true });
-  });
-  process.env.XDG_DATA_HOME = path.join(dir, 'missing');
-
-  const reading = await opencode.read({ options: {}, now: NOW });
-  assert.equal(reading.state, 'missing');
-  assert.match(reading.message, /Install OpenCode/);
-  assert.deepEqual(guidance(reading, NOW), { label: 'no data', action: reading.message });
 });
 
 test('every known provider message already carries its next step', () => {
@@ -146,16 +103,6 @@ test('every known provider message already carries its next step', () => {
 test('a raw thrown message gets a next step even when it contains a common word', () => {
   const g = guidance({ state: 'error', message: "Cannot read properties of undefined (reading 'run')" }, NOW);
   assert.match(g.action, /Press Refresh to try again$/);
-});
-
-test('an unsupported system tells the user what to do with the card', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'huddle-guidance-'));
-  try {
-    const reading = await claude.read({ options: { home: dir }, key: 'claude', dataDir: dir, platform: 'linux' });
-    assert.match(guidance(reading, NOW).action, /Hide this card in Settings/);
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
-  }
 });
 
 test('ago is shared: just now inside 90 seconds, then a duration', () => {

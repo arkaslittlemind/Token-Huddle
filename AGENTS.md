@@ -13,7 +13,7 @@ for optional tool settings.
 
 ## What this is
 
-Token Huddle is a small always-on-top Windows desktop widget (Electron) that shows
+Token Huddle is a small always-on-top Windows desktop widget (Tauri: Rust and WebView2) that shows
 the usage limits of several AI coding agents in one place: Claude Code, Codex and
 OpenCode. Developers otherwise have to open each tool to see where they stand.
 
@@ -93,23 +93,25 @@ explicit-only `autopilot` and `continuous`.
 
 ## Commands
 
-Node.js 22 or newer, npm. There is no build step: Electron loads the source
-directly.
+Node.js 22 or newer, npm, and rustup; `rust-toolchain.toml` pins the toolchain.
+The logic is in `src-tauri/core`, the app around it in `src-tauri/app`, and the
+pages in `src/renderer` are plain files that Tauri embeds without a build step.
 
 - Run the app: `npm start`
 - Run with sample data: `npm run demo`
-- Tauri build (the 0.2.0 port, spec in GitHub issue 15; lives in `src-tauri/`
-  next to Electron): `npm run tauri:demo` or `npm run tauri:start`. Needs
-  rustup; `rust-toolchain.toml` pins the toolchain. `npm run rust:verify` runs
-  the Rust format check, clippy (`-D warnings`) and `cargo test`;
-  `npm run tauri:icons` draws the git-ignored `src-tauri/app/icons/` (the
-  `.ico`, the tray images and the alert image) that Cargo builds need
-- Test: `npm test` (Node's built-in runner, `test/*.test.js`, no network;
-  `scripts/test.js` fails the run when the pattern matches no test file. A
-  file with zero tests still counts as one test in Node's report)
+- Icons: `npm run icons` draws the git-ignored `src-tauri/app/icons/` (the
+  `.ico`, the tray images and the alert image) that Cargo builds need. The npm
+  commands that build the app run it first
+- Test: `npm test` for the pages and scripts (Node's built-in runner,
+  `test/*.test.js`, no network; `scripts/test.js` fails the run when the pattern
+  matches no test file. A file with zero tests still counts as one test in
+  Node's report), and `cargo test --manifest-path src-tauri/Cargo.toml --workspace`
+  for the app
+- Rust checks: `npm run rust:verify` (format check, clippy with `-D warnings`,
+  `cargo test`)
 - Lint: `npm run lint` (ESLint, `eslint.config.js`)
 - Format: `npm run format` to rewrite, `npm run format:check` to check
-  (Prettier, `.prettierrc.json`)
+  (Prettier, `.prettierrc.json`); `cargo fmt` for Rust
 - Verify: `npm run verify` (lint, format check, tests, `rust:verify`, then the landing page's
   own verify; the one automated gate, also run by `.github/workflows/verify.yml`
   on Windows for pull requests and pushes to `main`)
@@ -120,43 +122,34 @@ directly.
   `npm run preview`, `npm run check` (astro check), `npm test` (Vitest),
   `npm run format`, `npm run verify` (check, format check, tests, build)
 - Build the Windows packages: `npm run dist` (installer and portable `.exe` in
-  `dist/`; local only, never publishes)
-- Build the Tauri packages: `npm run tauri:dist` (the same two names in
-  `dist/tauri/`; local only; fails when the installer is over 15 MB). CI also
-  installs, updates and uninstalls it (`scripts/check-tauri-installer.ps1`) and
-  moves the published 0.1.4 to it (`scripts/check-handover.ps1`); both refuse to
-  run outside GitHub Actions
-- Memory gate for 0.2.0: `npm run tauri:gate -- "--baseline-executable=<exe>"
-  --baseline-commit=<sha>` after `npm run tauri:dist`. The baseline is an
-  Electron profiling build (`node scripts/profile-package.js`). It runs both
-  packaged builds in turn, writes `report.md` and `report.json` to
-  `coverage/memory-gate/` and exits with 1 unless the gate passes. It takes over
-  an hour with the desktop untouched; close every other Tauri copy first
+  `dist/tauri/`; local only, never publishes; fails when the installer is over
+  15 MB). CI also installs, updates and uninstalls the installer
+  (`scripts/check-tauri-installer.ps1`) and moves the published 0.1.4 to it
+  (`scripts/check-handover.ps1`); both refuse to run outside GitHub Actions
+- Memory gate: `npm run gate -- "--baseline-executable=<exe>"
+  --baseline-commit=<sha>` after `npm run dist`. The baseline is a profiling
+  build of Electron 0.1.4, made at commit `c476fa4` with `npm ci` and
+  `node scripts/profile-package.js`. It runs both packaged builds in turn,
+  writes `report.md` and `report.json` to `coverage/memory-gate/` and exits
+  with 1 unless the gate passes. It takes over an hour with the desktop
+  untouched; close every other copy of the app first
 - Release: push a `vX.Y.Z` tag matching `package.json` `version`, with a
   matching `CHANGELOG.md` section; `.github/workflows/release.yml` builds a
-  draft GitHub Release (see README "Releasing"). `v0.1.*` ships Electron, later
-  versions the Tauri packages with a signed `latest.json`
-  (`scripts/latest-json.js`) and the `latest.yml` that moves 0.1.x to them
-  (`scripts/latest-yml.js`, not in pre-releases)
+  draft GitHub Release (see README "Releasing") with a signed `latest.json`
+  (`scripts/latest-json.js`). Every release that is not a pre-release also
+  carries the `latest.yml` that moves 0.1.x installs (`scripts/latest-yml.js`);
+  never drop it, nor the move in `src-tauri/app/windows/hooks.nsh`
 - Screenshot the widget: `npm run screenshot -- out.png` (add `--real` for real
   data, `--settings` to also capture the settings window, `--view=compact` for
-  the compact widget; uses a separate
-  profile)
-- Screenshot the Tauri widget: `npm run tauri:screenshot -- out.png`, with the
-  same flags. Only debug builds have the capture mode; `npm run tauri:dist`
-  fails if a release build contains it
+  the compact widget; uses a separate profile). Only debug builds have the
+  capture mode; `npm run dist` fails if a release build contains it
 
 The Blueprint skill folders (`.agents/`, `.claude/skills/`) are not tracked in
 git. On a fresh clone, restore them with
 `npx create-ai-blueprint@1.16.1 update`.
 
-The app has no typecheck or build step: the code is plain JavaScript and
-Electron loads the source directly. Only the landing page in `site/` is
-TypeScript and has a build.
-
-Electron launched from a VS Code terminal can inherit `ELECTRON_RUN_AS_NODE=1`
-and fail to open a window. The npm scripts go through `scripts/launch.js`,
-which clears it; do not call `electron` directly.
+The Electron app of 0.1.x was removed for 0.2.0. The tag `v0.2.0-rc.1` is the
+last version with its code (`src/main/`).
 
 Browser testing is also opt-in. Run `/tests browser` or `$tests browser` to add
 or normalize a browser harness and document its exact command as `Browser

@@ -24,9 +24,9 @@ tracked documents. The beta is free; no telemetry or email signup is added.
 From the repository root, after `npm run dist`:
 
 ```powershell
-$betaHashes = Get-ChildItem dist -Filter *.exe |
+$betaHashes = Get-ChildItem dist/tauri -Filter *.exe |
   ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" }
-[IO.File]::WriteAllText("$PWD/dist/SHA256SUMS.txt", ($betaHashes -join "`n") + "`n")
+[IO.File]::WriteAllText("$PWD/dist/tauri/SHA256SUMS.txt", ($betaHashes -join "`n") + "`n")
 ```
 
 Share only the selected build's files and matching hashes. If replacing a build

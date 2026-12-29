@@ -55,8 +55,8 @@ function sampledRun(executable, args, options) {
 }
 
 /**
- * One run of an Electron profiling build (scripts/profile-package.js), or of the unpackaged entry
- * point without `executable`. Writes the build's own measurements and the outside sample to `output`.
+ * One run of an Electron profiling build (see scripts/profile-gate.js). Writes the build's own
+ * measurements and the outside sample to `output`.
  */
 async function electronRun({ executable, commit, workload, scenario, duration, fixtureFile, output }) {
   const args = [`--workload=${workload}`, `--scenario=${scenario}`, `--duration=${duration}`, `--out=${output}`];
@@ -70,11 +70,12 @@ async function electronRun({ executable, commit, workload, scenario, duration, f
   };
   delete env.ELECTRON_RUN_AS_NODE;
   try {
-    const external = await sampledRun(
-      executable || process.execPath,
-      executable ? args : [path.join(__dirname, 'launch.js'), path.join(__dirname, 'profile-electron.js'), ...args],
-      { env, stdio: ['ignore', 'inherit', 'pipe'], windowsHide: true, timeout: 240000 }
-    );
+    const external = await sampledRun(executable, args, {
+      env,
+      stdio: ['ignore', 'inherit', 'pipe'],
+      windowsHide: true,
+      timeout: 240000,
+    });
     const result = { ...JSON.parse(fs.readFileSync(output, 'utf8')), external };
     fs.writeFileSync(output, JSON.stringify(result, null, 2) + '\n');
     return result;
@@ -83,4 +84,4 @@ async function electronRun({ executable, commit, workload, scenario, duration, f
   }
 }
 
-module.exports = { electronRun, removeTemporary, discard, SAMPLE_AFTER_MS };
+module.exports = { electronRun, discard, SAMPLE_AFTER_MS };

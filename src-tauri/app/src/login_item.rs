@@ -10,8 +10,8 @@ use windows::{
     core::{HSTRING, PCWSTR, w},
 };
 
-/// Electron names the entry after the AppUserModelID. Must equal `build.appId`
-/// in package.json.
+/// 0.1.x (Electron) named the entry after the AppUserModelID, which is the
+/// `identifier` in tauri.conf.json.
 const NAME: PCWSTR = w!("com.arkaslittlemind.tokenhuddle");
 
 pub struct LoginItem {

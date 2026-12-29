@@ -9,8 +9,10 @@
 //!    data over after the user connects it.
 //! 2. Declare the module below and add the struct to [`PROVIDERS`]. The order
 //!    of the list is the order in which new cards appear.
-//! 3. Port the JS tests to `core/tests/<id>.rs`. `core/tests/instances.rs`
-//!    checks every registered provider against the contract.
+//! 3. Add the tool's mark to `src/renderer/agent-marks.js`; `npm test` checks
+//!    that every provider has one.
+//! 4. Add tests in `core/tests/<id>.rs`. `core/tests/instances.rs` checks
+//!    every registered provider against the contract.
 //!
 //! [`Provider::read`] returns a Reading as JSON, with the fields the widget
 //! draws:

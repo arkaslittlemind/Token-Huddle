@@ -5,7 +5,6 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFile, spawn } = require('node:child_process');
-const { compactNumber } = require('../src/main/providers/util');
 const { readProcesses, stopTree, treeMembers, treeMemory } = require('./process-memory');
 const { discard, SAMPLE_AFTER_MS } = require('./profile-run');
 
@@ -16,6 +15,12 @@ const HIDE_AFTER_MS = 20000;
 const WEBVIEW = 'msedgewebview2.exe';
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** As the cards show the totals of the synthetic data, which are between 1,000 and 10 million. */
+function compactNumber(n) {
+  if (n >= 1e6) return `${(n / 1e6).toFixed(1)}M`;
+  return `${(n / 1e3).toFixed(n >= 1e5 ? 0 : 1)}k`;
+}
 
 /** Fills `root` with an empty home for every tool, WebView2's own folder and the profile. */
 function profileFolder(root, { dataset, scenario, inherited = process.env }) {

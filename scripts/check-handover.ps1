@@ -1,6 +1,6 @@
 # Moves a real 0.1.4 (Electron) install to the Tauri build, started as 0.1.4's
 # own updater starts it, and checks what the user has afterwards. Runs only in
-# GitHub Actions. Build the setup first: npm run tauri:dist
+# GitHub Actions. Build the setup first: npm run dist
 . "$PSScriptRoot\installer-check.ps1"
 $null = Start-Transcript "$env:RUNNER_TEMP\handover.log"
 
@@ -14,7 +14,7 @@ $bridge = "$env:APPDATA\Token Huddle\bridge"
 $otherApp = "$env:RUNNER_TEMP\other\Token Huddle.exe"
 
 # electron-updater (NsisUpdater.js) starts the setup with these arguments, from
-# this folder, in the working folder of the app. test/latest-yml.test.js checks them.
+# this folder, in the working folder of the app.
 $updaterArguments = '--updated /S --force-run'
 $cache = "$env:LOCALAPPDATA\token-huddle-updater"
 $downloaded = "$cache\pending\$(Split-Path $setup -Leaf)"
@@ -133,9 +133,17 @@ Set-Content "$claude\settings.json" '{ "theme": "dark" }' -Encoding ascii
 $settings = Get-Content "$root\test\fixtures\settings-0.1.4.json" -Raw | ConvertFrom-Json
 $settings.instances = @(@{ key = 'claude'; provider = 'claude'; label = $null; enabled = $true; alerts = $true; options = @{ home = $claude } })
 $settings | ConvertTo-Json -Depth 8 | Set-Content $settingsFile -Encoding ascii
-# The Connect of 0.1.4: this file has not changed since.
-& node -e "const [home, dataDir] = process.argv.slice(1); require('./src/main/providers/claude').connection.connect({ options: { home }, key: 'claude', dataDir, platform: 'win32' })" $claude $bridge
-Assert ($LASTEXITCODE -eq 0) 'Claude Code is connected'
+# The Connect of 0.1.4, from the installed app itself, which can run a script as Node does.
+$connect = "$env:RUNNER_TEMP\connect.js"
+Set-Content $connect -Encoding ascii @'
+const [code, home, dataDir] = process.argv.slice(2);
+const { connection } = require(code + '/src/main/providers/claude');
+connection.connect({ options: { home }, key: 'claude', dataDir, platform: 'win32' });
+'@
+$env:ELECTRON_RUN_AS_NODE = '1'
+$process = Start-Process $oldExe "`"$connect`" `"$oldDir\resources\app.asar`" `"$claude`" `"$bridge`"" -NoNewWindow -Wait -PassThru
+Remove-Item Env:ELECTRON_RUN_AS_NODE
+Assert ($process.ExitCode -eq 0) 'Claude Code is connected'
 Set-Login "`"$oldExe`""
 Set-ItemProperty $approvedKey -Name $appId -Value ([byte[]](2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)) -Type Binary
 

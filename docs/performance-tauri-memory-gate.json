@@ -1,18 +1,18 @@
 {
   "build": {
-    "startedAt": "2026-12-28T10:47:04.175Z",
-    "executable": "Token-Huddle-0.1.4-portable.exe",
-    "sha256": "b223a31abc21d9a77dd913ba650811d6596c58ea811e59290b8bcdde47d62e58",
-    "commit": "d584b813fb93ee6753e4fcf0a22c1da03636783c",
+    "startedAt": "2026-12-29T10:15:32.362Z",
+    "executable": "Token-Huddle-0.2.0-rc.1-portable.exe",
+    "sha256": "e29d56a03832c24a6e77cedd8d0b78cdbb07a96b69e7e5809f13f0cd4d82109e",
+    "commit": "520ab6a8e9eeaa682665bdb492a1de4e55753099",
     "cards": {
       "small": {
         "cards": 6,
-        "readyMs": 704,
+        "readyMs": 1138,
         "webview2": "Edg/159.0.4402.78"
       },
       "large": {
         "cards": 6,
-        "readyMs": 1747,
+        "readyMs": 2182,
         "webview2": "Edg/159.0.4402.78"
       }
     },
@@ -33,7 +33,7 @@
         1.25
       ]
     },
-    "finishedAt": "2026-12-28T11:53:54.680Z"
+    "finishedAt": "2026-12-29T11:23:21.922Z"
   },
   "scenarios": [
     {
@@ -41,14 +41,14 @@
       "scenario": "full",
       "electronRuns": 5,
       "tauriRuns": 5,
-      "electronMB": 84.69140625,
-      "tauriMB": 38.64453125,
-      "ratio": 0.45629814122964807,
+      "electronMB": 84.5,
+      "tauriMB": 38.3125,
+      "ratio": 0.45340236686390534,
       "complete": true,
       "pass": true,
       "largestProcess": {
         "name": "msedgewebview2.exe",
-        "privateMB": 13.28125
+        "privateMB": 12.79296875
       }
     },
     {
@@ -56,14 +56,14 @@
       "scenario": "compact",
       "electronRuns": 5,
       "tauriRuns": 5,
-      "electronMB": 78.81640625,
-      "tauriMB": 36.22265625,
-      "ratio": 0.45958269316548545,
+      "electronMB": 81.07421875,
+      "tauriMB": 37.328125,
+      "ratio": 0.46041917610214406,
       "complete": true,
       "pass": true,
       "largestProcess": {
         "name": "msedgewebview2.exe",
-        "privateMB": 13.04296875
+        "privateMB": 13.50390625
       }
     },
     {
@@ -71,14 +71,14 @@
       "scenario": "hidden",
       "electronRuns": 5,
       "tauriRuns": 5,
-      "electronMB": 79.65234375,
-      "tauriMB": 3.90625,
-      "ratio": 0.04904124368593987,
+      "electronMB": 82.17578125,
+      "tauriMB": 4.25390625,
+      "ratio": 0.051765936207634165,
       "complete": true,
       "pass": true,
       "largestProcess": {
-        "name": "Token-Huddle-0.1.4-portable.exe",
-        "privateMB": 3.90625
+        "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+        "privateMB": 4.25390625
       }
     },
     {
@@ -86,14 +86,14 @@
       "scenario": "full",
       "electronRuns": 5,
       "tauriRuns": 5,
-      "electronMB": 162.140625,
-      "tauriMB": 59.04296875,
-      "ratio": 0.3641466705213453,
+      "electronMB": 165.390625,
+      "tauriMB": 59.29296875,
+      "ratio": 0.35850259801606044,
       "complete": true,
       "pass": true,
       "largestProcess": {
-        "name": "Token-Huddle-0.1.4-portable.exe",
-        "privateMB": 25.56640625
+        "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+        "privateMB": 25.74609375
       }
     },
     {
@@ -101,14 +101,14 @@
       "scenario": "compact",
       "electronRuns": 5,
       "tauriRuns": 5,
-      "electronMB": 157.25,
-      "tauriMB": 57.890625,
-      "ratio": 0.36814387917329094,
+      "electronMB": 167.484375,
+      "tauriMB": 54.40234375,
+      "ratio": 0.3248204123518985,
       "complete": true,
       "pass": true,
       "largestProcess": {
-        "name": "Token-Huddle-0.1.4-portable.exe",
-        "privateMB": 25.64453125
+        "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+        "privateMB": 22.18359375
       }
     },
     {
@@ -116,19 +116,19 @@
       "scenario": "hidden",
       "electronRuns": 5,
       "tauriRuns": 5,
-      "electronMB": 158.4375,
-      "tauriMB": 26.14453125,
-      "ratio": 0.1650147928994083,
+      "electronMB": 168.89453125,
+      "tauriMB": 25.8828125,
+      "ratio": 0.15324837523417442,
       "complete": true,
       "pass": true,
       "largestProcess": {
-        "name": "Token-Huddle-0.1.4-portable.exe",
-        "privateMB": 26.14453125
+        "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+        "privateMB": 25.8828125
       }
     }
   ],
   "installer": {
-    "bytes": 5378888,
+    "bytes": 5914591,
     "limit": 15000000,
     "pass": true
   },
@@ -141,30 +141,30 @@
       "scenario": "full",
       "run": 1,
       "external": {
-        "afterLaunchMs": 61060,
-        "totalMB": 84.70703125,
+        "afterLaunchMs": 61471,
+        "totalMB": 87.05078125,
         "processes": [
           {
-            "pid": 27340,
+            "pid": 28520,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 26.05078125
+            "privateMB": 29.60546875
           },
           {
-            "pid": 16620,
+            "pid": 7428,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 31.47265625,
+            "privateMB": 33.76953125,
             "type": "gpu-process"
           },
           {
-            "pid": 3176,
+            "pid": 24932,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.51953125,
+            "privateMB": 7.4609375,
             "type": "utility"
           },
           {
-            "pid": 22816,
+            "pid": 30292,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 19.6640625,
+            "privateMB": 16.21484375,
             "type": "renderer"
           }
         ]
@@ -176,273 +176,273 @@
       "scenario": "full",
       "run": 1,
       "external": {
-        "afterLaunchMs": 61062,
-        "totalMB": 38.1875,
+        "afterLaunchMs": 61531,
+        "totalMB": 38.01171875,
         "processes": [
           {
-            "pid": 10984,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 3.95703125
+            "pid": 24260,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.23828125
           },
           {
-            "pid": 23452,
+            "pid": 25848,
             "name": "msedgewebview2.exe",
-            "privateMB": 12.8359375
+            "privateMB": 12.86328125
           },
           {
-            "pid": 8640,
+            "pid": 29876,
             "name": "msedgewebview2.exe",
             "privateMB": 1.8828125,
             "type": "crashpad-handler"
           },
           {
-            "pid": 20844,
-            "name": "msedgewebview2.exe",
-            "privateMB": 3.2578125,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 7708,
-            "name": "msedgewebview2.exe",
-            "privateMB": 3.046875,
-            "type": "utility"
-          },
-          {
-            "pid": 2588,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.05859375,
-            "type": "utility"
-          },
-          {
-            "pid": 21208,
-            "name": "msedgewebview2.exe",
-            "privateMB": 12.1484375,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "small",
-      "scenario": "full",
-      "run": 2,
-      "external": {
-        "afterLaunchMs": 61057,
-        "totalMB": 41.54296875,
-        "processes": [
-          {
-            "pid": 4024,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 4.00390625
-          },
-          {
-            "pid": 28116,
-            "name": "msedgewebview2.exe",
-            "privateMB": 13.18359375
-          },
-          {
-            "pid": 11332,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.91796875,
-            "type": "crashpad-handler"
-          },
-          {
-            "pid": 24176,
-            "name": "msedgewebview2.exe",
-            "privateMB": 3.29296875,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 1400,
-            "name": "msedgewebview2.exe",
-            "privateMB": 3.234375,
-            "type": "utility"
-          },
-          {
-            "pid": 3864,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.078125,
-            "type": "utility"
-          },
-          {
-            "pid": 27664,
-            "name": "msedgewebview2.exe",
-            "privateMB": 14.83203125,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "electron",
-      "workload": "small",
-      "scenario": "full",
-      "run": 2,
-      "external": {
-        "afterLaunchMs": 61055,
-        "totalMB": 85.296875,
-        "processes": [
-          {
-            "pid": 24004,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 28.18359375
-          },
-          {
-            "pid": 24288,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 32.3984375,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 23668,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 7.390625,
-            "type": "utility"
-          },
-          {
-            "pid": 26160,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 17.32421875,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "electron",
-      "workload": "small",
-      "scenario": "full",
-      "run": 3,
-      "external": {
-        "afterLaunchMs": 61439,
-        "totalMB": 82.16796875,
-        "processes": [
-          {
-            "pid": 23916,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 25.671875
-          },
-          {
-            "pid": 25796,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 31.828125,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 18544,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 7.51171875,
-            "type": "utility"
-          },
-          {
-            "pid": 29272,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 17.15625,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "small",
-      "scenario": "full",
-      "run": 3,
-      "external": {
-        "afterLaunchMs": 61058,
-        "totalMB": 38.64453125,
-        "processes": [
-          {
-            "pid": 8120,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 4.0390625
-          },
-          {
-            "pid": 23152,
-            "name": "msedgewebview2.exe",
-            "privateMB": 13.28125
-          },
-          {
-            "pid": 724,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.89453125,
-            "type": "crashpad-handler"
-          },
-          {
-            "pid": 29520,
-            "name": "msedgewebview2.exe",
-            "privateMB": 3.64453125,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 2720,
-            "name": "msedgewebview2.exe",
-            "privateMB": 2.98046875,
-            "type": "utility"
-          },
-          {
-            "pid": 29028,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.078125,
-            "type": "utility"
-          },
-          {
-            "pid": 23956,
-            "name": "msedgewebview2.exe",
-            "privateMB": 11.7265625,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "small",
-      "scenario": "full",
-      "run": 4,
-      "external": {
-        "afterLaunchMs": 61064,
-        "totalMB": 37.87109375,
-        "processes": [
-          {
-            "pid": 1896,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 4.1484375
-          },
-          {
-            "pid": 24636,
-            "name": "msedgewebview2.exe",
-            "privateMB": 12.6328125
-          },
-          {
-            "pid": 8588,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.90234375,
-            "type": "crashpad-handler"
-          },
-          {
-            "pid": 22680,
+            "pid": 20620,
             "name": "msedgewebview2.exe",
             "privateMB": 3.1328125,
             "type": "gpu-process"
           },
           {
-            "pid": 29672,
+            "pid": 23584,
             "name": "msedgewebview2.exe",
-            "privateMB": 2.98046875,
+            "privateMB": 2.9765625,
             "type": "utility"
           },
           {
-            "pid": 8240,
+            "pid": 9088,
+            "name": "msedgewebview2.exe",
+            "privateMB": 0.9921875,
+            "type": "utility"
+          },
+          {
+            "pid": 24420,
+            "name": "msedgewebview2.exe",
+            "privateMB": 11.92578125,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "small",
+      "scenario": "full",
+      "run": 2,
+      "external": {
+        "afterLaunchMs": 61509,
+        "totalMB": 39.37109375,
+        "processes": [
+          {
+            "pid": 30608,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.36328125
+          },
+          {
+            "pid": 24380,
+            "name": "msedgewebview2.exe",
+            "privateMB": 13.40234375
+          },
+          {
+            "pid": 17812,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.88671875,
+            "type": "crashpad-handler"
+          },
+          {
+            "pid": 25972,
+            "name": "msedgewebview2.exe",
+            "privateMB": 3.2734375,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 17876,
+            "name": "msedgewebview2.exe",
+            "privateMB": 3.21484375,
+            "type": "utility"
+          },
+          {
+            "pid": 7152,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.078125,
+            "type": "utility"
+          },
+          {
+            "pid": 28660,
+            "name": "msedgewebview2.exe",
+            "privateMB": 12.15234375,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "electron",
+      "workload": "small",
+      "scenario": "full",
+      "run": 2,
+      "external": {
+        "afterLaunchMs": 61206,
+        "totalMB": 81.8125,
+        "processes": [
+          {
+            "pid": 21924,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 25.65234375
+          },
+          {
+            "pid": 24560,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 31.5234375,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 23588,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 7.4375,
+            "type": "utility"
+          },
+          {
+            "pid": 28936,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 17.19921875,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "electron",
+      "workload": "small",
+      "scenario": "full",
+      "run": 3,
+      "external": {
+        "afterLaunchMs": 61394,
+        "totalMB": 83.61328125,
+        "processes": [
+          {
+            "pid": 4984,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 28.5078125
+          },
+          {
+            "pid": 30280,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 30.66796875,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 2748,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 7.24609375,
+            "type": "utility"
+          },
+          {
+            "pid": 28372,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 17.19140625,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "small",
+      "scenario": "full",
+      "run": 3,
+      "external": {
+        "afterLaunchMs": 61208,
+        "totalMB": 38.3125,
+        "processes": [
+          {
+            "pid": 28012,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.19921875
+          },
+          {
+            "pid": 28660,
+            "name": "msedgewebview2.exe",
+            "privateMB": 12.79296875
+          },
+          {
+            "pid": 25412,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.89453125,
+            "type": "crashpad-handler"
+          },
+          {
+            "pid": 30120,
+            "name": "msedgewebview2.exe",
+            "privateMB": 3.26171875,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 9200,
+            "name": "msedgewebview2.exe",
+            "privateMB": 3.08203125,
+            "type": "utility"
+          },
+          {
+            "pid": 9756,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.0703125,
+            "type": "utility"
+          },
+          {
+            "pid": 9316,
+            "name": "msedgewebview2.exe",
+            "privateMB": 12.01171875,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "small",
+      "scenario": "full",
+      "run": 4,
+      "external": {
+        "afterLaunchMs": 61424,
+        "totalMB": 38.49609375,
+        "processes": [
+          {
+            "pid": 23412,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.328125
+          },
+          {
+            "pid": 27472,
+            "name": "msedgewebview2.exe",
+            "privateMB": 13.109375
+          },
+          {
+            "pid": 13548,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.90234375,
+            "type": "crashpad-handler"
+          },
+          {
+            "pid": 28128,
+            "name": "msedgewebview2.exe",
+            "privateMB": 3.1640625,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 17516,
+            "name": "msedgewebview2.exe",
+            "privateMB": 3.05078125,
+            "type": "utility"
+          },
+          {
+            "pid": 23576,
             "name": "msedgewebview2.exe",
             "privateMB": 0.99609375,
             "type": "utility"
           },
           {
-            "pid": 27004,
+            "pid": 20856,
             "name": "msedgewebview2.exe",
-            "privateMB": 12.078125,
+            "privateMB": 11.9453125,
             "type": "renderer"
           }
         ]
@@ -454,30 +454,30 @@
       "scenario": "full",
       "run": 4,
       "external": {
-        "afterLaunchMs": 61059,
-        "totalMB": 82.1171875,
+        "afterLaunchMs": 61301,
+        "totalMB": 84.5,
         "processes": [
           {
-            "pid": 23524,
+            "pid": 20284,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 25.875
+            "privateMB": 25.75
           },
           {
-            "pid": 2920,
+            "pid": 7592,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 31.63671875,
+            "privateMB": 31.52734375,
             "type": "gpu-process"
           },
           {
-            "pid": 24028,
+            "pid": 5632,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.41015625,
+            "privateMB": 7.3125,
             "type": "utility"
           },
           {
-            "pid": 2008,
+            "pid": 27280,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 17.1953125,
+            "privateMB": 19.91015625,
             "type": "renderer"
           }
         ]
@@ -489,30 +489,30 @@
       "scenario": "full",
       "run": 5,
       "external": {
-        "afterLaunchMs": 61429,
-        "totalMB": 84.69140625,
+        "afterLaunchMs": 61291,
+        "totalMB": 85.78125,
         "processes": [
           {
-            "pid": 12332,
+            "pid": 28392,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 28.7265625
+            "privateMB": 26.09765625
           },
           {
-            "pid": 24184,
+            "pid": 4848,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 31.23828125,
+            "privateMB": 32.296875,
             "type": "gpu-process"
           },
           {
-            "pid": 16320,
+            "pid": 18908,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.50390625,
+            "privateMB": 7.4921875,
             "type": "utility"
           },
           {
-            "pid": 9864,
+            "pid": 30676,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 17.22265625,
+            "privateMB": 19.89453125,
             "type": "renderer"
           }
         ]
@@ -524,47 +524,47 @@
       "scenario": "full",
       "run": 5,
       "external": {
-        "afterLaunchMs": 61043,
-        "totalMB": 38.96484375,
+        "afterLaunchMs": 61431,
+        "totalMB": 37.81640625,
         "processes": [
           {
-            "pid": 29352,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 4.12109375
+            "pid": 30588,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.25
           },
           {
-            "pid": 21584,
+            "pid": 29704,
             "name": "msedgewebview2.exe",
-            "privateMB": 13.36328125
+            "privateMB": 13.01171875
           },
           {
-            "pid": 14792,
+            "pid": 25240,
             "name": "msedgewebview2.exe",
-            "privateMB": 1.87890625,
+            "privateMB": 1.90234375,
             "type": "crashpad-handler"
           },
           {
-            "pid": 27200,
+            "pid": 29972,
             "name": "msedgewebview2.exe",
-            "privateMB": 3.26953125,
+            "privateMB": 3.1484375,
             "type": "gpu-process"
           },
           {
-            "pid": 7936,
+            "pid": 11168,
             "name": "msedgewebview2.exe",
-            "privateMB": 3.18359375,
+            "privateMB": 2.91015625,
             "type": "utility"
           },
           {
-            "pid": 19784,
+            "pid": 26988,
             "name": "msedgewebview2.exe",
-            "privateMB": 1.10546875,
+            "privateMB": 0.9921875,
             "type": "utility"
           },
           {
-            "pid": 24484,
+            "pid": 9276,
             "name": "msedgewebview2.exe",
-            "privateMB": 12.04296875,
+            "privateMB": 11.6015625,
             "type": "renderer"
           }
         ]
@@ -576,30 +576,30 @@
       "scenario": "compact",
       "run": 1,
       "external": {
-        "afterLaunchMs": 61065,
-        "totalMB": 82.48828125,
+        "afterLaunchMs": 61316,
+        "totalMB": 82.234375,
         "processes": [
           {
-            "pid": 27276,
+            "pid": 24040,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 28.11328125
+            "privateMB": 25.61328125
           },
           {
-            "pid": 25296,
+            "pid": 3176,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 30.41796875,
+            "privateMB": 30.0625,
             "type": "gpu-process"
           },
           {
-            "pid": 4964,
+            "pid": 8400,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.4453125,
+            "privateMB": 7.30859375,
             "type": "utility"
           },
           {
-            "pid": 28328,
+            "pid": 30664,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 16.51171875,
+            "privateMB": 19.25,
             "type": "renderer"
           }
         ]
@@ -611,47 +611,47 @@
       "scenario": "compact",
       "run": 1,
       "external": {
-        "afterLaunchMs": 61074,
-        "totalMB": 37.40625,
+        "afterLaunchMs": 61326,
+        "totalMB": 37.328125,
         "processes": [
           {
-            "pid": 12032,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 4.015625
+            "pid": 7484,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.24609375
           },
           {
-            "pid": 6336,
+            "pid": 20888,
             "name": "msedgewebview2.exe",
-            "privateMB": 13.5390625
+            "privateMB": 13.50390625
           },
           {
-            "pid": 3396,
+            "pid": 18848,
             "name": "msedgewebview2.exe",
-            "privateMB": 1.88671875,
+            "privateMB": 1.8984375,
             "type": "crashpad-handler"
           },
           {
-            "pid": 23836,
+            "pid": 29840,
             "name": "msedgewebview2.exe",
             "privateMB": 2.64453125,
             "type": "gpu-process"
           },
           {
-            "pid": 23160,
+            "pid": 19636,
             "name": "msedgewebview2.exe",
-            "privateMB": 3.2265625,
+            "privateMB": 3.203125,
             "type": "utility"
           },
           {
-            "pid": 26748,
+            "pid": 25276,
             "name": "msedgewebview2.exe",
-            "privateMB": 1.07421875,
+            "privateMB": 1.09765625,
             "type": "utility"
           },
           {
-            "pid": 22124,
+            "pid": 2432,
             "name": "msedgewebview2.exe",
-            "privateMB": 11.01953125,
+            "privateMB": 10.734375,
             "type": "renderer"
           }
         ]
@@ -663,343 +663,343 @@
       "scenario": "compact",
       "run": 2,
       "external": {
-        "afterLaunchMs": 61024,
-        "totalMB": 36.22265625,
+        "afterLaunchMs": 61420,
+        "totalMB": 37.82421875,
         "processes": [
           {
-            "pid": 10596,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 3.95703125
+            "pid": 24040,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.421875
           },
           {
-            "pid": 23228,
+            "pid": 10928,
             "name": "msedgewebview2.exe",
-            "privateMB": 13.04296875
+            "privateMB": 13.59375
           },
           {
-            "pid": 3892,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.890625,
-            "type": "crashpad-handler"
-          },
-          {
-            "pid": 29352,
-            "name": "msedgewebview2.exe",
-            "privateMB": 2.53125,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 6036,
-            "name": "msedgewebview2.exe",
-            "privateMB": 2.890625,
-            "type": "utility"
-          },
-          {
-            "pid": 29204,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.0078125,
-            "type": "utility"
-          },
-          {
-            "pid": 27432,
-            "name": "msedgewebview2.exe",
-            "privateMB": 10.90234375,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "electron",
-      "workload": "small",
-      "scenario": "compact",
-      "run": 2,
-      "external": {
-        "afterLaunchMs": 61449,
-        "totalMB": 78.81640625,
-        "processes": [
-          {
-            "pid": 24972,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 25.5859375
-          },
-          {
-            "pid": 3952,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 29.2265625,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 1228,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 7.5234375,
-            "type": "utility"
-          },
-          {
-            "pid": 9056,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 16.48046875,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "electron",
-      "workload": "small",
-      "scenario": "compact",
-      "run": 3,
-      "external": {
-        "afterLaunchMs": 61624,
-        "totalMB": 79.73046875,
-        "processes": [
-          {
-            "pid": 27792,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 26.0234375
-          },
-          {
-            "pid": 23908,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 30.03125,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 18684,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 7.15234375,
-            "type": "utility"
-          },
-          {
-            "pid": 8604,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 16.5234375,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "small",
-      "scenario": "compact",
-      "run": 3,
-      "external": {
-        "afterLaunchMs": 61048,
-        "totalMB": 35.65234375,
-        "processes": [
-          {
-            "pid": 24392,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 3.90234375
-          },
-          {
-            "pid": 25548,
-            "name": "msedgewebview2.exe",
-            "privateMB": 12.56640625
-          },
-          {
-            "pid": 23064,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.875,
-            "type": "crashpad-handler"
-          },
-          {
-            "pid": 24180,
-            "name": "msedgewebview2.exe",
-            "privateMB": 2.5390625,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 4232,
-            "name": "msedgewebview2.exe",
-            "privateMB": 2.89453125,
-            "type": "utility"
-          },
-          {
-            "pid": 27312,
-            "name": "msedgewebview2.exe",
-            "privateMB": 0.984375,
-            "type": "utility"
-          },
-          {
-            "pid": 29008,
-            "name": "msedgewebview2.exe",
-            "privateMB": 10.890625,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "small",
-      "scenario": "compact",
-      "run": 4,
-      "external": {
-        "afterLaunchMs": 61050,
-        "totalMB": 36.15234375,
-        "processes": [
-          {
-            "pid": 5976,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 3.87890625
-          },
-          {
-            "pid": 15124,
-            "name": "msedgewebview2.exe",
-            "privateMB": 12.97265625
-          },
-          {
-            "pid": 25572,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.88671875,
-            "type": "crashpad-handler"
-          },
-          {
-            "pid": 2396,
-            "name": "msedgewebview2.exe",
-            "privateMB": 2.578125,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 28040,
-            "name": "msedgewebview2.exe",
-            "privateMB": 2.94140625,
-            "type": "utility"
-          },
-          {
-            "pid": 24324,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.00390625,
-            "type": "utility"
-          },
-          {
-            "pid": 22312,
-            "name": "msedgewebview2.exe",
-            "privateMB": 10.890625,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "electron",
-      "workload": "small",
-      "scenario": "compact",
-      "run": 4,
-      "external": {
-        "afterLaunchMs": 61036,
-        "totalMB": 78.58984375,
-        "processes": [
-          {
-            "pid": 24200,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 25.34765625
-          },
-          {
-            "pid": 22124,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 29.40234375,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 24564,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 7.37109375,
-            "type": "utility"
-          },
-          {
-            "pid": 18108,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 16.46875,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "electron",
-      "workload": "small",
-      "scenario": "compact",
-      "run": 5,
-      "external": {
-        "afterLaunchMs": 61046,
-        "totalMB": 78.80859375,
-        "processes": [
-          {
-            "pid": 18544,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 25.44921875
-          },
-          {
-            "pid": 16392,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 29.31640625,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 21644,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 7.5078125,
-            "type": "utility"
-          },
-          {
-            "pid": 19772,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 16.53515625,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "small",
-      "scenario": "compact",
-      "run": 5,
-      "external": {
-        "afterLaunchMs": 61055,
-        "totalMB": 37.015625,
-        "processes": [
-          {
-            "pid": 26472,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 3.94140625
-          },
-          {
-            "pid": 24588,
-            "name": "msedgewebview2.exe",
-            "privateMB": 13.35546875
-          },
-          {
-            "pid": 15744,
+            "pid": 28500,
             "name": "msedgewebview2.exe",
             "privateMB": 1.8828125,
             "type": "crashpad-handler"
           },
           {
-            "pid": 19688,
+            "pid": 23100,
+            "name": "msedgewebview2.exe",
+            "privateMB": 2.66015625,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 10280,
+            "name": "msedgewebview2.exe",
+            "privateMB": 3.23046875,
+            "type": "utility"
+          },
+          {
+            "pid": 5300,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.1015625,
+            "type": "utility"
+          },
+          {
+            "pid": 21752,
+            "name": "msedgewebview2.exe",
+            "privateMB": 10.93359375,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "electron",
+      "workload": "small",
+      "scenario": "compact",
+      "run": 2,
+      "external": {
+        "afterLaunchMs": 61399,
+        "totalMB": 78.546875,
+        "processes": [
+          {
+            "pid": 28476,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 25.3203125
+          },
+          {
+            "pid": 30544,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 29.34765625,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 23956,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 7.3125,
+            "type": "utility"
+          },
+          {
+            "pid": 21780,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 16.56640625,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "electron",
+      "workload": "small",
+      "scenario": "compact",
+      "run": 3,
+      "external": {
+        "afterLaunchMs": 62633,
+        "totalMB": 79.9296875,
+        "processes": [
+          {
+            "pid": 24340,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 25.96875
+          },
+          {
+            "pid": 24628,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 29.9375,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 12560,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 7.46875,
+            "type": "utility"
+          },
+          {
+            "pid": 5076,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 16.5546875,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "small",
+      "scenario": "compact",
+      "run": 3,
+      "external": {
+        "afterLaunchMs": 61373,
+        "totalMB": 37.69921875,
+        "processes": [
+          {
+            "pid": 24176,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.23046875
+          },
+          {
+            "pid": 6340,
+            "name": "msedgewebview2.exe",
+            "privateMB": 13.52734375
+          },
+          {
+            "pid": 22856,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.8984375,
+            "type": "crashpad-handler"
+          },
+          {
+            "pid": 26692,
+            "name": "msedgewebview2.exe",
+            "privateMB": 2.65234375,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 7220,
+            "name": "msedgewebview2.exe",
+            "privateMB": 3.32421875,
+            "type": "utility"
+          },
+          {
+            "pid": 30260,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.08984375,
+            "type": "utility"
+          },
+          {
+            "pid": 16940,
+            "name": "msedgewebview2.exe",
+            "privateMB": 10.9765625,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "small",
+      "scenario": "compact",
+      "run": 4,
+      "external": {
+        "afterLaunchMs": 61397,
+        "totalMB": 37.203125,
+        "processes": [
+          {
+            "pid": 12404,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.44921875
+          },
+          {
+            "pid": 27852,
+            "name": "msedgewebview2.exe",
+            "privateMB": 13.28125
+          },
+          {
+            "pid": 23972,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.91015625,
+            "type": "crashpad-handler"
+          },
+          {
+            "pid": 25404,
+            "name": "msedgewebview2.exe",
+            "privateMB": 2.6796875,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 26204,
+            "name": "msedgewebview2.exe",
+            "privateMB": 2.9765625,
+            "type": "utility"
+          },
+          {
+            "pid": 5692,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.06640625,
+            "type": "utility"
+          },
+          {
+            "pid": 26028,
+            "name": "msedgewebview2.exe",
+            "privateMB": 10.83984375,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "electron",
+      "workload": "small",
+      "scenario": "compact",
+      "run": 4,
+      "external": {
+        "afterLaunchMs": 61406,
+        "totalMB": 81.07421875,
+        "processes": [
+          {
+            "pid": 6008,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 28.2578125
+          },
+          {
+            "pid": 24988,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 29.15625,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 22196,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 7.21484375,
+            "type": "utility"
+          },
+          {
+            "pid": 30540,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 16.4453125,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "electron",
+      "workload": "small",
+      "scenario": "compact",
+      "run": 5,
+      "external": {
+        "afterLaunchMs": 61382,
+        "totalMB": 82.16796875,
+        "processes": [
+          {
+            "pid": 27444,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 28.2890625
+          },
+          {
+            "pid": 20756,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 29.87109375,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 20352,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 7.41796875,
+            "type": "utility"
+          },
+          {
+            "pid": 22532,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 16.58984375,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "small",
+      "scenario": "compact",
+      "run": 5,
+      "external": {
+        "afterLaunchMs": 61393,
+        "totalMB": 37.11328125,
+        "processes": [
+          {
+            "pid": 3752,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.2265625
+          },
+          {
+            "pid": 26748,
+            "name": "msedgewebview2.exe",
+            "privateMB": 13.32421875
+          },
+          {
+            "pid": 8352,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.90234375,
+            "type": "crashpad-handler"
+          },
+          {
+            "pid": 26156,
             "name": "msedgewebview2.exe",
             "privateMB": 2.671875,
             "type": "gpu-process"
           },
           {
-            "pid": 22548,
+            "pid": 18072,
             "name": "msedgewebview2.exe",
-            "privateMB": 3.23828125,
+            "privateMB": 3.14453125,
             "type": "utility"
           },
           {
-            "pid": 3996,
+            "pid": 23192,
             "name": "msedgewebview2.exe",
-            "privateMB": 1.07421875,
+            "privateMB": 1.078125,
             "type": "utility"
           },
           {
-            "pid": 420,
+            "pid": 22500,
             "name": "msedgewebview2.exe",
-            "privateMB": 10.8515625,
+            "privateMB": 10.765625,
             "type": "renderer"
           }
         ]
@@ -1011,132 +1011,28 @@
       "scenario": "hidden",
       "run": 1,
       "external": {
-        "afterLaunchMs": 61035,
-        "totalMB": 78.31640625,
+        "afterLaunchMs": 61348,
+        "totalMB": 82.17578125,
         "processes": [
           {
-            "pid": 2396,
+            "pid": 27288,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 25.3828125
+            "privateMB": 28.57421875
           },
           {
-            "pid": 28660,
+            "pid": 29708,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 27.4921875,
+            "privateMB": 28.21484375,
             "type": "gpu-process"
           },
           {
-            "pid": 25920,
+            "pid": 23236,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.40234375,
+            "privateMB": 7.32421875,
             "type": "utility"
           },
           {
-            "pid": 18532,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 18.0390625,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "small",
-      "scenario": "hidden",
-      "run": 1,
-      "external": {
-        "afterLaunchMs": 61020,
-        "totalMB": 4.0234375,
-        "processes": [
-          {
-            "pid": 25616,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 4.0234375
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "small",
-      "scenario": "hidden",
-      "run": 2,
-      "external": {
-        "afterLaunchMs": 60998,
-        "totalMB": 4.015625,
-        "processes": [
-          {
-            "pid": 13940,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 4.015625
-          }
-        ]
-      }
-    },
-    {
-      "build": "electron",
-      "workload": "small",
-      "scenario": "hidden",
-      "run": 2,
-      "external": {
-        "afterLaunchMs": 61030,
-        "totalMB": 83.3828125,
-        "processes": [
-          {
-            "pid": 2632,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 28.19140625
-          },
-          {
-            "pid": 22100,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 27.140625,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 16564,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 7.34375,
-            "type": "utility"
-          },
-          {
-            "pid": 10348,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 20.70703125,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "electron",
-      "workload": "small",
-      "scenario": "hidden",
-      "run": 3,
-      "external": {
-        "afterLaunchMs": 61023,
-        "totalMB": 78.5234375,
-        "processes": [
-          {
-            "pid": 23316,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 25.53515625
-          },
-          {
-            "pid": 26056,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 27.5234375,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 13240,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 7.40234375,
-            "type": "utility"
-          },
-          {
-            "pid": 15776,
+            "pid": 30004,
             "name": "Token Huddle Profile.exe",
             "privateMB": 18.0625,
             "type": "renderer"
@@ -1148,153 +1044,257 @@
       "build": "tauri",
       "workload": "small",
       "scenario": "hidden",
-      "run": 3,
-      "external": {
-        "afterLaunchMs": 61049,
-        "totalMB": 3.90625,
-        "processes": [
-          {
-            "pid": 5580,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 3.90625
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "small",
-      "scenario": "hidden",
-      "run": 4,
-      "external": {
-        "afterLaunchMs": 60998,
-        "totalMB": 3.859375,
-        "processes": [
-          {
-            "pid": 28832,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 3.859375
-          }
-        ]
-      }
-    },
-    {
-      "build": "electron",
-      "workload": "small",
-      "scenario": "hidden",
-      "run": 4,
-      "external": {
-        "afterLaunchMs": 61036,
-        "totalMB": 81.6875,
-        "processes": [
-          {
-            "pid": 9096,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 28.56640625
-          },
-          {
-            "pid": 27296,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 27.7265625,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 26912,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 7.4296875,
-            "type": "utility"
-          },
-          {
-            "pid": 7800,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 17.96484375,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "electron",
-      "workload": "small",
-      "scenario": "hidden",
-      "run": 5,
-      "external": {
-        "afterLaunchMs": 61035,
-        "totalMB": 79.65234375,
-        "processes": [
-          {
-            "pid": 24740,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 25.80859375
-          },
-          {
-            "pid": 2720,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 28.22265625,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 6152,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 7.4921875,
-            "type": "utility"
-          },
-          {
-            "pid": 29412,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 18.12890625,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "small",
-      "scenario": "hidden",
-      "run": 5,
-      "external": {
-        "afterLaunchMs": 61652,
-        "totalMB": 3.90625,
-        "processes": [
-          {
-            "pid": 17300,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 3.90625
-          }
-        ]
-      }
-    },
-    {
-      "build": "electron",
-      "workload": "large",
-      "scenario": "full",
       "run": 1,
       "external": {
-        "afterLaunchMs": 61083,
-        "totalMB": 163.1953125,
+        "afterLaunchMs": 61175,
+        "totalMB": 4.01953125,
         "processes": [
           {
-            "pid": 27736,
+            "pid": 16328,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.01953125
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "small",
+      "scenario": "hidden",
+      "run": 2,
+      "external": {
+        "afterLaunchMs": 61131,
+        "totalMB": 4.26171875,
+        "processes": [
+          {
+            "pid": 7864,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.26171875
+          }
+        ]
+      }
+    },
+    {
+      "build": "electron",
+      "workload": "small",
+      "scenario": "hidden",
+      "run": 2,
+      "external": {
+        "afterLaunchMs": 61264,
+        "totalMB": 81.53515625,
+        "processes": [
+          {
+            "pid": 25488,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 106.02734375
+            "privateMB": 25.78125
           },
           {
-            "pid": 7300,
+            "pid": 23892,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 31.02734375,
+            "privateMB": 27.45703125,
             "type": "gpu-process"
           },
           {
-            "pid": 22408,
+            "pid": 26412,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 7.53125,
+            "type": "utility"
+          },
+          {
+            "pid": 24612,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 20.765625,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "electron",
+      "workload": "small",
+      "scenario": "hidden",
+      "run": 3,
+      "external": {
+        "afterLaunchMs": 62050,
+        "totalMB": 79.140625,
+        "processes": [
+          {
+            "pid": 20352,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 25.69921875
+          },
+          {
+            "pid": 7224,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 7.27734375,
+            "type": "utility"
+          },
+          {
+            "pid": 29576,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 27.89453125,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 26200,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 18.26953125,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "small",
+      "scenario": "hidden",
+      "run": 3,
+      "external": {
+        "afterLaunchMs": 61125,
+        "totalMB": 4.25390625,
+        "processes": [
+          {
+            "pid": 30332,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.25390625
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "small",
+      "scenario": "hidden",
+      "run": 4,
+      "external": {
+        "afterLaunchMs": 61124,
+        "totalMB": 4.44921875,
+        "processes": [
+          {
+            "pid": 25448,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.44921875
+          }
+        ]
+      }
+    },
+    {
+      "build": "electron",
+      "workload": "small",
+      "scenario": "hidden",
+      "run": 4,
+      "external": {
+        "afterLaunchMs": 61227,
+        "totalMB": 84.9765625,
+        "processes": [
+          {
+            "pid": 27888,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 28.69140625
+          },
+          {
+            "pid": 27128,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 27.7421875,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 24908,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 7.58984375,
+            "type": "utility"
+          },
+          {
+            "pid": 21344,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 20.953125,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "electron",
+      "workload": "small",
+      "scenario": "hidden",
+      "run": 5,
+      "external": {
+        "afterLaunchMs": 61935,
+        "totalMB": 83.578125,
+        "processes": [
+          {
+            "pid": 28768,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 28
+          },
+          {
+            "pid": 30068,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 27.20703125,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 27944,
             "name": "Token Huddle Profile.exe",
             "privateMB": 7.40625,
             "type": "utility"
           },
           {
-            "pid": 19620,
+            "pid": 22080,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 18.734375,
+            "privateMB": 20.96484375,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "small",
+      "scenario": "hidden",
+      "run": 5,
+      "external": {
+        "afterLaunchMs": 61191,
+        "totalMB": 4.25,
+        "processes": [
+          {
+            "pid": 25648,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 4.25
+          }
+        ]
+      }
+    },
+    {
+      "build": "electron",
+      "workload": "large",
+      "scenario": "full",
+      "run": 1,
+      "external": {
+        "afterLaunchMs": 61408,
+        "totalMB": 166.125,
+        "processes": [
+          {
+            "pid": 26668,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 110.9921875
+          },
+          {
+            "pid": 10064,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 31.88671875,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 30548,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 7.21875,
+            "type": "utility"
+          },
+          {
+            "pid": 28420,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 16.02734375,
             "type": "renderer"
           }
         ]
@@ -1306,45 +1306,45 @@
       "scenario": "full",
       "run": 1,
       "external": {
-        "afterLaunchMs": 61074,
-        "totalMB": 58.18359375,
+        "afterLaunchMs": 61420,
+        "totalMB": 55.828125,
         "processes": [
           {
-            "pid": 24052,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 25.4609375
+            "pid": 26092,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 21.62890625
           },
           {
-            "pid": 24688,
+            "pid": 16512,
             "name": "msedgewebview2.exe",
-            "privateMB": 12.30859375
+            "privateMB": 13.32421875
           },
           {
-            "pid": 25196,
+            "pid": 23848,
             "name": "msedgewebview2.exe",
-            "privateMB": 1.9140625,
+            "privateMB": 1.890625,
             "type": "crashpad-handler"
           },
           {
-            "pid": 27652,
+            "pid": 22724,
             "name": "msedgewebview2.exe",
-            "privateMB": 3.1640625,
+            "privateMB": 3.2578125,
             "type": "gpu-process"
           },
           {
-            "pid": 20812,
+            "pid": 29016,
             "name": "msedgewebview2.exe",
-            "privateMB": 2.8359375,
+            "privateMB": 3.125,
             "type": "utility"
           },
           {
-            "pid": 3804,
+            "pid": 18704,
             "name": "msedgewebview2.exe",
-            "privateMB": 0.9921875,
+            "privateMB": 1.09375,
             "type": "utility"
           },
           {
-            "pid": 8840,
+            "pid": 30304,
             "name": "msedgewebview2.exe",
             "privateMB": 11.5078125,
             "type": "renderer"
@@ -1358,47 +1358,47 @@
       "scenario": "full",
       "run": 2,
       "external": {
-        "afterLaunchMs": 61066,
-        "totalMB": 63.1796875,
+        "afterLaunchMs": 61460,
+        "totalMB": 44.71875,
         "processes": [
           {
-            "pid": 27936,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 25.93359375
+            "pid": 21780,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 9.78515625
           },
           {
-            "pid": 7524,
+            "pid": 3036,
             "name": "msedgewebview2.exe",
-            "privateMB": 13.3984375
+            "privateMB": 13.28515625
           },
           {
-            "pid": 12208,
+            "pid": 24028,
             "name": "msedgewebview2.exe",
-            "privateMB": 1.89453125,
+            "privateMB": 1.91796875,
             "type": "crashpad-handler"
           },
           {
-            "pid": 6052,
+            "pid": 17364,
             "name": "msedgewebview2.exe",
-            "privateMB": 3.2578125,
+            "privateMB": 3.27734375,
             "type": "gpu-process"
           },
           {
-            "pid": 9724,
+            "pid": 28256,
             "name": "msedgewebview2.exe",
-            "privateMB": 3.17578125,
+            "privateMB": 3.18359375,
             "type": "utility"
           },
           {
-            "pid": 27300,
+            "pid": 27308,
             "name": "msedgewebview2.exe",
-            "privateMB": 1.08203125,
+            "privateMB": 1.08984375,
             "type": "utility"
           },
           {
-            "pid": 2716,
+            "pid": 29796,
             "name": "msedgewebview2.exe",
-            "privateMB": 14.4375,
+            "privateMB": 12.1796875,
             "type": "renderer"
           }
         ]
@@ -1410,30 +1410,30 @@
       "scenario": "full",
       "run": 2,
       "external": {
-        "afterLaunchMs": 61078,
-        "totalMB": 158.65625,
+        "afterLaunchMs": 61396,
+        "totalMB": 157.4765625,
         "processes": [
           {
-            "pid": 7880,
+            "pid": 24264,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 101.08984375
+            "privateMB": 103.79296875
           },
           {
-            "pid": 18740,
+            "pid": 21268,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 31.328125,
+            "privateMB": 30.02734375,
             "type": "gpu-process"
           },
           {
-            "pid": 28568,
+            "pid": 25872,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.4609375,
+            "privateMB": 7.30078125,
             "type": "utility"
           },
           {
-            "pid": 28412,
+            "pid": 20876,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 18.77734375,
+            "privateMB": 16.35546875,
             "type": "renderer"
           }
         ]
@@ -1445,30 +1445,30 @@
       "scenario": "full",
       "run": 3,
       "external": {
-        "afterLaunchMs": 61452,
-        "totalMB": 188.21484375,
+        "afterLaunchMs": 61418,
+        "totalMB": 166.5546875,
         "processes": [
           {
-            "pid": 27316,
+            "pid": 18600,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 132.21875
+            "privateMB": 112.5390625
           },
           {
-            "pid": 20348,
+            "pid": 20848,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 32.01171875,
+            "privateMB": 30.2890625,
             "type": "gpu-process"
           },
           {
-            "pid": 22452,
+            "pid": 25208,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.26171875,
+            "privateMB": 7.28125,
             "type": "utility"
           },
           {
-            "pid": 27732,
+            "pid": 24616,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 16.72265625,
+            "privateMB": 16.4453125,
             "type": "renderer"
           }
         ]
@@ -1480,45 +1480,97 @@
       "scenario": "full",
       "run": 3,
       "external": {
-        "afterLaunchMs": 61039,
-        "totalMB": 59.04296875,
+        "afterLaunchMs": 61390,
+        "totalMB": 59.29296875,
         "processes": [
           {
-            "pid": 16644,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 25.56640625
+            "pid": 18016,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 25.74609375
           },
           {
-            "pid": 24180,
+            "pid": 29900,
             "name": "msedgewebview2.exe",
-            "privateMB": 12.921875
+            "privateMB": 13.01953125
           },
           {
-            "pid": 6956,
+            "pid": 23020,
             "name": "msedgewebview2.exe",
-            "privateMB": 1.91015625,
+            "privateMB": 1.8984375,
             "type": "crashpad-handler"
           },
           {
-            "pid": 24084,
+            "pid": 25140,
             "name": "msedgewebview2.exe",
-            "privateMB": 3.1953125,
+            "privateMB": 3.16015625,
             "type": "gpu-process"
           },
           {
-            "pid": 20864,
+            "pid": 26204,
             "name": "msedgewebview2.exe",
-            "privateMB": 2.890625,
+            "privateMB": 3.0078125,
             "type": "utility"
           },
           {
-            "pid": 10148,
+            "pid": 30532,
             "name": "msedgewebview2.exe",
-            "privateMB": 0.984375,
+            "privateMB": 1.00390625,
             "type": "utility"
           },
           {
-            "pid": 2824,
+            "pid": 25528,
+            "name": "msedgewebview2.exe",
+            "privateMB": 11.45703125,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "large",
+      "scenario": "full",
+      "run": 4,
+      "external": {
+        "afterLaunchMs": 61371,
+        "totalMB": 60.16015625,
+        "processes": [
+          {
+            "pid": 22980,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 25.82421875
+          },
+          {
+            "pid": 26944,
+            "name": "msedgewebview2.exe",
+            "privateMB": 13.34375
+          },
+          {
+            "pid": 29088,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.9140625,
+            "type": "crashpad-handler"
+          },
+          {
+            "pid": 30312,
+            "name": "msedgewebview2.exe",
+            "privateMB": 3.234375,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 3256,
+            "name": "msedgewebview2.exe",
+            "privateMB": 3.19140625,
+            "type": "utility"
+          },
+          {
+            "pid": 20052,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.078125,
+            "type": "utility"
+          },
+          {
+            "pid": 25052,
             "name": "msedgewebview2.exe",
             "privateMB": 11.57421875,
             "type": "renderer"
@@ -1527,87 +1579,35 @@
       }
     },
     {
-      "build": "tauri",
-      "workload": "large",
-      "scenario": "full",
-      "run": 4,
-      "external": {
-        "afterLaunchMs": 61063,
-        "totalMB": 54.5546875,
-        "processes": [
-          {
-            "pid": 25568,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 21.17578125
-          },
-          {
-            "pid": 20280,
-            "name": "msedgewebview2.exe",
-            "privateMB": 12.67578125
-          },
-          {
-            "pid": 24320,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.8828125,
-            "type": "crashpad-handler"
-          },
-          {
-            "pid": 26312,
-            "name": "msedgewebview2.exe",
-            "privateMB": 3.16015625,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 28476,
-            "name": "msedgewebview2.exe",
-            "privateMB": 2.875,
-            "type": "utility"
-          },
-          {
-            "pid": 20568,
-            "name": "msedgewebview2.exe",
-            "privateMB": 0.98828125,
-            "type": "utility"
-          },
-          {
-            "pid": 19988,
-            "name": "msedgewebview2.exe",
-            "privateMB": 11.796875,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
       "build": "electron",
       "workload": "large",
       "scenario": "full",
       "run": 4,
       "external": {
-        "afterLaunchMs": 61090,
-        "totalMB": 162.140625,
+        "afterLaunchMs": 61335,
+        "totalMB": 152.453125,
         "processes": [
           {
-            "pid": 25672,
+            "pid": 24448,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 107.5703125
+            "privateMB": 98.4375
           },
           {
-            "pid": 22436,
+            "pid": 29372,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 30.83984375,
+            "privateMB": 30.35546875,
             "type": "gpu-process"
           },
           {
-            "pid": 15124,
+            "pid": 28560,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.515625,
+            "privateMB": 7.3125,
             "type": "utility"
           },
           {
-            "pid": 24788,
+            "pid": 25288,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 16.21484375,
+            "privateMB": 16.34765625,
             "type": "renderer"
           }
         ]
@@ -1619,30 +1619,30 @@
       "scenario": "full",
       "run": 5,
       "external": {
-        "afterLaunchMs": 61085,
-        "totalMB": 158.66796875,
+        "afterLaunchMs": 61442,
+        "totalMB": 165.390625,
         "processes": [
           {
-            "pid": 7676,
+            "pid": 29228,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 101.828125
+            "privateMB": 111.0625
           },
           {
-            "pid": 27080,
+            "pid": 24176,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 30.6328125,
+            "privateMB": 30.90625,
             "type": "gpu-process"
           },
           {
-            "pid": 13936,
+            "pid": 26468,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.34375,
+            "privateMB": 7.22265625,
             "type": "utility"
           },
           {
-            "pid": 29084,
+            "pid": 28852,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 18.86328125,
+            "privateMB": 16.19921875,
             "type": "renderer"
           }
         ]
@@ -1654,186 +1654,186 @@
       "scenario": "full",
       "run": 5,
       "external": {
-        "afterLaunchMs": 61055,
-        "totalMB": 59.53125,
+        "afterLaunchMs": 61393,
+        "totalMB": 60.1484375,
         "processes": [
           {
-            "pid": 19356,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 25.3671875
+            "pid": 26832,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 25.95703125
           },
           {
-            "pid": 26840,
+            "pid": 15592,
             "name": "msedgewebview2.exe",
-            "privateMB": 13.01953125
+            "privateMB": 13.32421875
           },
           {
-            "pid": 23736,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.890625,
-            "type": "crashpad-handler"
-          },
-          {
-            "pid": 15132,
-            "name": "msedgewebview2.exe",
-            "privateMB": 3.27734375,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 5704,
-            "name": "msedgewebview2.exe",
-            "privateMB": 3.234375,
-            "type": "utility"
-          },
-          {
-            "pid": 20656,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.0390625,
-            "type": "utility"
-          },
-          {
-            "pid": 6304,
-            "name": "msedgewebview2.exe",
-            "privateMB": 11.703125,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "electron",
-      "workload": "large",
-      "scenario": "compact",
-      "run": 1,
-      "external": {
-        "afterLaunchMs": 61083,
-        "totalMB": 140.58203125,
-        "processes": [
-          {
-            "pid": 12012,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 95.23828125
-          },
-          {
-            "pid": 7156,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 27.4453125,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 22764,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 3.69921875,
-            "type": "utility"
-          },
-          {
-            "pid": 3892,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 14.19921875,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "large",
-      "scenario": "compact",
-      "run": 1,
-      "external": {
-        "afterLaunchMs": 61073,
-        "totalMB": 57.890625,
-        "processes": [
-          {
-            "pid": 17548,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 25.64453125
-          },
-          {
-            "pid": 28048,
-            "name": "msedgewebview2.exe",
-            "privateMB": 12.9921875
-          },
-          {
-            "pid": 24580,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.89453125,
-            "type": "crashpad-handler"
-          },
-          {
-            "pid": 2056,
-            "name": "msedgewebview2.exe",
-            "privateMB": 2.55859375,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 25736,
-            "name": "msedgewebview2.exe",
-            "privateMB": 2.921875,
-            "type": "utility"
-          },
-          {
-            "pid": 26980,
-            "name": "msedgewebview2.exe",
-            "privateMB": 0.984375,
-            "type": "utility"
-          },
-          {
-            "pid": 26168,
-            "name": "msedgewebview2.exe",
-            "privateMB": 10.89453125,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "large",
-      "scenario": "compact",
-      "run": 2,
-      "external": {
-        "afterLaunchMs": 61061,
-        "totalMB": 57.64453125,
-        "processes": [
-          {
-            "pid": 27580,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 26.24609375
-          },
-          {
-            "pid": 3096,
-            "name": "msedgewebview2.exe",
-            "privateMB": 12.34375
-          },
-          {
-            "pid": 8588,
+            "pid": 25876,
             "name": "msedgewebview2.exe",
             "privateMB": 1.88671875,
             "type": "crashpad-handler"
           },
           {
-            "pid": 3864,
+            "pid": 1212,
             "name": "msedgewebview2.exe",
-            "privateMB": 2.55078125,
+            "privateMB": 3.23046875,
             "type": "gpu-process"
           },
           {
-            "pid": 13200,
+            "pid": 19268,
             "name": "msedgewebview2.exe",
-            "privateMB": 2.93359375,
+            "privateMB": 3.1640625,
             "type": "utility"
           },
           {
-            "pid": 17704,
+            "pid": 28352,
             "name": "msedgewebview2.exe",
-            "privateMB": 1.0078125,
+            "privateMB": 1.0859375,
             "type": "utility"
           },
           {
-            "pid": 24548,
+            "pid": 21536,
             "name": "msedgewebview2.exe",
-            "privateMB": 10.67578125,
+            "privateMB": 11.5,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "electron",
+      "workload": "large",
+      "scenario": "compact",
+      "run": 1,
+      "external": {
+        "afterLaunchMs": 61409,
+        "totalMB": 167.484375,
+        "processes": [
+          {
+            "pid": 28132,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 112.53515625
+          },
+          {
+            "pid": 27940,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 28.9375,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 26128,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 7.40625,
+            "type": "utility"
+          },
+          {
+            "pid": 22668,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 18.60546875,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "large",
+      "scenario": "compact",
+      "run": 1,
+      "external": {
+        "afterLaunchMs": 61434,
+        "totalMB": 55.43359375,
+        "processes": [
+          {
+            "pid": 9384,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 22.2109375
+          },
+          {
+            "pid": 644,
+            "name": "msedgewebview2.exe",
+            "privateMB": 13.46484375
+          },
+          {
+            "pid": 30128,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.88671875,
+            "type": "crashpad-handler"
+          },
+          {
+            "pid": 7820,
+            "name": "msedgewebview2.exe",
+            "privateMB": 2.640625,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 2876,
+            "name": "msedgewebview2.exe",
+            "privateMB": 3.28515625,
+            "type": "utility"
+          },
+          {
+            "pid": 28536,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.0703125,
+            "type": "utility"
+          },
+          {
+            "pid": 29444,
+            "name": "msedgewebview2.exe",
+            "privateMB": 10.875,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "large",
+      "scenario": "compact",
+      "run": 2,
+      "external": {
+        "afterLaunchMs": 61438,
+        "totalMB": 54.40234375,
+        "processes": [
+          {
+            "pid": 29896,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 22.18359375
+          },
+          {
+            "pid": 23808,
+            "name": "msedgewebview2.exe",
+            "privateMB": 12.9453125
+          },
+          {
+            "pid": 28132,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.90234375,
+            "type": "crashpad-handler"
+          },
+          {
+            "pid": 29280,
+            "name": "msedgewebview2.exe",
+            "privateMB": 2.90625,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 25220,
+            "name": "msedgewebview2.exe",
+            "privateMB": 2.90234375,
+            "type": "utility"
+          },
+          {
+            "pid": 384,
+            "name": "msedgewebview2.exe",
+            "privateMB": 0.97265625,
+            "type": "utility"
+          },
+          {
+            "pid": 30316,
+            "name": "msedgewebview2.exe",
+            "privateMB": 10.58984375,
             "type": "renderer"
           }
         ]
@@ -1845,30 +1845,30 @@
       "scenario": "compact",
       "run": 2,
       "external": {
-        "afterLaunchMs": 61115,
-        "totalMB": 159.80859375,
+        "afterLaunchMs": 62164,
+        "totalMB": 190.72265625,
         "processes": [
           {
-            "pid": 26108,
+            "pid": 27920,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 104.859375
+            "privateMB": 134.86328125
           },
           {
-            "pid": 24444,
+            "pid": 29720,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 29.234375,
+            "privateMB": 29.38671875,
             "type": "gpu-process"
           },
           {
-            "pid": 25896,
+            "pid": 28708,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.16796875,
+            "privateMB": 7.4921875,
             "type": "utility"
           },
           {
-            "pid": 17300,
+            "pid": 1244,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 18.546875,
+            "privateMB": 18.98046875,
             "type": "renderer"
           }
         ]
@@ -1880,30 +1880,30 @@
       "scenario": "compact",
       "run": 3,
       "external": {
-        "afterLaunchMs": 61709,
-        "totalMB": 190.10546875,
+        "afterLaunchMs": 61356,
+        "totalMB": 164.73046875,
         "processes": [
           {
-            "pid": 25948,
+            "pid": 29992,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 135.09765625
+            "privateMB": 111.39453125
           },
           {
-            "pid": 1224,
+            "pid": 28676,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 31.5625,
+            "privateMB": 30.23046875,
             "type": "gpu-process"
           },
           {
-            "pid": 19340,
+            "pid": 17516,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.38671875,
+            "privateMB": 7.359375,
             "type": "utility"
           },
           {
-            "pid": 27424,
+            "pid": 25192,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 16.05859375,
+            "privateMB": 15.74609375,
             "type": "renderer"
           }
         ]
@@ -1915,99 +1915,99 @@
       "scenario": "compact",
       "run": 3,
       "external": {
-        "afterLaunchMs": 61071,
-        "totalMB": 58.671875,
+        "afterLaunchMs": 61434,
+        "totalMB": 54.390625,
         "processes": [
           {
-            "pid": 23916,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 25.71875
+            "pid": 29564,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 21.75
           },
           {
-            "pid": 21108,
+            "pid": 26560,
             "name": "msedgewebview2.exe",
-            "privateMB": 13.40234375
+            "privateMB": 12.8984375
           },
           {
-            "pid": 25732,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.9140625,
-            "type": "crashpad-handler"
-          },
-          {
-            "pid": 26620,
-            "name": "msedgewebview2.exe",
-            "privateMB": 2.65625,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 8056,
-            "name": "msedgewebview2.exe",
-            "privateMB": 3.109375,
-            "type": "utility"
-          },
-          {
-            "pid": 19124,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.08984375,
-            "type": "utility"
-          },
-          {
-            "pid": 9400,
-            "name": "msedgewebview2.exe",
-            "privateMB": 10.78125,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "large",
-      "scenario": "compact",
-      "run": 4,
-      "external": {
-        "afterLaunchMs": 61034,
-        "totalMB": 58.546875,
-        "processes": [
-          {
-            "pid": 25256,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 26.75
-          },
-          {
-            "pid": 28080,
-            "name": "msedgewebview2.exe",
-            "privateMB": 12.4609375
-          },
-          {
-            "pid": 27888,
+            "pid": 29464,
             "name": "msedgewebview2.exe",
             "privateMB": 1.8984375,
             "type": "crashpad-handler"
           },
           {
-            "pid": 22568,
+            "pid": 24828,
             "name": "msedgewebview2.exe",
-            "privateMB": 2.55078125,
+            "privateMB": 2.671875,
             "type": "gpu-process"
           },
           {
-            "pid": 25168,
+            "pid": 18512,
             "name": "msedgewebview2.exe",
-            "privateMB": 2.97265625,
+            "privateMB": 3.15234375,
             "type": "utility"
           },
           {
-            "pid": 10728,
+            "pid": 27520,
             "name": "msedgewebview2.exe",
-            "privateMB": 0.9453125,
+            "privateMB": 1.06640625,
             "type": "utility"
           },
           {
-            "pid": 27084,
+            "pid": 9424,
             "name": "msedgewebview2.exe",
-            "privateMB": 10.96875,
+            "privateMB": 10.953125,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "large",
+      "scenario": "compact",
+      "run": 4,
+      "external": {
+        "afterLaunchMs": 61374,
+        "totalMB": 53.9921875,
+        "processes": [
+          {
+            "pid": 25460,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 21.64453125
+          },
+          {
+            "pid": 17876,
+            "name": "msedgewebview2.exe",
+            "privateMB": 13.05859375
+          },
+          {
+            "pid": 29528,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.88671875,
+            "type": "crashpad-handler"
+          },
+          {
+            "pid": 12420,
+            "name": "msedgewebview2.exe",
+            "privateMB": 2.5625,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 30156,
+            "name": "msedgewebview2.exe",
+            "privateMB": 2.95703125,
+            "type": "utility"
+          },
+          {
+            "pid": 29772,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1,
+            "type": "utility"
+          },
+          {
+            "pid": 29204,
+            "name": "msedgewebview2.exe",
+            "privateMB": 10.8828125,
             "type": "renderer"
           }
         ]
@@ -2019,30 +2019,30 @@
       "scenario": "compact",
       "run": 4,
       "external": {
-        "afterLaunchMs": 61097,
-        "totalMB": 154.44921875,
+        "afterLaunchMs": 62052,
+        "totalMB": 191.57421875,
         "processes": [
           {
-            "pid": 22980,
+            "pid": 25588,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 102.4375
+            "privateMB": 134.76171875
           },
           {
-            "pid": 9860,
+            "pid": 2732,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 29.13671875,
+            "privateMB": 30.640625,
             "type": "gpu-process"
           },
           {
-            "pid": 29176,
+            "pid": 26312,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.08984375,
+            "privateMB": 7.375,
             "type": "utility"
           },
           {
-            "pid": 27816,
+            "pid": 10460,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 15.78515625,
+            "privateMB": 18.796875,
             "type": "renderer"
           }
         ]
@@ -2054,117 +2054,117 @@
       "scenario": "compact",
       "run": 5,
       "external": {
-        "afterLaunchMs": 61089,
-        "totalMB": 157.25,
+        "afterLaunchMs": 61386,
+        "totalMB": 163.6640625,
         "processes": [
           {
-            "pid": 23828,
+            "pid": 27764,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 104.3984375
+            "privateMB": 110.5703125
           },
           {
-            "pid": 23852,
+            "pid": 21176,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 29.5625,
+            "privateMB": 29.84375,
             "type": "gpu-process"
           },
           {
-            "pid": 13736,
+            "pid": 23356,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.46484375,
+            "privateMB": 7.29296875,
             "type": "utility"
+          },
+          {
+            "pid": 26584,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 15.95703125,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "tauri",
+      "workload": "large",
+      "scenario": "compact",
+      "run": 5,
+      "external": {
+        "afterLaunchMs": 61237,
+        "totalMB": 58.85546875,
+        "processes": [
+          {
+            "pid": 16720,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 25.7578125
+          },
+          {
+            "pid": 21916,
+            "name": "msedgewebview2.exe",
+            "privateMB": 13.34375
+          },
+          {
+            "pid": 21528,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.890625,
+            "type": "crashpad-handler"
+          },
+          {
+            "pid": 22032,
+            "name": "msedgewebview2.exe",
+            "privateMB": 2.671875,
+            "type": "gpu-process"
+          },
+          {
+            "pid": 27968,
+            "name": "msedgewebview2.exe",
+            "privateMB": 3.30078125,
+            "type": "utility"
+          },
+          {
+            "pid": 29796,
+            "name": "msedgewebview2.exe",
+            "privateMB": 1.08984375,
+            "type": "utility"
+          },
+          {
+            "pid": 26256,
+            "name": "msedgewebview2.exe",
+            "privateMB": 10.80078125,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "build": "electron",
+      "workload": "large",
+      "scenario": "hidden",
+      "run": 1,
+      "external": {
+        "afterLaunchMs": 61408,
+        "totalMB": 166.35546875,
+        "processes": [
+          {
+            "pid": 29352,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 111.39453125
           },
           {
             "pid": 22084,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 15.82421875,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "tauri",
-      "workload": "large",
-      "scenario": "compact",
-      "run": 5,
-      "external": {
-        "afterLaunchMs": 61044,
-        "totalMB": 57.84765625,
-        "processes": [
-          {
-            "pid": 1788,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 25.50390625
-          },
-          {
-            "pid": 16380,
-            "name": "msedgewebview2.exe",
-            "privateMB": 12.765625
-          },
-          {
-            "pid": 27008,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.91796875,
-            "type": "crashpad-handler"
-          },
-          {
-            "pid": 20560,
-            "name": "msedgewebview2.exe",
-            "privateMB": 2.64453125,
+            "privateMB": 30.22265625,
             "type": "gpu-process"
           },
           {
-            "pid": 16388,
-            "name": "msedgewebview2.exe",
-            "privateMB": 3.0078125,
+            "pid": 27156,
+            "name": "Token Huddle Profile.exe",
+            "privateMB": 7.31640625,
             "type": "utility"
           },
           {
-            "pid": 25856,
-            "name": "msedgewebview2.exe",
-            "privateMB": 1.09765625,
-            "type": "utility"
-          },
-          {
-            "pid": 6512,
-            "name": "msedgewebview2.exe",
-            "privateMB": 10.91015625,
-            "type": "renderer"
-          }
-        ]
-      }
-    },
-    {
-      "build": "electron",
-      "workload": "large",
-      "scenario": "hidden",
-      "run": 1,
-      "external": {
-        "afterLaunchMs": 61058,
-        "totalMB": 158.4375,
-        "processes": [
-          {
-            "pid": 23584,
+            "pid": 29196,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 103.203125
-          },
-          {
-            "pid": 23320,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 30.265625,
-            "type": "gpu-process"
-          },
-          {
-            "pid": 26044,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 7.4140625,
-            "type": "utility"
-          },
-          {
-            "pid": 2656,
-            "name": "Token Huddle Profile.exe",
-            "privateMB": 17.5546875,
+            "privateMB": 17.421875,
             "type": "renderer"
           }
         ]
@@ -2176,13 +2176,13 @@
       "scenario": "hidden",
       "run": 1,
       "external": {
-        "afterLaunchMs": 61016,
-        "totalMB": 25.41796875,
+        "afterLaunchMs": 61245,
+        "totalMB": 25.8828125,
         "processes": [
           {
-            "pid": 22256,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 25.41796875
+            "pid": 7332,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 25.8828125
           }
         ]
       }
@@ -2193,13 +2193,13 @@
       "scenario": "hidden",
       "run": 2,
       "external": {
-        "afterLaunchMs": 61033,
-        "totalMB": 26.484375,
+        "afterLaunchMs": 61219,
+        "totalMB": 26.83984375,
         "processes": [
           {
-            "pid": 440,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 26.484375
+            "pid": 16368,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 26.83984375
           }
         ]
       }
@@ -2210,30 +2210,30 @@
       "scenario": "hidden",
       "run": 2,
       "external": {
-        "afterLaunchMs": 61106,
-        "totalMB": 157.84765625,
+        "afterLaunchMs": 61456,
+        "totalMB": 184.4453125,
         "processes": [
           {
-            "pid": 2720,
+            "pid": 12404,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 103.5078125
+            "privateMB": 125.99609375
           },
           {
-            "pid": 27788,
+            "pid": 28632,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 29.48828125,
+            "privateMB": 30.8203125,
             "type": "gpu-process"
           },
           {
-            "pid": 12460,
+            "pid": 21236,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.3203125,
+            "privateMB": 7.5390625,
             "type": "utility"
           },
           {
-            "pid": 3564,
+            "pid": 2732,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 17.53125,
+            "privateMB": 20.08984375,
             "type": "renderer"
           }
         ]
@@ -2245,30 +2245,30 @@
       "scenario": "hidden",
       "run": 3,
       "external": {
-        "afterLaunchMs": 61461,
-        "totalMB": 187.40625,
+        "afterLaunchMs": 61476,
+        "totalMB": 130.4765625,
         "processes": [
           {
-            "pid": 17784,
+            "pid": 20400,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 131.9375
+            "privateMB": 80.83203125
           },
           {
-            "pid": 19852,
+            "pid": 30576,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 29.9765625,
+            "privateMB": 28.6328125,
             "type": "gpu-process"
           },
           {
-            "pid": 18108,
+            "pid": 25840,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.5546875,
+            "privateMB": 3.73828125,
             "type": "utility"
           },
           {
-            "pid": 24224,
+            "pid": 30464,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 17.9375,
+            "privateMB": 17.2734375,
             "type": "renderer"
           }
         ]
@@ -2280,13 +2280,13 @@
       "scenario": "hidden",
       "run": 3,
       "external": {
-        "afterLaunchMs": 60999,
-        "totalMB": 25.984375,
+        "afterLaunchMs": 61299,
+        "totalMB": 25.9609375,
         "processes": [
           {
-            "pid": 24460,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 25.984375
+            "pid": 9312,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 25.9609375
           }
         ]
       }
@@ -2297,13 +2297,13 @@
       "scenario": "hidden",
       "run": 4,
       "external": {
-        "afterLaunchMs": 61005,
-        "totalMB": 26.75390625,
+        "afterLaunchMs": 61321,
+        "totalMB": 25.7109375,
         "processes": [
           {
-            "pid": 27900,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 26.75390625
+            "pid": 3832,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 25.7109375
           }
         ]
       }
@@ -2314,30 +2314,30 @@
       "scenario": "hidden",
       "run": 4,
       "external": {
-        "afterLaunchMs": 61061,
-        "totalMB": 153.203125,
+        "afterLaunchMs": 61381,
+        "totalMB": 168.89453125,
         "processes": [
           {
-            "pid": 21972,
+            "pid": 24652,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 98.453125
+            "privateMB": 110.625
           },
           {
-            "pid": 5636,
+            "pid": 29616,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 29.80859375,
+            "privateMB": 30.86328125,
             "type": "gpu-process"
           },
           {
-            "pid": 25756,
+            "pid": 23896,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.390625,
+            "privateMB": 7.2265625,
             "type": "utility"
           },
           {
-            "pid": 22408,
+            "pid": 29540,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 17.55078125,
+            "privateMB": 20.1796875,
             "type": "renderer"
           }
         ]
@@ -2349,30 +2349,30 @@
       "scenario": "hidden",
       "run": 5,
       "external": {
-        "afterLaunchMs": 61422,
-        "totalMB": 187.00390625,
+        "afterLaunchMs": 62001,
+        "totalMB": 190,
         "processes": [
           {
-            "pid": 10480,
+            "pid": 15664,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 132.42578125
+            "privateMB": 132.22265625
           },
           {
-            "pid": 28040,
+            "pid": 2660,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 29.5859375,
+            "privateMB": 30.1484375,
             "type": "gpu-process"
           },
           {
-            "pid": 20600,
+            "pid": 12800,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 7.2890625,
+            "privateMB": 7.21875,
             "type": "utility"
           },
           {
-            "pid": 2544,
+            "pid": 9812,
             "name": "Token Huddle Profile.exe",
-            "privateMB": 17.703125,
+            "privateMB": 20.41015625,
             "type": "renderer"
           }
         ]
@@ -2384,13 +2384,13 @@
       "scenario": "hidden",
       "run": 5,
       "external": {
-        "afterLaunchMs": 61019,
-        "totalMB": 26.14453125,
+        "afterLaunchMs": 61203,
+        "totalMB": 25.56640625,
         "processes": [
           {
-            "pid": 26876,
-            "name": "Token-Huddle-0.1.4-portable.exe",
-            "privateMB": 26.14453125
+            "pid": 30484,
+            "name": "Token-Huddle-0.2.0-rc.1-portable.exe",
+            "privateMB": 25.56640625
           }
         ]
       }
