@@ -33,9 +33,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            site/package-lock.json
       # Cargo and rustup unpack thousands of small files, which is slow on drive C.
       - name: Keep Rust on the drive of the workspace
         shell: bash
@@ -52,9 +49,7 @@ jobs:
           key: cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'src-tauri/Cargo.lock') }}
           restore-keys: cargo-${{ runner.os }}-
       - run: npm ci
-      # The landing page is its own npm project; Verify builds and tests it too.
-      - run: npm ci --prefix site
-      - run: npm run verify
+      - run: npm run verify:app
       # Without the app itself, which every run compiles again.
       - name: Leave only the dependencies in the cache
         if: steps.cargo.outputs.cache-hit != 'true'
@@ -64,6 +59,23 @@ jobs:
         with:
           path: src-tauri/target/
           key: ${{ steps.cargo.outputs.cache-primary-key }}
+
+  # The rest of `npm run verify`: the landing page, its own npm project. On Linux,
+  # as Cloudflare Pages builds it, where a job starts and installs much faster.
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --prefix site
+      - run: npm --prefix site run verify
 
   # The packages: fails on an installer over 15 MB. Two compiles of the app, so
   # each has a job of its own, beside Verify.

@@ -22,7 +22,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "rust:verify": "npm run icons && cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check && cargo clippy --manifest-path src-tauri/Cargo.toml --workspace --all-targets -- -D warnings && cargo test --manifest-path src-tauri/Cargo.toml --workspace",
-    "verify": "npm run lint && npm run format:check && npm test && npm run rust:verify && npm --prefix site run verify",
+    "verify": "npm run verify:app && npm --prefix site run verify",
+    "verify:app": "npm run lint && npm run format:check && npm test && npm run rust:verify",
     "site:dev": "npm --prefix site run dev",
     "site:build": "npm --prefix site run build"
   },
