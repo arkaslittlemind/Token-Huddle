@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # release.yml runs all of this for a version tag, and releases its packages.
+  workflow_call:
 
 permissions:
   contents: read
@@ -11,7 +13,7 @@ permissions:
 # A newer push to the same branch or pull request makes the older run pointless.
 concurrency:
   group: verify-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
   verify:
