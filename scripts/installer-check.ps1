@@ -18,6 +18,15 @@ $approvedKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Startup
 $settingsFile = "$env:APPDATA\Token Huddle\settings.json"
 $claude = "$env:RUNNER_TEMP\claude"
 
+# In CI, scripts/fetch-packages.sh gets the packages while a check already runs.
+function Wait-ForPackages {
+  Write-Host '--- Waiting for the packages'
+  while (-not (Test-Path "$root\dist\ready")) {
+    if (Test-Path "$root\dist\failed") { throw 'FAILED: the packages did not arrive, see the step before' }
+    Start-Sleep -Seconds 1
+  }
+}
+
 function Assert($ok, $what) {
   if (-not $ok) { throw "FAILED: $what" }
   Write-Host "ok - $what"
