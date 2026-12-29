@@ -40,15 +40,23 @@ function Assert-StillConnected {
   Assert ($null -ne (Get-ClaudeSettings).statusLine) 'Claude Code is still connected'
 }
 
-# A stand-in for the installed app that records how it is started.
+# A stand-in for the installed app that records how it is started. With --read
+# it is another program instead, which reads a file for 5 seconds and exits 7.
 $env:STARTS_LOG = "$env:RUNNER_TEMP\starts.log"
 $recorder = "$env:RUNNER_TEMP\recorder.exe"
 Add-Type -OutputType WindowsApplication -OutputAssembly $recorder -TypeDefinition @'
 using System;
 using System.IO;
 static class Recorder {
-  static void Main(string[] args) {
+  static int Main(string[] args) {
+    if (args.Length == 2 && args[0] == "--read") {
+      using (new FileStream(args[1], FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) {
+        System.Threading.Thread.Sleep(5000);
+      }
+      return 7;
+    }
     File.AppendAllText(Environment.GetEnvironmentVariable("STARTS_LOG"), string.Join(" ", args) + "\n");
+    return 0;
   }
 }
 '@
@@ -119,6 +127,26 @@ $app.WaitForExit()
 Assert (-not (Test-Uninstalled)) 'the update did not run the uninstaller'
 Assert (-not (Test-Path $env:STARTS_LOG)) 'the update did not run the cleanup'
 Assert-StillConnected
+
+Write-Host '--- An update while another program reads the file of the app'
+Set-Traps
+$reader = Start-Process $recorder "--read `"$exe`"" -PassThru
+$null = $reader.Handle
+Start-Sleep -Seconds 1
+Assert (-not $reader.HasExited) 'the other program reads the file'
+Invoke-Setup $setup '/P /UPDATE'
+Assert (Test-RealApp) 'the update replaced the app'
+Assert ($reader.WaitForExit(10000)) 'the other program ends'
+Assert ($reader.ExitCode -eq 7) 'it ended by itself: the update did not close it'
+
+# Silent: in passive mode the setup would wait for a click on its message.
+Write-Host '--- An update that cannot write the app'
+Set-Traps
+$null = icacls $exe /deny "${env:USERNAME}:(WD)"
+Invoke-Setup $setup '/S /UPDATE /R' -exitCode 2
+$null = icacls $exe /remove:d $env:USERNAME
+Assert (-not (Test-RealApp)) 'the old app is still there'
+Assert (Wait-For 10 { Test-Path $env:STARTS_LOG }) 'and started again'
 
 Write-Host '--- A setup that uninstalls the old version before it installs'
 Set-Traps
