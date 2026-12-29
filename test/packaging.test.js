@@ -134,6 +134,23 @@ test('the Tauri installer looks for the Electron install under the names that el
   );
 });
 
+test('the handover leaves it to the old uninstaller to close 0.1.x', () => {
+  // The Restart Manager closes every program that has the file open, also one that only reads it.
+  // CheckIfAppIsRunning uses it too; the uninstall hook may, for the app's own file.
+  const handover = hooks.slice(hooks.indexOf('!macro NSIS_HOOK_PREINSTALL'));
+  assert.doesNotMatch(handover, /RestartManager|CheckIfAppIsRunning/);
+  // What electron-builder's uninstaller does instead: only programs that run from its folder.
+  const template = path.dirname(require.resolve('app-builder-lib/package.json'));
+  const closing = fs.readFileSync(
+    path.join(template, 'templates/nsis/include/allowOnlyOneInstallerInstance.nsh'),
+    'utf8'
+  );
+  assert.match(
+    closing,
+    /\$\$_\.Path\.StartsWith\('\$INSTDIR', 'CurrentCultureIgnoreCase'\)\} \| % \{ Stop-Process -Id/
+  );
+});
+
 test('the Tauri build removes the folder that electron-builder gave the old updater', () => {
   const { updaterCacheDirName } = new AppInfo({ metadata: pkg, config: pkg.build, projectDir: root }, null);
   assert.equal(updaterCacheDirName, 'token-huddle-updater');

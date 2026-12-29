@@ -115,23 +115,16 @@ FunctionEnd
     ${Else}
       !insertmacro WaitForElectronToClose 1
     ${EndIf}
+    ; What is still open now is closed by the old uninstaller: only programs that
+    ; run from its folder. Not with the Restart Manager or Tauri's
+    ; CheckIfAppIsRunning, which close every program that has the file open, also
+    ; one that only reads it.
     ${If} $ElectronOpen = 1
       ${IfNot} ${Silent}
       ${AndIf} $PassiveMode <> 1
         MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "${PRODUCTNAME} is open. Select OK to close it and install the new version." IDOK +2
         Abort
       ${EndIf}
-      ; Finds the processes by the path of the file, not by their name. Not
-      ; Tauri's CheckIfAppIsRunning: with it the setup sometimes stopped in the
-      ; handover check although all processes had ended. Whatever is still open
-      ; after this is left to the old uninstaller.
-      !insertmacro RestartManager_StartSession $RestartManagerSession
-      ${If} $RestartManagerSession != ""
-        !insertmacro RestartManager_RegisterFile $RestartManagerSession "$ElectronDir\${ELECTRON_EXE}"
-        !insertmacro RestartManager_Shutdown $RestartManagerSession
-        !insertmacro RestartManager_EndSession $RestartManagerSession
-      ${EndIf}
-      !insertmacro WaitForElectronToClose 10
     ${EndIf}
   ${EndIf}
 !macroend
@@ -140,17 +133,6 @@ FunctionEnd
   ; An antivirus program can remove the new app right after the copy.
   ${If} $ElectronDir != ""
   ${AndIf} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
-    ; Both builds use the same shortcut files. New ones, because the old ones
-    ; name 0.1.x as the program that Windows starts for a click on an alert.
-    ; Not with Tauri's functions, which do nothing in an update.
-    ${If} $UpdateMode <> 1
-    ${OrIf} ${FileExists} "$SMPROGRAMS\${PRODUCTNAME}.lnk"
-      !insertmacro ReplaceShortcut "$SMPROGRAMS\${PRODUCTNAME}.lnk"
-    ${EndIf}
-    ${If} $ElectronDesktopLink = 1
-      !insertmacro ReplaceShortcut "$DESKTOP\${PRODUCTNAME}.lnk"
-    ${EndIf}
-
     ; "Start with Windows": the app counts as on only with exactly this text.
     ReadRegStr $0 HKCU "${LOGIN_KEY}" "${BUNDLEID}"
     ${If} $0 != ""
@@ -160,8 +142,8 @@ FunctionEnd
     ; As electron-builder's own setup does it: from a copy, because the folder
     ; goes away, and with _?=, which makes ExecWait wait until it has finished.
     ; --updated keeps Claude Code connected. --keep-shortcuts keeps the
-    ; shortcuts, which are the new ones by now. The last thing it removes is its
-    ; uninstall entry; when a file is in use, it puts everything back.
+    ; shortcuts. The last thing it removes is its uninstall entry; when a file is in
+    ; use, it puts everything back.
     InitPluginsDir
     CopyFiles /SILENT "$ElectronDir\${ELECTRON_UNINSTALLER}" "$PLUGINSDIR\old-uninstaller.exe"
     ${For} $1 1 3
@@ -177,6 +159,18 @@ FunctionEnd
     ${If} $0 != ""
     ${AndIf} $UpdateMode <> 1
       MessageBox MB_OK|MB_ICONINFORMATION "${PRODUCTNAME} is installed, but the older version could not be removed. Restart Windows and run this setup again to remove it." /SD IDOK
+    ${EndIf}
+
+    ; Both builds use the same shortcut files. New ones, because the old ones
+    ; name 0.1.x as the program that Windows starts for a click on an alert.
+    ; Only now, because 0.1.x writes its own Start menu entry while it is open.
+    ; Not with Tauri's functions, which do nothing in an update.
+    ${If} $UpdateMode <> 1
+    ${OrIf} ${FileExists} "$SMPROGRAMS\${PRODUCTNAME}.lnk"
+      !insertmacro ReplaceShortcut "$SMPROGRAMS\${PRODUCTNAME}.lnk"
+    ${EndIf}
+    ${If} $ElectronDesktopLink = 1
+      !insertmacro ReplaceShortcut "$DESKTOP\${PRODUCTNAME}.lnk"
     ${EndIf}
 
     ; Electron registers itself as that program and never removes the entry.
