@@ -1,6 +1,6 @@
 # Runs an installer check in a process of its own. If that crashes or hangs, the
 # step still ends, and its log says why: Windows names the module that crashed.
-param([Parameter(Mandatory)][string] $Script, [string] $Arguments = '', [int] $Seconds = 480)
+param([Parameter(Mandatory)][string] $Script, [string] $Arguments = '', [int] $Seconds = 960)
 
 $start = Get-Date
 # Shares this console, so the log is live.

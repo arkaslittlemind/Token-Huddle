@@ -71,6 +71,7 @@ function Set-Traps {
 function Test-Uninstalled { -not (Get-ItemProperty $uninstallKey -ErrorAction SilentlyContinue).Probe }
 function Test-RealApp { (Get-FileHash $exe).Hash -ne (Get-FileHash $recorder).Hash }
 
+Wait-ForPackages
 Write-Host '--- First install'
 Invoke-Exe $setup '/S'
 Assert (Test-Path $exe) "the app is in $dir"

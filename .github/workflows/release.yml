@@ -34,6 +34,9 @@ jobs:
   # updates and uninstalls are the ones that get released. It gets no secrets.
   verify:
     needs: ready
+    permissions:
+      contents: read
+      actions: read
     uses: ./.github/workflows/verify.yml
 
   release:

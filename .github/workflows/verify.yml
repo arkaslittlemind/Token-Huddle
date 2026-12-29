@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: read
+  # The installer checks read the state of the packages jobs.
+  actions: read
 
 # A newer push to the same branch or pull request makes the older run pointless.
 concurrency:
@@ -141,12 +143,13 @@ jobs:
 
   # Installs, updates and uninstalls the packages. Each check changes the Windows
   # user that it runs as, so each has a runner of its own, and they run at once.
+  # They start beside the packages jobs, not after them, and set up a user of 0.1.4
+  # until the packages are there.
   installer:
-    needs: packages
     name: installer (${{ matrix.check }})
     runs-on: windows-latest
-    # Usually 2. A crash of the handover check has left the job hanging twice.
-    timeout-minutes: 12
+    # Usually 4. A crash of the handover check has left the job hanging twice.
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -170,14 +173,17 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: package-*
-          merge-multiple: true
-          path: dist/tauri
+      - name: Get the packages when they are built
+        id: packages
+        background: true
+        timeout-minutes: 14
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/fetch-packages.sh
       - name: Check
         shell: powershell
-        timeout-minutes: 10
+        timeout-minutes: 17
         run: ./scripts/run-check.ps1 '${{ matrix.script }}' '${{ matrix.arguments }}'
       # The log of a job that hangs is lost. The attempt, because a name can be used once.
       - name: Keep the log of the handover check

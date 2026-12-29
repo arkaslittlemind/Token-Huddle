@@ -120,6 +120,7 @@ function Assert-Shortcuts {
 foreach ($key in $runKey, $approvedKey) { if (-not (Test-Path $key)) { $null = New-Item $key -Force } }
 
 if ($Part -eq 'handover') {
+  Wait-ForPackages
   Write-Host '--- No Electron install: the login entry of a portable copy stays as it is'
   Set-Login '"C:\Portable\Token-Huddle-0.1.4-portable.exe"'
   Set-ItemProperty $runKey -Name 'Another program' -Value 'another.exe'
@@ -175,6 +176,7 @@ Send-StatusLine 91 $reset
 Start-Electron
 Assert (Wait-ForCard $reset) '0.1.4 showed an alert for the card'
 Assert (Wait-For 30 { (Get-Shortcut $shortcut).Activator -and (Get-Activators $oldExe) }) '0.1.4 registered itself as the program to start for a click on it'
+Wait-ForPackages
 
 if ($Part -eq 'handover') {
   Write-Host '--- The handover, without the restart, so that no app writes to the files'
