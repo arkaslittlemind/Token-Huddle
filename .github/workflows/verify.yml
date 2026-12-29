@@ -46,11 +46,10 @@ jobs:
       - run: npm ci --prefix site
       - run: npm run verify
 
-  # The packages: builds both, fails on an installer over 15 MB, then
-  # installs, updates and uninstalls it. Its own job, so it runs beside Verify.
+  # The packages: builds both and fails on an installer over 15 MB. Its own job,
+  # so it runs beside Verify.
   packages:
     runs-on: windows-latest
-    # Usually 6. A crash of the handover check has left the job hanging twice.
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -74,21 +73,61 @@ jobs:
       - run: npm ci
       - name: Build the packages and check the installer size
         run: npm run dist
-      - name: Install, update and uninstall
-        shell: powershell
-        timeout-minutes: 5
-        run: ./scripts/check-tauri-installer.ps1
-      # Downloads the published 0.1.4 and moves it to this build.
-      - name: Move from 0.1.4
+      # Overwrite, so that a second attempt of this job can upload again.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: dist/tauri/*.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: true
+
+  # Installs, updates and uninstalls the packages. Each check changes the Windows
+  # user that it runs as, so each has a runner of its own, and they run at once.
+  installer:
+    needs: packages
+    name: installer (${{ matrix.check }})
+    runs-on: windows-latest
+    # Usually 2. A crash of the handover check has left the job hanging twice.
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: install
+            script: ./scripts/check-tauri-installer.ps1
+          # The rest downloads the published 0.1.4 and moves it to this build.
+          - check: handover
+            script: ./scripts/check-handover.ps1
+            arguments: -Part handover
+          - check: updater
+            script: ./scripts/check-handover.ps1
+            arguments: -Part updater
+          - check: failures
+            script: ./scripts/check-handover.ps1
+            arguments: -Part failures
+          - check: shortcuts
+            script: ./scripts/check-handover.ps1
+            arguments: -Part shortcuts
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: dist/tauri
+      - name: Check
         shell: powershell
         timeout-minutes: 10
-        run: ./scripts/run-check.ps1 ./scripts/check-handover.ps1
+        run: ./scripts/run-check.ps1 '${{ matrix.script }}' '${{ matrix.arguments }}'
       # The log of a job that hangs is lost. The attempt, because a name can be used once.
       - name: Keep the log of the handover check
         if: always()
         timeout-minutes: 2
         uses: actions/upload-artifact@v7
         with:
-          name: handover-log-${{ github.run_attempt }}
+          name: handover-log-${{ matrix.check }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/handover.log
           if-no-files-found: ignore
