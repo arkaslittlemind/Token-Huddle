@@ -2,6 +2,7 @@
 # own updater starts it, and checks what the user has afterwards. Runs only in
 # GitHub Actions. Build the setup first: npm run tauri:dist
 . "$PSScriptRoot\installer-check.ps1"
+$null = Start-Transcript "$env:RUNNER_TEMP\handover.log"
 
 $oldDir = "$env:LOCALAPPDATA\Programs\token-huddle"
 $oldExe = "$oldDir\Token Huddle.exe"
@@ -93,11 +94,6 @@ function Assert-CacheStays($what, $file = $exe, $arguments = '--') {
   Assert ((Test-Path "$cache\installer.exe") -and (Test-Path $downloaded)) 'the cache of the old updater is complete'
   Stop-App $app
 }
-function Set-Link($path, $target) {
-  $link = (New-Object -ComObject WScript.Shell).CreateShortcut($path)
-  $link.TargetPath = $target
-  $link.Save()
-}
 function Assert-HandedOver {
   Assert (Test-Path $exe) "the Tauri app is in $dir"
   Assert (-not (Test-Path $oldDir)) 'the folder of 0.1.4 is gone'
@@ -146,9 +142,18 @@ Set-ItemProperty $approvedKey -Name $appId -Value ([byte[]](2, 0, 0, 0, 0, 0, 0,
 # Another program with the same file name, which must stay open.
 $null = New-Item (Split-Path $otherApp) -ItemType Directory -Force
 Add-Type -OutputType WindowsApplication -OutputAssembly $otherApp -TypeDefinition @'
-static class Sleeper { static void Main() { System.Threading.Thread.Sleep(-1); } }
+using System.IO;
+static class Sleeper {
+  static void Main(string[] files) {
+    foreach (var file in files) {
+      new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+    }
+    System.Threading.Thread.Sleep(-1);
+  }
+}
 '@
 $other = Start-Process $otherApp -PassThru
+$reader = Start-Process $otherApp "`"$oldExe`"" -PassThru
 Add-Activator $otherApp
 
 $reset = [DateTimeOffset]::UtcNow.AddHours(1).ToUnixTimeSeconds()
@@ -166,6 +171,8 @@ Save-Download
 Invoke-Setup $downloaded '--updated /S' $oldDir
 Assert (-not (Get-ProcessIn $oldDir)) '0.1.4 is closed'
 Assert (-not $other.HasExited) 'the other Token Huddle.exe is still open'
+Assert (-not $reader.HasExited) 'a program that only reads the file of 0.1.4 is still open'
+Stop-App $reader
 Assert-HandedOver
 Assert ((Get-UserFiles) -eq $before) 'settings, bridge files and Claude Code settings are byte for byte the same'
 Assert ((Get-LoginCommand) -ceq "`"$exe`"") 'the login entry starts the Tauri app'
@@ -225,8 +232,9 @@ Invoke-Setup $setup "/S /D=$oldDir\Token Huddle" -exitCode 2
 Assert (-not (Test-Path $uninstallKey)) 'a setup into the folder of 0.1.4 installs nothing'
 Assert (@(Get-ChildItem $oldDir -Recurse -File).Count -eq $oldFiles) 'and leaves 0.1.4 as it is'
 
+# 0.1.4 has closed itself by now, as after "Install update".
 Save-Download
-Start-Electron
+Assert (-not (Get-ProcessIn $oldDir)) '0.1.4 is closed'
 $null = New-Item $dir -ItemType Directory -Force
 $null = icacls $dir /deny "${env:USERNAME}:(OI)(CI)(W)"
 Invoke-Setup $downloaded $updaterArguments $oldDir -exitCode 2
@@ -261,8 +269,8 @@ Assert-Shortcuts
 Write-Host '--- The next update finishes the handover'
 $lock.Close()
 # As when the user set up 0.1.4 again in between.
-Set-Link $shortcut $oldExe
-Set-Link $desktopLink $oldExe
+Set-Shortcut $shortcut $oldExe
+Set-Shortcut $desktopLink $oldExe
 Set-Login "`"$oldExe`""
 Invoke-Setup $setup '/P /UPDATE'
 Assert-HandedOver

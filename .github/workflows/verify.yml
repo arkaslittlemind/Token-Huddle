@@ -53,7 +53,8 @@ jobs:
   # installs, updates and uninstalls it. Its own job, so it runs beside Verify.
   packages:
     runs-on: windows-latest
-    timeout-minutes: 30
+    # Usually 6. A crash of the handover check has left the job hanging twice.
+    timeout-minutes: 15
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: 1
     steps:
@@ -86,4 +87,13 @@ jobs:
       - name: Handover from the Electron install
         shell: powershell
         timeout-minutes: 10
-        run: ./scripts/check-handover.ps1
+        run: ./scripts/run-check.ps1 ./scripts/check-handover.ps1
+      # The log of a job that hangs is lost. The attempt, because a name can be used once.
+      - name: Keep the log of the handover check
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v7
+        with:
+          name: handover-log-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/handover.log
+          if-no-files-found: ignore
