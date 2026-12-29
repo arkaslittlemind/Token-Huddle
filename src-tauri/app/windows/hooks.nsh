@@ -6,6 +6,8 @@
 ; only reads it, and stops when Windows does not let it: for a virus scanner's
 ; service, for example (tauri-apps/tauri#16809). Most of them are done in a moment.
 ; This only looks, so Tauri still closes an app that stays open.
+; Remove it when Tauri closes only the app itself (tauri-apps/tauri#16901, a draft
+; in December 2026). That change drops RestartManager.nsh, so the build stops here.
 !macro WaitUntilAppFileIsFree
   ${For} $1 1 20
     !insertmacro RestartManager_StartSession $2
