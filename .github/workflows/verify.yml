@@ -19,6 +19,12 @@ jobs:
     runs-on: windows-latest
     # A cold Tauri compile takes several minutes on its own.
     timeout-minutes: 30
+    env:
+      # No debug info: nobody debugs here, and it made a cache of 2.8 GB.
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_INCREMENTAL: 0
+      # Rust's own linker. The 40 test programs link in half the time.
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER: rust-lld
     steps:
       - uses: actions/checkout@v7
         with:
@@ -30,21 +36,34 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             site/package-lock.json
+      # Cargo and rustup unpack thousands of small files, which is slow on drive C.
+      - name: Keep Rust on the drive of the workspace
+        shell: bash
+        run: |
+          echo "CARGO_HOME=$RUNNER_TEMP\\cargo" >> "$GITHUB_ENV"
+          echo "RUSTUP_HOME=$RUNNER_TEMP\\rustup" >> "$GITHUB_ENV"
       # The toolchain pinned in rust-toolchain.toml, with rustfmt and clippy.
       - run: rustup toolchain install
-      - uses: actions/cache@v6
+      # The compiled dependencies.
+      - uses: actions/cache/restore@v6
+        id: cargo
         with:
-          path: |
-            ~/.cargo/registry/index/
-            ~/.cargo/registry/cache/
-            ~/.cargo/git/db/
-            src-tauri/target/
+          path: src-tauri/target/
           key: cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'src-tauri/Cargo.lock') }}
           restore-keys: cargo-${{ runner.os }}-
       - run: npm ci
       # The landing page is its own npm project; Verify builds and tests it too.
       - run: npm ci --prefix site
       - run: npm run verify
+      # Without the app itself, which every run compiles again.
+      - name: Leave only the dependencies in the cache
+        if: steps.cargo.outputs.cache-hit != 'true'
+        run: cargo clean --manifest-path src-tauri/Cargo.toml -p huddle-core -p token-huddle
+      - uses: actions/cache/save@v6
+        if: steps.cargo.outputs.cache-hit != 'true'
+        with:
+          path: src-tauri/target/
+          key: ${{ steps.cargo.outputs.cache-primary-key }}
 
   # The packages: fails on an installer over 15 MB. Two compiles of the app, so
   # each has a job of its own, beside Verify.
