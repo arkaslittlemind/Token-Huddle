@@ -107,6 +107,13 @@ test('the uninstaller runs the cleanup after the app is closed, and never during
   assert.ok(read('src-tauri/app/src/main.rs').includes('"--uninstall-cleanup"'), 'main.rs has no cleanup flag');
 });
 
+test('a setup that stops starts the app again under its own name', () => {
+  // Tauri names the file after the Cargo package.
+  const name = read('src-tauri/app/Cargo.toml').match(/^name = "(.+)"$/m)[1];
+  assert.equal(tauri.mainBinaryName, undefined);
+  assert.equal(hooks.match(/^!define APP_EXE "(.+)"$/m)?.[1], `${name}.exe`);
+});
+
 test('the installer and the app look for 0.1.x under the names that it has', () => {
   const define = (name) => hooks.match(new RegExp(`^!define ${name} "(.+)"$`, 'm'))?.[1];
   assert.equal(define('ELECTRON_GUID'), OLD.guid);

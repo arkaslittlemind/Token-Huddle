@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- An update waits up to 10 seconds for other programs that are reading Token Huddle's program file, such as a backup tool or a virus scanner. Before, it closed them at once, or stopped when Windows did not allow that. A program that still has the file open after that is closed as before.
+- When an update stops before it has installed the new version, the old one opens again, once you close the setup's message. Before, the widget was gone until you opened it by hand.
+
 ## [0.2.0] - 2026-12-29
 
 ### Changed

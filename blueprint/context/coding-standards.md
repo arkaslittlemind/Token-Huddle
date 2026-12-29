@@ -46,7 +46,9 @@ These two rules override every other convention.
   the core; the head of each module says what it does
 - `src-tauri/app/capabilities/` - which commands each window may call
 - `src-tauri/app/windows/hooks.nsh` - what the installer adds: the move from
-  0.1.x, which must stay in every release, and the uninstaller's disconnect
+  0.1.x, which must stay in every release, the wait for programs that read the
+  app's file, the restart after an update that stopped, and the uninstaller's
+  disconnect
 - `src/renderer/` - one HTML, CSS and JS file per window (`index.*` for the
   widget, `settings.*` for the settings window), plus files both windows share:
   `tokens.css` (brand colours and fonts), `fonts/` (bundled Geist)

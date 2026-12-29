@@ -1,6 +1,24 @@
 ; Token Huddle's additions to Tauri's NSIS installer. build/installer.nsh is
 ; the Electron original.
 
+; Waits up to 10 s until no program has the app's file open. Right after this,
+; Tauri's CheckIfAppIsRunning closes every program that has it open, also one that
+; only reads it, and stops when Windows does not let it: for a virus scanner's
+; service, for example (tauri-apps/tauri#16809). Most of them are done in a moment.
+; This only looks, so Tauri still closes an app that stays open.
+!macro WaitUntilAppFileIsFree
+  ${For} $1 1 20
+    !insertmacro RestartManager_StartSession $2
+    !insertmacro RestartManager_RegisterFile $2 "$INSTDIR\${MAINBINARYNAME}.exe"
+    System::Call 'RSTRTMGR::RmGetList(ir2, *i, *i0, p0, *i)i.r0'
+    !insertmacro RestartManager_EndSession $2
+    ${If} $0 <> ${ERROR_MORE_DATA}
+      ${ExitFor}
+    ${EndIf}
+    Sleep 500
+  ${Next}
+!macroend
+
 ; Disconnect on uninstall: start the app once with --uninstall-cleanup so it
 ; removes its own Claude Code status line and its "Start with Windows" entry.
 ; Tauri runs this hook before it closes a running Token Huddle, so the hook
@@ -16,6 +34,8 @@
   ${AndIf} $EXEDIR != $INSTDIR
     !insertmacro CheckIfAppIsRunning "$INSTDIR\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
     ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --uninstall-cleanup'
+    ; Windows and virus scanners look at a program that has just run.
+    !insertmacro WaitUntilAppFileIsFree
   ${EndIf}
 !macroend
 
@@ -63,11 +83,21 @@ Var ElectronOpen
   !insertmacro SetLnkAppUserModelId "${file}"
 !macroend
 
-; The setup has stopped. The updater of 0.1.x closed the app for it and shows no
-; message, so without this the widget would just be gone. Uses only what NSIS
-; itself has at this point: Tauri's names are defined after this file.
+; The setup has stopped. The updater closed the app for it, so without this the
+; widget would just be gone. Uses only what NSIS itself has at this point: Tauri's
+; names are defined after this file.
+!define APP_EXE "token-huddle.exe"
 Function .onInstFailed
   ${GetParameters} $0
+  ; Tauri's updater asks for a restart of the app with /R.
+  ClearErrors
+  ${GetOptions} $0 "/R" $1
+  ${IfNot} ${Errors}
+  ${AndIf} ${FileExists} "$INSTDIR\${APP_EXE}"
+    SetOutPath $INSTDIR
+    Exec '"$INSTDIR\${APP_EXE}"'
+  ${EndIf}
+  ; The updater of 0.1.x does it with --force-run.
   ClearErrors
   ${GetOptions} $0 "--force-run" $1
   ${IfNot} ${Errors}
@@ -126,6 +156,12 @@ FunctionEnd
         Abort
       ${EndIf}
     ${EndIf}
+  ${EndIf}
+
+  ; Only in an update, where the app closes itself. Any other setup finds it open
+  ; and asks at once.
+  ${If} $UpdateMode = 1
+    !insertmacro WaitUntilAppFileIsFree
   ${EndIf}
 !macroend
 
