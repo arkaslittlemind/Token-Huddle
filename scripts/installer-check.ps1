@@ -42,14 +42,28 @@ function Invoke-Setup($file, $arguments, $from = $env:RUNNER_TEMP, $exitCode = 0
 }
 
 function Get-LoginCommand { (Get-ItemProperty $runKey).$appId }
-function Get-Shortcut($path) {
-  $item = (New-Object -ComObject Shell.Application).NameSpace((Split-Path $path)).ParseName((Split-Path $path -Leaf))
-  [pscustomobject]@{
-    Target = $item.GetLink.Path
-    AppId = $item.ExtendedProperty('System.AppUserModel.ID')
-    Activator = $item.ExtendedProperty('System.AppUserModel.ToastActivatorCLSID')
+# Windows' shell objects run in a process of their own: a check once died of an
+# access violation in its own process, and they are the only suspect. A process
+# that dies is shown in the log and started again; what it reads is still checked.
+function Invoke-Shortcut($arguments) {
+  $answer = "$env:RUNNER_TEMP\shortcut.json"
+  foreach ($try in 1..3) {
+    $process = Start-Process powershell "-NoProfile -ExecutionPolicy Bypass -File `"$PSScriptRoot\shortcut.ps1`" $arguments" -RedirectStandardOutput $answer -NoNewWindow -PassThru
+    $null = $process.Handle # Without it, ExitCode stays empty after WaitForExit.
+    if (-not $process.WaitForExit(20000)) {
+      Stop-App $process
+      $ended = 'did not end within 20 s'
+    } elseif ($process.ExitCode -eq 0) {
+      return Get-Content $answer -Raw | ConvertFrom-Json
+    } else {
+      $ended = 'ended with exit code 0x{0:X8}' -f $process.ExitCode
+    }
+    Write-Host "::warning::shortcut.ps1 $ended (try $try of 3): $arguments"
   }
+  throw 'FAILED: shortcut.ps1 did not work three times'
 }
+function Get-Shortcut($path) { Invoke-Shortcut "`"$path`"" }
+function Set-Shortcut($path, $target) { $null = Invoke-Shortcut "`"$path`" `"$target`"" }
 function Stop-App($app) {
   Stop-Process -Id $app.Id -Force
   $app.WaitForExit()

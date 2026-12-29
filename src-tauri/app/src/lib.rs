@@ -19,6 +19,7 @@ pub mod settings_window;
 mod taskbar_theme;
 pub mod toasts;
 pub mod tray;
+pub mod updater_cache;
 pub mod updates;
 mod webview;
 mod widget;
@@ -253,7 +254,7 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .on_menu_event(|app, event| tray::click(app, event.id().as_ref()));
     builder(app, settings_file(), launch)
-        .setup(|app| {
+        .setup(move |app| {
             widget::open(app.handle())?;
             tray::setup(app.handle())?;
             toasts::setup(app.handle());
@@ -268,6 +269,7 @@ pub fn run() {
             }
             updates::start(app.handle(), CHECK_DELAY, CHECK_INTERVAL);
             refresh::start(app.handle(), refresh::EVERY);
+            updater_cache::remove_at_start(launch);
             Ok(())
         })
         // The Windows app mode changed: the `system` theme follows it.
