@@ -253,6 +253,12 @@ Start-Service Reader
 Invoke-Exe "$dir\uninstall.exe" '/S'
 $deadline = (Get-Date).AddSeconds(60)
 while ((Test-Path $uninstallKey) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 500 }
+if (Test-Path $uninstallKey) {
+  # Why it stopped, for example a program that Windows could not close (#81).
+  $filter = @{ LogName = 'Application'; ProviderName = 'Microsoft-Windows-RestartManager'; StartTime = (Get-Date).AddMinutes(-2) }
+  Get-WinEvent -FilterHashtable $filter -ErrorAction SilentlyContinue | Where-Object Id -notin 10000, 10001 |
+    ForEach-Object { Write-Host "$($_.TimeCreated.ToString('HH:mm:ss.fff')) $($_.Message)" }
+}
 Assert (-not (Test-Path $uninstallKey)) 'the uninstall entry is gone'
 Assert (-not (Test-Path $shortcut)) 'the Start menu shortcut is gone'
 Assert-Gone $exe 'the app is gone'
