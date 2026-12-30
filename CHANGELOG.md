@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - An update waits up to 10 seconds for other programs that are reading Token Huddle's program file, such as a backup tool or a virus scanner. Before, it closed them at once, or stopped when Windows did not allow that. A program that still has the file open after that is closed as before.
 - When an update stops before it has installed the new version, the old one opens again, once you close the setup's message. Before, the widget was gone until you opened it by hand.
+- Uninstalling, or running the setup again, waits up to 10 seconds for other programs that are reading Token Huddle's program file, as an update does. Before, a silent uninstall could end without removing anything when a Windows service was reading the file at that moment. When Token Huddle itself is open, you are still asked at once.
 
 ## [0.2.0] - 2026-12-29
 
