@@ -32,11 +32,13 @@ function Assert($ok, $what) {
   Write-Host "ok - $what"
 }
 
-# Polls $test until it answers something, for at most $seconds.
+# Polls $test until it answers something, for at most $seconds. Windows denies
+# access to a file or folder that it is deleting, so that means "not yet".
 function Wait-For($seconds, $test) {
   $deadline = (Get-Date).AddSeconds($seconds)
   do {
-    $found = & $test
+    $found = $null
+    try { $found = & $test } catch [UnauthorizedAccessException] { Write-Host "not yet: $_" }
     if ($found) { return $found }
     Start-Sleep -Milliseconds 500
   } until ((Get-Date) -gt $deadline)
