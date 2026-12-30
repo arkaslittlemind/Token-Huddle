@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-30
+
 ### Fixed
 
 - An update waits up to 10 seconds for other programs that are reading Token Huddle's program file, such as a backup tool or a virus scanner. Before, it closed them at once, or stopped when Windows did not allow that. A program that still has the file open after that is closed as before.
@@ -268,7 +270,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Claude Code and Codex login files to call the vendors' usage endpoints; that is
   outside what Anthropic's terms allow for third-party apps.
 
-[Unreleased]: https://github.com/arkaslittlemind/token-huddle/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/arkaslittlemind/token-huddle/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/arkaslittlemind/token-huddle/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/arkaslittlemind/token-huddle/compare/v0.1.4...v0.2.0
 [0.1.4]: https://github.com/arkaslittlemind/token-huddle/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/arkaslittlemind/token-huddle/compare/v0.1.2...v0.1.3
