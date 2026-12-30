@@ -770,9 +770,9 @@ fn the_tray_menu_opens_the_window_and_opening_twice_is_harmless() {
     tray::click(huddle.app.handle(), menu::OPEN_SETTINGS);
     tray::click(huddle.app.handle(), menu::OPEN_SETTINGS);
 
-    let window = huddle.open_settings();
-    let state = invoke(&window, "settings_get", json!({})).unwrap();
-    assert_eq!(state["theme"], "dark");
+    // The tray alone has to open it, before the widget's own button does.
+    wait_for(|| huddle.app.get_webview_window("settings").is_some());
+    huddle.open_settings();
     assert_eq!(huddle.app.webview_windows().len(), 2);
 }
 

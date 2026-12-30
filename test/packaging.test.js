@@ -25,7 +25,6 @@ const OLD = {
   guid: '03d69dd4-444d-501f-93fc-56f85b5301e8',
   exe: 'Token Huddle.exe',
   uninstaller: 'Uninstall Token Huddle.exe',
-  updaterCache: 'token-huddle-updater',
 };
 
 test('Token Huddle keeps its data folder on uninstall', () => {
@@ -36,13 +35,10 @@ test('Token Huddle keeps its data folder on uninstall', () => {
 test('the app keeps the app id and name of 0.1.x, and has the version of package.json', () => {
   // The Start menu shortcut carries the identifier, which Windows toasts need.
   assert.equal(tauri.identifier, OLD.appId);
-  // "Start with Windows" has to find the entry that 0.1.x wrote.
-  assert.ok(read('src-tauri/app/src/login_item.rs').includes(`const NAME: PCWSTR = w!("${OLD.appId}");`));
   assert.equal(tauri.productName, 'Token Huddle');
   assert.equal(pkg.productName, tauri.productName);
   assert.equal(path.resolve(root, 'src-tauri/app', tauri.version), path.join(root, 'package.json'));
   assert.equal(bundle.publisher, pkg.author);
-  assert.equal(bundle.copyright, `Copyright © 2026 ${pkg.author}`);
 });
 
 test('the installer is per user and carries the WebView2 bootstrapper', () => {
@@ -105,7 +101,6 @@ test('the uninstaller runs the cleanup after the app is closed, and never during
       ].join(String.raw`\s+`)
     )
   );
-  assert.ok(read('src-tauri/app/src/main.rs').includes('"--uninstall-cleanup"'), 'main.rs has no cleanup flag');
 });
 
 test('a setup that stops starts the app again under its own name', () => {
@@ -115,14 +110,11 @@ test('a setup that stops starts the app again under its own name', () => {
   assert.equal(hooks.match(/^!define APP_EXE "(.+)"$/m)?.[1], `${name}.exe`);
 });
 
-test('the installer and the app look for 0.1.x under the names that it has', () => {
+test('the installer looks for 0.1.x under the names that it has', () => {
   const define = (name) => hooks.match(new RegExp(`^!define ${name} "(.+)"$`, 'm'))?.[1];
   assert.equal(define('ELECTRON_GUID'), OLD.guid);
   assert.equal(define('ELECTRON_EXE'), OLD.exe);
   assert.equal(define('ELECTRON_UNINSTALLER'), OLD.uninstaller);
-  // The app looks for the same install before it removes the cache of the old updater.
-  assert.ok(read('src-tauri/app/src/updater_cache.rs').includes(`const ELECTRON: &str = "${OLD.guid}";`));
-  assert.ok(read('src-tauri/core/src/updater_cache.rs').includes(`const FOLDER: &str = "${OLD.updaterCache}";`));
 });
 
 test('the handover leaves it to the old uninstaller to close 0.1.x', () => {

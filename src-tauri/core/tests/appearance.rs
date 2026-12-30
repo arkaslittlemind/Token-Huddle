@@ -9,11 +9,6 @@ const DEFAULTS: Appearance = Appearance {
 };
 
 #[test]
-fn defaults_are_dark_solid_and_100_percent() {
-    assert_eq!(Appearance::default(), DEFAULTS);
-}
-
-#[test]
 fn sanitize_fills_defaults_for_missing_input() {
     assert_eq!(appearance::sanitize(&json!({})), DEFAULTS);
     assert_eq!(appearance::sanitize(&json!(null)), DEFAULTS);

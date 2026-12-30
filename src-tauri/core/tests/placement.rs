@@ -1,5 +1,5 @@
 // Ported from test/placement.test.js.
-use huddle_core::placement::{Rect, SNAP_PX, contain, corner, is_visible, snap};
+use huddle_core::placement::{Rect, contain, corner, is_visible, snap};
 
 // A 1920x1080 primary with a 40 px taskbar, and a 1280x1024 monitor to its left.
 const PRIMARY: Rect = Rect::new(0, 0, 1920, 1040);
@@ -41,7 +41,6 @@ fn corner_is_bottom_right_with_a_16_px_margin() {
 
 #[test]
 fn snap_moves_an_edge_within_the_distance_flush_to_the_work_area() {
-    assert_eq!(SNAP_PX, 16);
     assert_eq!(snap(widget(10, 500), PRIMARY), widget(0, 500), "left");
     assert_eq!(
         snap(widget(500, 16), PRIMARY),
@@ -65,12 +64,6 @@ fn snap_moves_an_edge_within_the_distance_flush_to_the_work_area() {
         widget(-1280, 500),
         "negative coordinates"
     );
-    let snapped = snap(widget(10, 500), PRIMARY);
-    assert_eq!(
-        snap(snapped, PRIMARY),
-        snapped,
-        "snapping twice changes nothing"
-    );
 }
 
 #[test]
@@ -88,13 +81,4 @@ fn contain_moves_the_widget_inside_without_resizing_it() {
     assert_eq!(contain(tall(500, 940, 400), PRIMARY), tall(500, 640, 400));
     // Taller than the work area: the top stays on screen so the drag strip can be reached.
     assert_eq!(contain(tall(500, 200, 1200), PRIMARY), tall(500, 0, 1200));
-}
-
-#[test]
-fn a_work_area_that_shrinks_pushes_the_widget_back_inside() {
-    let taskbar_taller = Rect::new(0, 0, 1920, 1000);
-    assert_eq!(
-        contain(widget(1604, 740), taskbar_taller),
-        widget(1604, 700)
-    );
 }

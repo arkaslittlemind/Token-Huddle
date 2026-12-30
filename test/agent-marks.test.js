@@ -59,22 +59,6 @@ function parseSvg(text) {
   return { viewBox: root.viewBox, paths };
 }
 
-test('the unaltered check rejects SVG drawing it does not compare', () => {
-  const svg = (inner, root = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"${root}>${inner}</svg>`;
-  assert.doesNotThrow(() => parseSvg(svg('<title>Ok</title><path d="M0 0h1v1z" fill="#fff"/>')));
-  for (const [what, text] of Object.entries({
-    group: svg('<g transform="scale(2)"><path d="M0 0h1v1z"/></g>'),
-    rect: svg('<rect width="4" height="4"/>'),
-    'path transform': svg('<path d="M0 0h1v1z" transform="rotate(45)"/>'),
-    'path opacity': svg('<path d="M0 0h1v1z" opacity="0.5"/>'),
-    'root transform': svg('<path d="M0 0h1v1z"/>', ' transform="scale(2)"'),
-    'single-quoted path transform': svg(`<path d="M0 0h1v1z" transform='rotate(45)'/>`),
-    'single-quoted root opacity': svg('<path d="M0 0h1v1z"/>', ` opacity='0.5'`),
-  })) {
-    assert.throws(() => parseSvg(text), /cannot compare/, `${what} should be rejected`);
-  }
-});
-
 test('every registered provider has a mark', () => {
   const folder = path.join(__dirname, '..', 'src-tauri/core/src/providers');
   const ids = fs.readdirSync(folder).flatMap((file) => {

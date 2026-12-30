@@ -109,16 +109,6 @@ impl Drop for Computer {
 }
 
 #[test]
-fn a_start_of_the_installed_app_removes_the_cache() {
-    let computer = Computer::new();
-
-    remove(&computer.start());
-
-    assert!(!computer.has_cache());
-    assert!(computer.path("Token Huddle/token-huddle.exe").exists());
-}
-
-#[test]
 fn the_path_may_be_written_in_another_way() {
     let computer = Computer::new();
     let exe = computer.path("TOKEN HUDDLE/../token huddle/Token-Huddle.EXE");
@@ -129,6 +119,7 @@ fn the_path_may_be_written_in_another_way() {
     });
 
     assert!(!computer.has_cache());
+    assert!(computer.path("Token Huddle/token-huddle.exe").exists());
 }
 
 /// Either key can be what is left of an uninstall that failed.

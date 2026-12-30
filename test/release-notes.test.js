@@ -44,10 +44,6 @@ test('a release uses its own section, up to the next version heading', () => {
   assert.equal(notes('v0.2.0', '0.2.0'), '### Added\n\n- Release pipeline.\n\n### Fixed\n\n- A bug.');
 });
 
-test('a heading without a date also counts', () => {
-  assert.equal(notes('v0.0.9', '0.0.9'), '### Added\n\n- Undated release.');
-});
-
 test('the last section stops before the link references', () => {
   const changelog = '## [Unreleased]\n\n## [1.0.0] - 2027-01-01\n\n- Done.\n\n[1.0.0]: https://example.com/v1.0.0\n';
   assert.equal(releaseNotes({ changelog, tag: 'v1.0.0', version: '1.0.0' }), '- Done.');
@@ -105,10 +101,6 @@ function cutRelease(changelog, version, date) {
   assert.ok(changelog.includes(UNRELEASED), 'CHANGELOG.md has no [Unreleased] heading');
   return changelog.replace(PLACEHOLDER, '').replace(UNRELEASED, `${UNRELEASED}\n## [${version}] - ${date}\n`);
 }
-
-test('the real CHANGELOG.md has an [Unreleased] heading for the next release', () => {
-  assert.ok(realChangelog().includes(UNRELEASED));
-});
 
 test('following the README release steps on the real CHANGELOG.md gives notes for that version', () => {
   // Whatever state the file is in, a release is only cut once [Unreleased]

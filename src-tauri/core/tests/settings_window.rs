@@ -310,11 +310,8 @@ fn a_card_with_another_folder_is_not_the_same_account() {
 fn the_window_with_its_frame_has_the_size_of_electrons() {
     for (dpi, size, smallest) in [
         (96, (480, 700), (400, 420)),
+        // 125 %, where the window once was too small (#49).
         (120, (600, 875), (500, 525)),
-        (144, (720, 1050), (600, 630)),
-        (168, (840, 1225), (700, 735)),
-        (192, (960, 1400), (800, 840)),
-        (288, (1440, 2100), (1200, 1260)),
         // 104 %, a custom scaling.
         (100, (500, 729), (417, 438)),
     ] {

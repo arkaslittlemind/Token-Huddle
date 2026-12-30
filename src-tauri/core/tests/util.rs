@@ -54,19 +54,15 @@ fn clamp_percent_keeps_values_between_0_and_100() {
     assert_eq!(clamp_percent(f64::NAN), 0.0);
 }
 
-#[test]
-fn compact_number_shortens_large_counts() {
-    assert_eq!(compact_number(0.0), "0");
-    assert_eq!(compact_number(1500.0), "1.5k");
-    assert_eq!(compact_number(409_000.0), "409k");
-    assert_eq!(compact_number(4_800_000.0), "4.8M");
-}
-
 /// Expected values printed by `compactNumber` in src/main/providers/util.js.
 /// JavaScript rounds an exact half up; Rust's formatter rounds it to even.
 #[test]
 fn compact_number_rounds_halves_as_javascript_does() {
     for (count, expected) in [
+        (0.0, "0"),
+        (1_500.0, "1.5k"),
+        (409_000.0, "409k"),
+        (4_800_000.0, "4.8M"),
         (1_050.0, "1.1k"),
         (1_150.0, "1.1k"),
         (1_250.0, "1.3k"),

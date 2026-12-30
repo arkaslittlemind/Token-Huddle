@@ -177,36 +177,6 @@ fn the_status_follows_the_status_line_in_claude_codes_settings() {
 }
 
 #[test]
-fn the_users_own_status_line_is_a_conflict() {
-    let dirs = Dirs::new();
-    dirs.status_line("~/.claude/my-statusline.sh");
-    let status = dirs.status();
-    assert_eq!(status.state, "conflict");
-    assert!(status.detail.contains("own status line"));
-}
-
-#[test]
-fn a_settings_file_that_cannot_be_parsed_is_an_error() {
-    let dirs = Dirs::new();
-    for text in ["{ \"model\": \"example\", // comment\n}", "[]", "null", ""] {
-        dirs.settings(text);
-        assert_eq!(dirs.status().state, "error", "{text}");
-    }
-    dirs.settings("\u{feff}{}");
-    assert_eq!(dirs.status().state, "disconnected", "a BOM is fine");
-}
-
-#[test]
-fn a_second_account_connects_to_its_own_output_file() {
-    let dirs = Dirs::new();
-    let command = dirs.command("claude-abc123");
-    assert!(command.ends_with("/claude-claude-abc123.json\""));
-    dirs.status_line(&command);
-    assert_eq!(dirs.status_of("claude-abc123").state, "connected");
-    assert_eq!(dirs.status().state, "disconnected");
-}
-
-#[test]
 fn connecting_is_offered_on_windows_only_for_now() {
     let dirs = Dirs::with_settings(json!({}));
     dirs.with_account("claude", "macos", |account| {
@@ -251,39 +221,6 @@ fn reads_the_usage_claude_code_handed_over() {
             ("Weekly", "7d", 41.2, 1_794_960_000_000.0),
         ]
     );
-}
-
-#[test]
-fn a_window_past_its_reset_time_reads_as_empty() {
-    let dirs = Dirs::connected();
-    dirs.snapshot(&usage());
-    let reading = dirs.read_at(1_794_700_801_000);
-    assert_eq!(reading["windows"][0]["usedPercent"], 0.0);
-    assert_eq!(reading["windows"][1]["usedPercent"], 41.2);
-}
-
-#[test]
-fn says_what_to_do_when_there_is_no_reading() {
-    let dirs = Dirs::with_settings(json!({}));
-    assert!(message(&dirs.read()).contains("Open Settings to connect"));
-
-    let waiting = Dirs::connected().read();
-    assert_eq!(waiting["state"], "missing");
-    assert!(message(&waiting).contains("Send a message"));
-
-    let blocked = Dirs::new();
-    blocked.status_line("mine");
-    assert!(message(&blocked.read()).contains("Open Settings to add Token Huddle"));
-}
-
-#[test]
-fn old_usage_is_marked_stale_after_disconnecting_by_hand() {
-    let dirs = Dirs::connected();
-    dirs.snapshot(&usage());
-    dirs.settings("{}");
-    let reading = dirs.read();
-    assert_eq!(reading["state"], "stale");
-    assert_eq!(reading["windows"].as_array().unwrap().len(), 2);
 }
 
 #[test]

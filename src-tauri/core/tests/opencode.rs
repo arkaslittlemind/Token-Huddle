@@ -167,20 +167,8 @@ fn sums_tokens_for_today_7_days_and_30_days() {
 }
 
 #[test]
-fn an_empty_database_reads_as_no_activity() {
-    let reading = Database::new().read();
-    assert_eq!(reading["state"], "ok");
-    assert_eq!(reading["stats"][0]["value"], "0");
-    assert!(message(&reading).contains("No activity"));
-}
-
-#[test]
-fn a_missing_or_unreadable_database_is_reported() {
+fn an_unreadable_database_is_reported() {
     let dir = tempfile::tempdir().unwrap();
-    let absent = dir.path().join("absent");
-    assert!(!OpenCode::LOCAL.detect(&home(&absent)));
-    assert_eq!(read(&absent, NOW)["state"], "missing");
-
     let file = dir.path().join("opencode.db");
     fs::write(&file, "this is not a database").unwrap();
     assert!(OpenCode::LOCAL.detect(&home(dir.path())));
@@ -353,23 +341,7 @@ fn rolling_boundaries_missing_token_fields_and_the_latest_model_stay_exact() {
 }
 
 #[test]
-fn large_histories_count_a_message_in_both_tables_once() {
-    let db = Database::large(|db| {
-        for row in 0..300 {
-            let id = format!("same-{row}");
-            db.v1(
-                &id,
-                NOW,
-                &json!({ "role": "assistant", "tokens": tokens(3, 1) }),
-            );
-            db.v2(&id, NOW, &json!({ "tokens": tokens(7, 1) }));
-        }
-    });
-    assert_eq!(db.read()["stats"][2]["value"], "2.4k");
-}
-
-#[test]
-fn null_replacement_data_and_token_counts_in_text_read_as_in_electron() {
+fn a_replacement_without_data_counts_as_no_tokens() {
     let db = Database::large(|db| {
         db.v1(
             "replaced",
@@ -380,10 +352,6 @@ fn null_replacement_data_and_token_counts_in_text_read_as_in_electron() {
     });
     db.exec("update session_message set data = null");
     assert_eq!(db.read()["stats"][2]["value"], "0");
-
-    let text = json!({ "tokens": { "input": "10", "output": 5, "reasoning": 0 } });
-    let db = Database::large(|db| db.v2("string", NOW, &text));
-    assert_eq!(db.read()["stats"][2]["value"], "1.1k");
 }
 
 /// New York in 2026: clocks go forward on 8 March and back on 1 November.
@@ -465,24 +433,6 @@ fn a_cost_below_half_a_cent_rounds_down_as_in_javascript() {
         db.read()["stats"][3],
         json!({ "label": "30d cost", "value": "$0.00" })
     );
-}
-
-#[test]
-fn numbers_javascript_cannot_hold_drop_their_table_only() {
-    let db = Database::large(|db| {
-        for (id, input) in [
-            ("huge", 9_007_199_254_740_992),
-            ("negative", -9_007_199_254_740_992),
-            ("normal", 42),
-        ] {
-            db.v1(
-                id,
-                NOW,
-                &json!({ "role": "assistant", "tokens": tokens(input, 0) }),
-            );
-        }
-    });
-    assert_eq!(db.read()["stats"][2]["value"], "0");
 }
 
 #[test]

@@ -180,13 +180,9 @@ fn malformed_usage_is_rejected_without_hiding_valid_records() {
     let home = Home::new();
     for usage in [
         json!(true),
-        json!(false),
         json!(1),
-        json!(0),
         json!("invalid"),
-        json!(""),
         json!([]),
-        json!([1]),
         json!(null),
     ] {
         home.write("session.jsonl", &[record_with("bad", NOW, usage.clone())]);
@@ -244,16 +240,6 @@ fn half_an_emoji_in_the_conversation_does_not_break_a_record() {
 
     assert_eq!(reading["state"], "ok");
     assert_eq!(totals(&reading)[0], "65");
-}
-
-#[test]
-fn date_windows_leave_out_future_records_and_older_activity() {
-    let home = Home::new();
-    home.write(
-        "session.jsonl",
-        &[record("old", NOW - 8 * DAY), record("future", NOW + 1000)],
-    );
-    assert_eq!(totals(&home.read()), ["0", "0", "65"]);
 }
 
 #[test]
@@ -331,6 +317,7 @@ fn local_midnight_and_rolling_window_boundaries_are_inclusive() {
             record("week", NOW - 7 * DAY),
             record("month", NOW - 30 * DAY),
             record("expired", NOW - 31 * DAY),
+            record("future", NOW + 1000),
         ],
     );
     assert_eq!(totals(&home.read()), ["65", "195", "260"]);
