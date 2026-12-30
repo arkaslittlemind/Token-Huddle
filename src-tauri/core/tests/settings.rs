@@ -39,12 +39,14 @@ fn a_missing_file_is_a_first_run_with_the_defaults() {
 fn an_unreadable_file_belongs_to_an_existing_user() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("settings.json");
-    std::fs::write(&path, "{ not json").unwrap();
+    for damage in ["{ not json", "[]", ""] {
+        std::fs::write(&path, damage).unwrap();
 
-    let loaded = settings::load(&path);
+        let loaded = settings::load(&path);
 
-    assert!(loaded.onboarded, "the welcome is not shown again");
-    assert_eq!(loaded.appearance.theme, "dark");
+        assert!(loaded.onboarded, "the welcome is not shown again: {damage}");
+        assert_eq!(loaded.appearance.theme, "dark");
+    }
 }
 
 #[test]
