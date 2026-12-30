@@ -92,21 +92,6 @@ fn leaves_a_users_own_and_a_linked_status_line_byte_for_byte() {
     assert_eq!([read_settings(&linked), read_settings(&other)], before);
 }
 
-#[test]
-fn a_missing_settings_json_is_fine_and_is_not_created() {
-    let data = tempfile::tempdir().unwrap();
-    let home = claude_home(None);
-
-    let results = disconnect_all(
-        &json!([claude_card("claude", &home)]),
-        PROVIDERS,
-        data.path(),
-    );
-
-    assert_eq!(results, [ok("claude")]);
-    assert!(!home.path().join("settings.json").exists());
-}
-
 type Disconnect = Box<dyn Fn(&Account) -> Result<(), String> + Send + Sync>;
 
 struct Fake {

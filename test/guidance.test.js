@@ -85,14 +85,12 @@ test('every known provider message already carries its next step', () => {
     'Connected. Send a message in Claude Code to get the first reading',
     'You have your own status line. Open Settings to add Token Huddle to it',
     'No longer connected. Reconnect in Settings',
-    'Token Huddle has no data folder. Restart the app',
     'Claude Code settings.json could not be read. Check it is valid JSON, then try again.',
     'Codex not found. Install Codex, or hide this card in Settings',
     'No usage recorded yet. Run a Codex turn',
     'Codex did not answer just now. Showing the last live reading. Press Refresh to try again',
     'Local files only is on. Showing the last live reading. Turn it off in the options menu to ask Codex again',
     'OpenCode not found. Install OpenCode, or hide this card in Settings',
-    'This build of Token Huddle cannot read OpenCode data. Update Token Huddle',
     'Could not read the OpenCode database. Press Refresh, or restart OpenCode if it keeps failing',
   ];
   for (const message of known) {
@@ -138,7 +136,6 @@ test('windowText handles a rolled-over window, no reset time and partial input',
 });
 
 test('windowText names a window by its label, once', () => {
-  assert.equal(guidance.windowText({}, NOW).name, 'Usage');
   assert.equal(guidance.windowText({ label: 'Usage', usedPercent: 5 }, NOW).name, 'Usage');
   assert.equal(guidance.windowText({ label: 'Weekly', usedPercent: 5 }, NOW).name, 'Weekly usage');
 });

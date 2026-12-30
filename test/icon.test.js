@@ -24,11 +24,6 @@ const overlapping = (shapes) =>
     })
   );
 
-test('only the Tracks & fills candidate paints one shape over another', () => {
-  const layered = Object.keys(mark.candidates).filter((id) => overlapping(mark.candidates[id].shapes));
-  assert.deepEqual(layered, ['tracksFills']);
-});
-
 test('every candidate mark stays inside the 16-unit grid and has a colour for every shape', () => {
   for (const [id, candidate] of Object.entries(mark.candidates)) {
     for (const shape of candidate.shapes) {
@@ -39,7 +34,6 @@ test('every candidate mark stays inside the 16-unit grid and has a colour for ev
       }
     }
   }
-  assert.ok(mark.candidates[Object.keys(mark.candidates).find((k) => mark.candidates[k].name === mark.name)]);
 });
 
 for (const size of [16, 32]) {

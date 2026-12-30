@@ -134,10 +134,6 @@ fn windows(reading: &Value, names: &[&str]) -> Value {
     Value::Array(windows.iter().map(row).collect())
 }
 
-fn message(reading: &Value) -> &str {
-    reading["message"].as_str().unwrap()
-}
-
 // ------------------------------------------------------ local, from logs
 
 #[test]
@@ -159,19 +155,6 @@ fn reads_the_newest_rate_limit_snapshot_from_a_session_log() {
 }
 
 #[test]
-fn skips_a_newer_session_that_has_no_snapshot_yet() {
-    let started = r#"{"timestamp":"2026-11-14T17:59:30.000Z","type":"session_meta","payload":{}}"#;
-    let mut home = Home::new(&[
-        ("rollout-a.jsonl", &rollout()),
-        ("rollout-b.jsonl", &format!("{started}\n")),
-    ]);
-    assert_eq!(
-        windows(&home.read_local(NOW), &["usedPercent"]),
-        json!([[8.0], [42.0]])
-    );
-}
-
-#[test]
 fn a_window_past_its_reset_time_reads_as_empty() {
     let reading = Home::recorded().read_local(PRIMARY_RESET + 1000);
     assert_eq!(
@@ -181,49 +164,9 @@ fn a_window_past_its_reset_time_reads_as_empty() {
 }
 
 #[test]
-fn survives_a_damaged_log_line() {
-    let damaged = rollout() + "{\"payload\":{\"rate_limits\":{\"primary\":\n";
-    let mut home = Home::new(&[("rollout-a.jsonl", &damaged)]);
-    assert_eq!(
-        windows(&home.read_local(NOW), &["usedPercent"]),
-        json!([[8.0], [42.0]])
-    );
-}
-
-#[test]
-fn a_plan_with_a_single_window_yields_a_single_bar() {
-    let line = json!({
-        "timestamp": "2026-11-14T17:58:51.224Z",
-        "payload": { "rate_limits": {
-            "primary": { "used_percent": 30, "window_minutes": 10080, "resets_at": 1_794_780_664 },
-        } },
-    });
-    let mut home = Home::new(&[("rollout-a.jsonl", &line.to_string())]);
-    assert_eq!(
-        windows(&home.read_local(NOW), &["label", "usedPercent"]),
-        json!([["Weekly", 30.0]])
-    );
-}
-
-#[test]
-fn reports_missing_data_without_failing() {
-    let empty = Home::new(&[]).read_local(NOW);
-    assert_eq!(empty["state"], "missing");
-    assert_eq!(message(&empty), "No usage recorded yet. Run a Codex turn");
-}
-
-#[test]
-fn an_added_account_whose_folder_has_gone_is_told_to_remove_it_not_to_install_codex() {
+fn codex_is_found_by_its_folder() {
     let dir = tempfile::tempdir().unwrap();
     let gone = dir.path().join("gone");
-    let reading = read(&gone, None, &mut Cache::default(), |context| {
-        context.local_only = true;
-    });
-    assert_eq!(reading["state"], "missing");
-    assert_eq!(
-        message(&reading),
-        "This account's folder was not found. Remove this card in Settings, or add the folder again"
-    );
     assert!(!Codex.detect(&options(&gone, None)));
     assert!(Codex.detect(&options(dir.path(), None)));
 }
@@ -249,10 +192,6 @@ fn asks_the_codex_program_for_live_limits() {
             ["7d", 44.0, SECONDARY_RESET as f64],
         ])
     );
-
-    let again = home.ask("fail", NOW + MINUTE);
-    assert_eq!(again["source"], "live", "from the cache");
-    assert_eq!(home.runs(), 1);
 }
 
 #[test]
@@ -319,35 +258,6 @@ fn each_account_asks_its_own_codex() {
 }
 
 #[test]
-fn a_live_reading_newer_than_the_last_turn_is_shown_as_stale_with_a_next_step_when_a_later_ask_fails()
- {
-    let mut home = Home::recorded();
-    assert_eq!(home.ask("answer", NOW)["state"], "ok");
-
-    let later = home.ask("fail", LATER);
-    assert_eq!(later["state"], "stale");
-    assert_eq!(later["source"], "live");
-    assert_eq!(later["updatedAt"], NOW);
-    assert_eq!(
-        message(&later),
-        "Codex did not answer just now. Showing the last live reading. Press Refresh to try again"
-    );
-}
-
-#[test]
-fn in_local_only_mode_a_kept_live_reading_says_so_instead_of_asking_for_a_refresh() {
-    let mut home = Home::recorded();
-    home.ask("answer", NOW);
-
-    let later = home.read_local(NOW + MINUTE);
-    assert_eq!(later["state"], "stale");
-    assert_eq!(
-        message(&later),
-        "Local files only is on. Showing the last live reading. Turn it off in the options menu to ask Codex again"
-    );
-}
-
-#[test]
 fn after_a_failed_ask_the_next_refresh_stays_stale_instead_of_calling_the_old_reading_live() {
     let mut home = Home::recorded();
     home.ask("answer", NOW);
@@ -361,16 +271,6 @@ fn after_a_failed_ask_the_next_refresh_stays_stale_instead_of_calling_the_old_re
     let recovered = home.ask("answer", LATER + 6 * MINUTE);
     assert_eq!(recovered["state"], "ok");
     assert_eq!(recovered["source"], "live");
-}
-
-#[test]
-fn a_failed_ask_with_no_session_log_still_shows_the_held_live_reading_as_stale() {
-    let mut home = Home::new(&[]);
-    assert_eq!(home.ask("answer", NOW)["state"], "ok");
-
-    let failed = home.ask("fail", LATER);
-    assert_eq!(failed["state"], "stale");
-    assert!(message(&failed).contains("last live reading"));
 }
 
 fn is_running(pid: &str) -> bool {

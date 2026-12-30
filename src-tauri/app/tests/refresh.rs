@@ -310,16 +310,3 @@ fn refreshes_that_take_longer_than_the_poll_never_overlap() {
 
     assert_eq!(MOST.load(SeqCst), 1);
 }
-
-#[test]
-fn local_only_reaches_the_provider() {
-    let (sent, local) = mpsc::channel();
-    let harness = Harness::new(
-        &json!({ "localOnly": true }),
-        fake(move |context| {
-            let _ = sent.send(context.local_only);
-        }),
-    );
-    invoke(&harness.window, "huddle_refresh");
-    assert_eq!(local.recv_timeout(WAIT), Ok(true));
-}

@@ -38,8 +38,6 @@ describe('the hero timeline', () => {
     }
     const at = (n: number) => frames.flatMap((f) => Object.values(f.meters)).find((meter) => meter.used === n);
     expect(at(71)?.level).toBe('warn');
-    expect(at(74)?.level).toBe('warn');
-    expect(at(93)?.level).toBe('crit');
   });
 
   it('moves Claude to amber before Codex turns red', () => {

@@ -119,20 +119,6 @@ function Assert-Shortcuts {
 
 foreach ($key in $runKey, $approvedKey) { if (-not (Test-Path $key)) { $null = New-Item $key -Force } }
 
-if ($Part -eq 'handover') {
-  Wait-ForPackages
-  Write-Host '--- No Electron install: the login entry of a portable copy stays as it is'
-  Set-Login '"C:\Portable\Token-Huddle-0.1.4-portable.exe"'
-  Set-ItemProperty $runKey -Name 'Another program' -Value 'another.exe'
-  Invoke-Setup $setup '/S'
-  Assert ((Get-LoginCommand) -eq '"C:\Portable\Token-Huddle-0.1.4-portable.exe"') 'the login entry is unchanged'
-  Assert (-not (Get-ProcessIn $dir)) 'the setup does not start the app by itself'
-  Remove-ItemProperty $runKey -Name $appId
-  Invoke-Setup "$dir\uninstall.exe" '/S'
-  Assert (Wait-For 60 { -not (Test-Path $uninstallKey) }) 'the Tauri build is uninstalled again'
-  Remove-Item $desktopLink -ErrorAction SilentlyContinue
-}
-
 Write-Host '--- A user of 0.1.4: settings, a Claude Code connection, "Start with Windows" and an alert'
 Install-Electron
 $null = New-Item $claude, (Split-Path $settingsFile) -ItemType Directory -Force
@@ -153,6 +139,7 @@ $process = Start-Process $oldExe "`"$connect`" `"$oldDir\resources\app.asar`" `"
 Remove-Item Env:ELECTRON_RUN_AS_NODE
 Assert ($process.ExitCode -eq 0) 'Claude Code is connected'
 Set-Login "`"$oldExe`""
+Set-ItemProperty $runKey -Name 'Another program' -Value 'another.exe'
 Set-ItemProperty $approvedKey -Name $appId -Value ([byte[]](2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)) -Type Binary
 
 # Another program with the same file name, which must stay open.
@@ -233,16 +220,15 @@ if ($Part -eq 'updater') {
   $app = Wait-For 30 { Get-ProcessIn $dir | Select-Object -First 1 }
   Assert ($null -ne $app) 'the Tauri app started again'
   Assert (Wait-For 30 { -not (Test-Path "$cache\installer.exe") }) 'the app removed the old setup from the cache of the updater'
-  # Its first refresh is at the start, and a later one shows that the open app reads the change.
-  Start-Sleep -Seconds 5
-  $reset += 6 * 3600
-  Send-StatusLine 92 $reset
-  Assert (Wait-ForCard $reset) 'the status line updates the card of the Tauri app'
   Assert (Test-Path $downloaded) 'the setup file in use is still there'
   Assert (-not $app.HasExited) 'the Tauri app stays open'
   Stop-App $app
   $running.Close()
+  # Before the start, which refreshes at once. The later refreshes, every 60 s, are tested in refresh.rs.
+  $reset += 6 * 3600
+  Send-StatusLine 92 $reset
   $app = Start-Tauri
+  Assert (Wait-ForCard $reset) 'the status line updates the card of the Tauri app'
   Assert (Wait-For 30 { -not (Test-Path $cache) }) 'the next start removed the rest of the cache'
   Assert (-not $app.HasExited) 'the Tauri app stays open'
   Stop-App $app

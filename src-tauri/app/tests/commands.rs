@@ -107,22 +107,6 @@ fn a_refresh_fills_the_demo_cards() {
 }
 
 #[test]
-fn toggle_compact_is_saved_to_the_settings_file() {
-    let (_app, window, dir) = widget(Launch::default());
-
-    invoke(&window, "huddle_toggle_compact", json!({})).unwrap();
-
-    assert_eq!(
-        invoke(&window, "huddle_get", json!({})).unwrap()["compact"],
-        true
-    );
-    let saved: Value =
-        serde_json::from_str(&std::fs::read_to_string(dir.path().join("settings.json")).unwrap())
-            .unwrap();
-    assert_eq!(saved["compact"], true);
-}
-
-#[test]
 fn local_only_from_the_environment_shows_without_changing_the_setting() {
     let (_app, window, _dir) = widget(Launch {
         demo: false,

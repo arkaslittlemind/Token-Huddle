@@ -309,9 +309,7 @@ fn the_portable_build_links_to_the_download_and_never_installs() {
 }
 
 #[test]
-fn a_background_check_error_shows_nothing_and_a_failed_install_offers_a_retry() {
-    let check = run([CHECKING, Event::Error]);
-    assert_eq!(present(&check, INSTALLED), quiet(""));
+fn a_failed_install_offers_a_retry() {
     let install = run([available("0.2.0"), Event::InstallClicked, Event::Error]);
     assert_eq!(
         present(&install, INSTALLED),

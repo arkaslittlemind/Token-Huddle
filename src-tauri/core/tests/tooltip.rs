@@ -3,11 +3,6 @@ use huddle_core::{demo, tooltip::tooltip};
 use serde_json::json;
 
 #[test]
-fn without_readings_it_is_the_name_of_the_app() {
-    assert_eq!(tooltip(&[]), "Token Huddle");
-}
-
-#[test]
 fn each_tool_with_a_quota_has_a_line_with_its_percentages() {
     // OpenCode has no quota windows in the sample data, so it has no line.
     assert_eq!(
@@ -25,6 +20,7 @@ fn percentages_are_rounded_as_javascript_does() {
 
 #[test]
 fn a_tool_without_windows_has_no_line() {
+    assert_eq!(tooltip(&[]), "Token Huddle");
     assert_eq!(
         tooltip(&[
             json!({ "name": "A", "state": "missing" }),

@@ -44,11 +44,8 @@ describe('pickDownload', () => {
     expect(pickDownload(200, body)).toMatchObject({ kind: 'release', portable: null, page: null });
   });
 
-  it('keeps the direct download fallback when the release lookup returns 404', () => {
-    expect(pickDownload(404, { message: 'Not Found' })).toEqual({ kind: 'fallback' });
-  });
-
   it('falls back on a rate limit or any other status', () => {
+    expect(pickDownload(404, { message: 'Not Found' })).toEqual({ kind: 'fallback' });
     expect(pickDownload(403, { message: 'API rate limit exceeded' })).toEqual({ kind: 'fallback' });
     expect(pickDownload(500, null)).toEqual({ kind: 'fallback' });
   });

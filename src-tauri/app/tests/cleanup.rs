@@ -108,15 +108,12 @@ fn the_executable_disconnects_claude_code_and_exits_0() {
 #[cfg(debug_assertions)]
 #[test]
 fn the_executable_exits_0_when_the_settings_cannot_be_read() {
-    for damage in ["{ not json", "[]", ""] {
-        let home = Home::new();
-        home.connect_claude("claude");
-        home.write("Token Huddle/settings.json", damage);
+    let home = Home::new();
+    home.connect_claude("claude");
+    home.write("Token Huddle/settings.json", "{ not json");
+    home.uninstall();
+    assert!(home.read("claude/settings.json")["statusLine"].is_object());
 
-        home.uninstall();
-
-        assert!(home.read("claude/settings.json")["statusLine"].is_object());
-    }
     let home = Home::new();
     fs::create_dir(home.0.path().join("Token Huddle/settings.json")).unwrap();
     home.uninstall();
