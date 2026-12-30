@@ -21,6 +21,19 @@
   ${Next}
 !macroend
 
+; The same, but not when the app itself is open: then Tauri asks at once. In an
+; update the app closes itself, so that always waits. Windows' own services open
+; the file for a moment after it was installed or started, and without this a
+; silent setup or uninstaller then did nothing and said nothing (#81).
+!macro WaitForOtherPrograms
+  nsis_tauri_utils::FindProcessCurrentUser "${MAINBINARYNAME}.exe"
+  Pop $0 ; 0 when it is open.
+  ${If} $UpdateMode = 1
+  ${OrIf} $0 <> 0
+    !insertmacro WaitUntilAppFileIsFree
+  ${EndIf}
+!macroend
+
 ; Disconnect on uninstall: start the app once with --uninstall-cleanup so it
 ; removes its own Claude Code status line and its "Start with Windows" entry.
 ; Tauri runs this hook before it closes a running Token Huddle, so the hook
@@ -32,6 +45,7 @@
 ;   installing" page starts it in place, without /UPDATE. Any other uninstall
 ;   runs from a copy in the temporary folder.
 !macro NSIS_HOOK_PREUNINSTALL
+  !insertmacro WaitForOtherPrograms
   ${If} $UpdateMode <> 1
   ${AndIf} $EXEDIR != $INSTDIR
     !insertmacro CheckIfAppIsRunning "$INSTDIR\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
@@ -160,11 +174,7 @@ FunctionEnd
     ${EndIf}
   ${EndIf}
 
-  ; Only in an update, where the app closes itself. Any other setup finds it open
-  ; and asks at once.
-  ${If} $UpdateMode = 1
-    !insertmacro WaitUntilAppFileIsFree
-  ${EndIf}
+  !insertmacro WaitForOtherPrograms
 !macroend
 
 !macro NSIS_HOOK_POSTINSTALL

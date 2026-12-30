@@ -96,6 +96,7 @@ test('the uninstaller runs the cleanup after the app is closed, and never during
     new RegExp(
       [
         String.raw`!macro NSIS_HOOK_PREUNINSTALL`,
+        String.raw`!insertmacro WaitForOtherPrograms`,
         String.raw`\$\{If\} \$UpdateMode <> 1`,
         // The setup's own "uninstall before installing" page runs the old uninstaller in place, without /UPDATE.
         String.raw`\$\{AndIf\} \$EXEDIR != \$INSTDIR`,

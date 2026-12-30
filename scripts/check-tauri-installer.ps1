@@ -61,6 +61,32 @@ static class Recorder {
 }
 '@
 
+# A Windows service that reads the app's file for 3 seconds. The setup cannot
+# close a service: Tauri's check gives up when it finds one (#81).
+$service = "$env:RUNNER_TEMP\reader-service.exe"
+Add-Type -OutputType ConsoleApplication -OutputAssembly $service -ReferencedAssemblies System.ServiceProcess -TypeDefinition @'
+using System;
+using System.IO;
+using System.ServiceProcess;
+using System.Threading;
+class Reader : ServiceBase {
+  static string file;
+  protected override void OnStart(string[] args) {
+    var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+    new Thread(() => {
+      Thread.Sleep(3000);
+      stream.Close();
+      Stop();
+    }).Start();
+  }
+  static void Main(string[] args) {
+    file = args[0];
+    Run(new Reader { ServiceName = "Reader", CanStop = false });
+  }
+}
+'@
+$null = New-Service Reader -BinaryPathName "`"$service`" `"$exe`""
+
 # The uninstaller deletes the uninstall key, so a value added to it is gone
 # afterwards exactly when the uninstaller ran.
 function Set-Traps {
@@ -149,6 +175,13 @@ $null = icacls $exe /remove:d $env:USERNAME
 Assert (-not (Test-RealApp)) 'the old app is still there'
 Assert (Wait-For 10 { Test-Path $env:STARTS_LOG }) 'and started again'
 
+Write-Host '--- A silent setup while a Windows service reads the file of the app'
+Set-Traps
+Start-Service Reader
+Invoke-Setup $setup '/S'
+Assert (Test-RealApp) 'the setup replaced the app'
+(Get-Service Reader).WaitForStatus('Stopped', '00:00:10')
+
 Write-Host '--- A setup that uninstalls the old version before it installs'
 Set-Traps
 Invoke-Exe $setup '/P'
@@ -157,7 +190,8 @@ Assert (Test-Uninstalled) 'the setup ran the old uninstaller'
 Assert (-not (Test-Path $env:STARTS_LOG)) 'the old uninstaller did not run the cleanup'
 Assert-StillConnected
 
-Write-Host '--- Uninstall'
+Write-Host '--- Uninstall, while a Windows service reads the file of the app'
+Start-Service Reader
 Invoke-Exe "$dir\uninstall.exe" '/S'
 $deadline = (Get-Date).AddSeconds(60)
 while ((Test-Path $uninstallKey) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 500 }
