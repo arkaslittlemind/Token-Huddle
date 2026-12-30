@@ -97,6 +97,64 @@ function Set-Traps {
 function Test-Uninstalled { -not (Get-ItemProperty $uninstallKey -ErrorAction SilentlyContinue).Probe }
 function Test-RealApp { (Get-FileHash $exe).Hash -ne (Get-FileHash $recorder).Hash }
 
+# The programs that have $file open, as the Restart Manager lists them.
+Add-Type -TypeDefinition @'
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class OpenFile {
+  [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+  struct ProcessInfo {
+    public int Id;
+    public uint StartLow, StartHigh;
+    [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)] public string Name;
+    [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 64)] public string Service;
+    public int Type;
+    public uint Status;
+    public uint Session;
+    public int Restartable;
+  }
+  [DllImport("rstrtmgr", CharSet = CharSet.Unicode)]
+  static extern int RmStartSession(out uint session, int flags, StringBuilder key);
+  [DllImport("rstrtmgr", CharSet = CharSet.Unicode)]
+  static extern int RmRegisterResources(uint session, uint files, string[] names, uint apps, IntPtr app, uint services, IntPtr service);
+  [DllImport("rstrtmgr")]
+  static extern int RmGetList(uint session, out uint needed, ref uint count, [In, Out] ProcessInfo[] list, out uint reasons);
+  [DllImport("rstrtmgr")]
+  static extern int RmEndSession(uint session);
+  public static string By(string file) {
+    uint session, needed, reasons, count = 20;
+    int error = RmStartSession(out session, 0, new StringBuilder(64));
+    if (error != 0) return "unknown, error " + error;
+    try {
+      var list = new ProcessInfo[count];
+      error = RmRegisterResources(session, 1, new[] { file }, 0, IntPtr.Zero, 0, IntPtr.Zero);
+      if (error == 0) error = RmGetList(session, out needed, ref count, list, out reasons);
+      if (error != 0) return "unknown, error " + error;
+      var names = new List<string>();
+      for (int i = 0; i < count; i++) names.Add(list[i].Name + " (process " + list[i].Id + ")");
+      return names.Count == 0 ? "no program that Windows lists" : string.Join(", ", names);
+    } finally {
+      RmEndSession(session);
+    }
+  }
+}
+'@
+
+# Windows removes a file only when the last program that has it open closes it, so
+# it can still be there for a moment. A file that stays was left behind (#81).
+function Assert-Gone($file, $what) {
+  if (Test-Path $file) {
+    Write-Host "::warning::$file is still there, open in: $([OpenFile]::By($file))"
+    if (-not (Wait-For 10 { -not (Test-Path $file) })) {
+      Write-Host "After 10 s it is open in: $([OpenFile]::By($file))"
+      Write-Host "Its folder has: $((Get-ChildItem (Split-Path $file) -Force).Name -join ', ')"
+    }
+  }
+  Assert (-not (Test-Path $file)) $what
+}
+
 Wait-ForPackages
 Write-Host '--- First install'
 Invoke-Exe $setup '/S'
@@ -197,7 +255,7 @@ $deadline = (Get-Date).AddSeconds(60)
 while ((Test-Path $uninstallKey) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 500 }
 Assert (-not (Test-Path $uninstallKey)) 'the uninstall entry is gone'
 Assert (-not (Test-Path $shortcut)) 'the Start menu shortcut is gone'
-Assert (-not (Test-Path $exe)) 'the app is gone'
+Assert-Gone $exe 'the app is gone'
 Assert-LoginItemOff
 Assert-Disconnected
 Assert (Test-Path $settingsFile) "Token Huddle's own settings are kept"
