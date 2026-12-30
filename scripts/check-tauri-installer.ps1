@@ -156,9 +156,14 @@ function Assert-Gone($file, $what) {
 }
 
 Wait-ForPackages
-Write-Host '--- First install'
-Invoke-Exe $setup '/S'
+Write-Host '--- First install, beside a portable 0.1.4 that starts with Windows'
+$portable = '"C:\Portable\Token-Huddle-0.1.4-portable.exe"'
+if (-not (Test-Path $runKey)) { $null = New-Item $runKey -Force }
+Set-ItemProperty $runKey -Name $appId -Value $portable
+Invoke-Setup $setup '/S'
 Assert (Test-Path $exe) "the app is in $dir"
+Assert ((Get-LoginCommand) -eq $portable) 'the login entry of the portable copy is unchanged'
+Assert (-not (Get-Process token-huddle -ErrorAction SilentlyContinue)) 'the setup does not start the app by itself'
 Assert ((Get-ItemProperty $uninstallKey).DisplayVersion -eq $version) "Windows lists version $version"
 $link = Get-Shortcut $shortcut
 Assert ($link.AppId -eq $appId) "the Start menu shortcut carries the AppUserModelID $appId"
